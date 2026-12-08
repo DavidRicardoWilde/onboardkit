@@ -5,10 +5,11 @@
 name: Docs
 
 on:
-  # Builds docs/ and deploys it to GitHub Pages on pushes to main
+  # Builds docs/ and deploys it to GitHub Pages on pushes to main. README.md and skills/
+  # feed llms.txt and llms-full.txt, so changes there redeploy too.
   push:
     branches: ["main"]
-    paths: ["docs/**", ".github/workflows/docs.yml"]
+    paths: ["docs/**", "README.md", "skills/**", ".github/workflows/docs.yml"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
