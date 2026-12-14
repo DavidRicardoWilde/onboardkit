@@ -17,9 +17,12 @@ final class CoachMarkPreparationTests: XCTestCase {
     private func makeTour(_ targets: [String] = ["a", "b", "c"], preparing: Set<String>,
                           patience: Duration = .seconds(3)) -> (CoachMarkTour, InMemoryCoachMarkStore) {
         let store = InMemoryCoachMarkStore()
-        let steps = targets.map { target in
-            CoachMarkStep(target: target, title: "Title", message: "Message",
-                          prepare: preparing.contains(target) ? { [weak self] in self?.prepared.append(target) } : nil)
+        let steps: [CoachMarkStep] = targets.map { target in
+            var prepare: (@MainActor () -> Void)?
+            if preparing.contains(target) {
+                prepare = { [weak self] in self?.prepared.append(target) }
+            }
+            return CoachMarkStep(target: target, title: "Title", message: "Message", prepare: prepare)
         }
         let tour = CoachMarkTour(id: "test", steps: steps, timing: CoachMarkTiming(patience: patience), store: store)
         tour.schedulePreparation = { [weak self] work in self?.scheduled.append(work) }
