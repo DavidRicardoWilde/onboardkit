@@ -24,7 +24,7 @@ export function llmsIndex(site: URL | undefined): string {
 
 > Coach marks, feature tours, inline tips and the rest of onboarding (setup checklists, first-use guides, just-in-time nudges, first-win screens, choice lists, skip confirmations, teaching empty states) for SwiftUI (iOS 17+) and Jetpack Compose (Android API 24+). One API on both platforms: tag controls with \`coachMarkTarget(id)\`, describe the steps in a \`CoachMarkTour\`, attach it to the screen, and call \`startIfNeeded()\`. A tour shows once, remembered by id and version.
 
-Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/onboardkit.git\`, product \`OnboardKit\`) or Gradle through JitPack (\`com.github.DavidRicardoWilde:onboardkit:0.3.0\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
+Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/onboardkit.git\`, product \`OnboardKit\`) or Gradle through JitPack (\`com.github.DavidRicardoWilde:onboardkit:0.4.0\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
 
 ## Guides for agents
 

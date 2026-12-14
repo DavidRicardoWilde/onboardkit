@@ -43,6 +43,10 @@ public final class CoachMarkTour {
     public var steps: [CoachMarkStep]
     public var timing: CoachMarkTiming
     @ObservationIgnored public var store: CoachMarkStore
+    /// What a tap on the dim does. A tour is skipped by default.
+    public var outsideTap: CoachMarkOutsideTap
+    /// Whether the card offers Back to the previous step. On by default.
+    public var allowsBack: Bool
     /// Every step shown and how the tour ended, for analytics or logging.
     @ObservationIgnored public var onEvent: ((CoachMarkEvent) -> Void)?
 
@@ -93,13 +97,17 @@ public final class CoachMarkTour {
         version: Int = 1,
         steps: [CoachMarkStep],
         timing: CoachMarkTiming = .default,
-        store: CoachMarkStore = UserDefaultsCoachMarkStore.standard
+        store: CoachMarkStore = UserDefaultsCoachMarkStore.standard,
+        outsideTap: CoachMarkOutsideTap = .dismiss,
+        allowsBack: Bool = true
     ) {
         self.id = id
         self.version = version
         self.steps = steps
         self.timing = timing
         self.store = store
+        self.outsideTap = outsideTap
+        self.allowsBack = allowsBack
     }
 
     // MARK: State
@@ -113,7 +121,7 @@ public final class CoachMarkTour {
     var nextIndex: Int? { candidateIndex(after: index) }
     var previousIndex: Int? { (0..<index).last { isCandidate($0) } }
     var isLastStep: Bool { nextIndex == nil }
-    var canGoBack: Bool { previousIndex != nil }
+    var canGoBack: Bool { allowsBack && previousIndex != nil }
     var canAdvance: Bool { dwellRemaining == 0 }
 
     /// The step is on screen with its control in view, so the overlay should take touches.
@@ -164,7 +172,7 @@ public final class CoachMarkTour {
     }
 
     public func back() {
-        guard phase == .showing, let previousIndex else { return }
+        guard phase == .showing, allowsBack, let previousIndex else { return }
         move(to: previousIndex, at: lastUpdate ?? Date())
     }
 
@@ -178,8 +186,10 @@ public final class CoachMarkTour {
         action.perform()
     }
 
-    /// A tap outside the coach mark: a tour is skipped, a single coach mark closes.
+    /// A tap outside the coach mark: with `.dismiss`, a tour is skipped and a
+    /// single coach mark closes; with `.ignore`, nothing happens.
     func tapOutside() {
+        guard outsideTap == .dismiss else { return }
         if isTour { skip() } else if canAdvance { next() }
     }
 
@@ -328,6 +338,15 @@ public final class CoachMarkTour {
     private func candidateIndex(after current: Int) -> Int? {
         steps.indices.dropFirst(current + 1).first { isCandidate($0) }
     }
+}
+
+/// What a tap on the dim around a coach mark does.
+public enum CoachMarkOutsideTap: Equatable, Sendable {
+    /// Skips a tour, or closes a single coach mark. The default.
+    case dismiss
+    /// Nothing: a tap meant for the page underneath doesn't end the tour.
+    /// Next, Done, the step's action and Skip tour are the ways out.
+    case ignore
 }
 
 /// How a tour ended.

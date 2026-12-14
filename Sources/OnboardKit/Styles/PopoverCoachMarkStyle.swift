@@ -117,7 +117,7 @@ private struct PopoverView: View {
 
     private var closeButton: some View {
         Button {
-            if configuration.isTour { configuration.skip() } else { configuration.tapOutside() }
+            if configuration.isTour { configuration.skip() } else { configuration.next() }
         } label: {
             ZStack {
                 if configuration.autoDismissIndicator == .ring, let progress = configuration.autoDismissProgress {

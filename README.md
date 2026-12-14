@@ -77,7 +77,7 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.3.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.4.0"))
 ],
 targets: [
     .target(
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.3.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.4.0")
 }
 ```
 
@@ -386,6 +386,21 @@ CoachMarkTiming(
 
 The clocks pause while the app is in the background, and with VoiceOver or TalkBack
 running auto-dismiss is turned off so a step never leaves mid-sentence.
+
+### Taps on the dim and Back
+
+A tap on the dim skips a tour, or closes a single coach mark. When people often tap
+the page underneath by mistake, keep the tour open instead; Next, Done, the step's
+action and Skip tour stay the ways out. Back can be turned off too, for short tours
+whose cards already carry a step action beside Next.
+
+```swift
+let tour = CoachMarkTour(id: "lists", steps: steps, outsideTap: .ignore, allowsBack: false)
+```
+
+```kotlin
+val tour = rememberCoachMarkTour("lists", steps, outsideTap = CoachMarkOutsideTap.Ignore, allowsBack = false)
+```
 
 ## Showing once
 

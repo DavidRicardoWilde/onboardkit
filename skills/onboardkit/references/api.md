@@ -1,4 +1,4 @@
-# OnboardKit API reference (0.3.0)
+# OnboardKit API reference (0.4.0)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 
@@ -68,13 +68,16 @@ CoachMarkStep(
 ```swift
 CoachMarkTour(id: String, version: Int = 1, steps: [CoachMarkStep],
               timing: CoachMarkTiming = .default,
-              store: CoachMarkStore = UserDefaultsCoachMarkStore.standard)
+              store: CoachMarkStore = UserDefaultsCoachMarkStore.standard,
+              outsideTap: CoachMarkOutsideTap = .dismiss, allowsBack: Bool = true)
 ```
 
 ```kotlin
 rememberCoachMarkTour(id: String, steps: List<CoachMarkStep>, version: Int = 1,
-                      timing: CoachMarkTiming = CoachMarkTiming(), store: CoachMarkStore? = null)
-// Outside composition: CoachMarkTour(id, steps, store, version = 1, timing = CoachMarkTiming())
+                      timing: CoachMarkTiming = CoachMarkTiming(), store: CoachMarkStore? = null,
+                      outsideTap: CoachMarkOutsideTap = CoachMarkOutsideTap.Dismiss, allowsBack: Boolean = true)
+// Outside composition: CoachMarkTour(id, steps, store, version = 1, timing = CoachMarkTiming(),
+//                                    outsideTap = CoachMarkOutsideTap.Dismiss, allowsBack = true)
 ```
 
 | Member | Meaning |
@@ -86,6 +89,8 @@ rememberCoachMarkTour(id: String, steps: List<CoachMarkStep>, version: Int = 1,
 | `next()`, `back()`, `skip()` | Drive it from code. |
 | `isPresented`, `phase`, `index`, `hasBeenSeen` | State, observable on both platforms. |
 | `onEvent` | Analytics callback, see Events. |
+| `outsideTap` | `.dismiss` (default: a tap on the dim skips a tour or closes a single mark) or `.ignore` (Kotlin `Dismiss`/`Ignore`). |
+| `allowsBack` | `false` hides Back on every step. Default `true`. |
 | `CoachMarkTour.isEnabled` | Static switch; `false` stops every tour and inline tip. |
 
 Seen state is keyed by `id` and `version`. iOS: `UserDefaults.standard`, prefix

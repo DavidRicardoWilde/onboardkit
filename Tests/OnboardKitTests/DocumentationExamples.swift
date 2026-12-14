@@ -120,6 +120,8 @@ final class DocumentationExamplesTests: XCTestCase {
                 _ = (tour, "\(reason)", index, duration)
             }
         }
+        let calm = CoachMarkTour(id: "lists", steps: [step], outsideTap: .ignore, allowsBack: false)
+        XCTAssertEqual(calm.outsideTap, .ignore)
         _ = QuickStartView()
         _ = InlineTipView(tour: tour, tipDismissed: false)
         _ = Text("").coachMarkStyle(BannerStyle())

@@ -2,7 +2,13 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/onboardkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/onboardkit/releases) for the canonical release history.
 
-## Unreleased (0.3.0)
+## Unreleased (0.4.0)
+
+- `CoachMarkTour.outsideTap`: `.ignore` (`CoachMarkOutsideTap.Ignore` on Android) keeps a tour open when the dim is tapped, so a tap meant for the page underneath doesn't end it. The default, `.dismiss`, keeps today's behaviour.
+- `CoachMarkTour.allowsBack`: `false` hides Back on every step and makes `back()` do nothing. On by default.
+- The popover style's close button closes a single coach mark directly rather than through the outside-tap rule.
+
+## 0.3.0
 
 - `CoachMarkStep.prepare` brings a step's control on screen first, such as a scroll to it. It runs on a later turn of the main loop, never inside a view update (where `ScrollViewProxy.scrollTo` asserts), and is skipped if the tour ended or moved on. The tour then waits up to `patience` for that control instead of passing the step over, and the blocking styles keep the screen dimmed and untouchable between steps. A tour that gives up on its last steps after showing some finishes, rather than ending as unavailable.
 - iOS: the overlay window is built on the next turn of the main loop rather than inside a view update, where its card could miss every redraw and stay hidden. A tour whose view is removed before its overlay is built now ends as unavailable instead of staying presented, and a host view that never reaches a window ends the tour instead of retrying every turn.
