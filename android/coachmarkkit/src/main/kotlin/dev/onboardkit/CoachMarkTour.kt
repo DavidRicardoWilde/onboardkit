@@ -1,5 +1,7 @@
 package dev.onboardkit
 
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
@@ -35,8 +37,9 @@ import kotlin.time.Duration.Companion.nanoseconds
  * LaunchedEffect(Unit) { tour.startIfNeeded() }
  * ```
  *
- * A step whose control isn't on screen is passed over. Nothing shows, and no
- * touch is blocked, until a step's control is found.
+ * A step whose control isn't on screen is passed over, unless it has a
+ * `prepare` that brings the control into view. Nothing shows, and no touch is
+ * blocked, until a step's control is found.
  */
 @Stable
 public class CoachMarkTour(
@@ -52,7 +55,7 @@ public class CoachMarkTour(
         /** Not started, or ended. */
         Idle,
 
-        /** Started; looking for a step's control on screen. */
+        /** Started, or moving to a step that prepares itself; looking for a step's control on screen. */
         Waiting,
 
         /** A step is on screen. */
@@ -80,6 +83,20 @@ public class CoachMarkTour(
     internal var isAppActive: Boolean = true
     internal var isAccessibilityRunning: Boolean = false
 
+    /**
+     * True while a tour that has shown a step waits for the next one's control
+     * (a step whose `prepare` scrolls it into view). Styles that block the
+     * screen keep it dimmed and take every touch meanwhile.
+     */
+    internal var isBetweenSteps: Boolean by mutableStateOf(false)
+        private set
+
+    /** Runs a step's `prepare` on a later turn of the main thread. Tests replace it. */
+    internal var schedulePreparation: (() -> Unit) -> Unit = { work -> mainHandler.post(work) }
+
+    /** Bumped by every start and move, so a `prepare` for a step the tour has since left does nothing. */
+    private var preparation = 0
+
     private var available: List<Boolean> by mutableStateOf(emptyList())
     internal var dwellProgress: Double by mutableDoubleStateOf(1.0)
         private set
@@ -88,7 +105,6 @@ public class CoachMarkTour(
     internal var autoDismissProgress: Double? by mutableStateOf(null)
         private set
 
-    private var startIndex = 0
     private var waitingSince: Long? = null
     private var foundAt: Long? = null
     private var firstShownAt: Long? = null
@@ -104,8 +120,8 @@ public class CoachMarkTour(
     internal val seenKey: String get() = "$id.v$version"
 
     internal val step: CoachMarkStep get() = steps[index]
-    internal val nextIndex: Int? get() = availableIndexAfter(index)
-    internal val previousIndex: Int? get() = (0 until index).lastOrNull(::isAvailable)
+    internal val nextIndex: Int? get() = candidateIndexAfter(index)
+    internal val previousIndex: Int? get() = (0 until index).lastOrNull(::isCandidate)
     internal val isLastStep: Boolean get() = nextIndex == null
     internal val canGoBack: Boolean get() = previousIndex != null
     internal val canAdvance: Boolean get() = dwellRemaining == 0
@@ -131,14 +147,15 @@ public class CoachMarkTour(
     /** Starts the tour, seen or not, from [step] (or the first step after it whose control is on screen). */
     public fun start(step: Int = 0) {
         if (!isEnabled || phase != Phase.Idle || step !in steps.indices) return
-        startIndex = step
         index = step
         waitingSince = null
         foundAt = null
         firstShownAt = null
         lastUpdate = null
+        isBetweenSteps = false
         available = List(steps.size) { false }
         phase = Phase.Waiting
+        prepare(step)
     }
 
     /** Forgets that this tour was seen, so [startIfNeeded] shows it again. */
@@ -157,13 +174,13 @@ public class CoachMarkTour(
     public fun next() {
         if (phase != Phase.Showing || !canAdvance) return
         val next = nextIndex ?: return end(CoachMarkEnd.Finished)
-        show(next, lastUpdate ?: 0L)
+        move(next, lastUpdate ?: 0L)
     }
 
     public fun back() {
         if (phase != Phase.Showing) return
         val previous = previousIndex ?: return
-        show(previous, lastUpdate ?: 0L)
+        move(previous, lastUpdate ?: 0L)
     }
 
     /** Ends the tour and records it as seen. Always allowed. */
@@ -201,26 +218,38 @@ public class CoachMarkTour(
 
         when (phase) {
             Phase.Idle -> return
-            Phase.Waiting -> {
-                if (waitingSince == null) waitingSince = nowNanos
-                val first = availableIndex(from = startIndex)
-                if (first != null) {
-                    val found = foundAt ?: nowNanos.also { foundAt = it }
-                    if (seconds(nowNanos - found) >= timing.showDelay.inSeconds) {
-                        show(first, nowNanos)
-                        updateTarget(frames[first])
-                    }
-                } else {
-                    foundAt = null
-                    if (seconds(nowNanos - (waitingSince ?: nowNanos)) > timing.patience.inSeconds) {
-                        end(CoachMarkEnd.Unavailable)
-                    }
-                }
-            }
+            Phase.Waiting -> updateWaiting(nowNanos, frames)
             Phase.Showing -> {
                 updateTarget(frames[index])
                 updateTimers(nowNanos, delta)
             }
+        }
+    }
+
+    private fun updateWaiting(nowNanos: Long, frames: List<Rect?>) {
+        if (waitingSince == null) waitingSince = nowNanos
+        // A step that doesn't prepare itself gives way at once to a later one
+        // already on screen, as a missing control is passed over.
+        if (steps[index].prepare == null && !isAvailable(index)) {
+            availableIndexAfter(index)?.let { waitFor(it, nowNanos) }
+        }
+        if (isAvailable(index)) {
+            val found = foundAt ?: nowNanos.also { foundAt = it }
+            if (seconds(nowNanos - found) >= timing.showDelay.inSeconds) {
+                show(index, nowNanos)
+                updateTarget(frames[index])
+            }
+            return
+        }
+        foundAt = null
+        if (seconds(nowNanos - (waitingSince ?: nowNanos)) <= timing.patience.inSeconds) return
+        val later = candidateIndexAfter(index)
+        if (later != null) {
+            waitFor(later, nowNanos)
+        } else {
+            // Gave up on the last steps: a tour that showed some of itself
+            // counts as seen, one that showed nothing doesn't.
+            end(if (firstShownAt == null) CoachMarkEnd.Unavailable else CoachMarkEnd.Finished)
         }
     }
 
@@ -247,8 +276,38 @@ public class CoachMarkTour(
         if (target != frame) target = frame
     }
 
+    /** Shows a step whose control is on screen at once; waits for one that prepares itself. */
+    private fun move(newIndex: Int, nowNanos: Long) {
+        if (steps[newIndex].prepare == null && isAvailable(newIndex)) {
+            show(newIndex, nowNanos)
+        } else {
+            phase = Phase.Waiting
+            target = null
+            isBetweenSteps = firstShownAt != null
+            waitFor(newIndex, nowNanos)
+        }
+    }
+
+    private fun waitFor(newIndex: Int, nowNanos: Long) {
+        index = newIndex
+        waitingSince = nowNanos
+        foundAt = null
+        prepare(newIndex)
+    }
+
+    /** Schedules the step's `prepare` for a later turn of the main thread, never inside the call that asks for it. */
+    private fun prepare(stepIndex: Int) {
+        preparation += 1
+        val bringIntoView = steps[stepIndex].prepare ?: return
+        val token = preparation
+        schedulePreparation {
+            if (preparation == token && phase == Phase.Waiting && index == stepIndex) bringIntoView()
+        }
+    }
+
     private fun show(newIndex: Int, nowNanos: Long) {
         index = newIndex
+        isBetweenSteps = false
         stepShownAt = nowNanos
         if (firstShownAt == null) firstShownAt = nowNanos
         autoDismissElapsed = 0.0
@@ -265,6 +324,8 @@ public class CoachMarkTour(
         val duration = firstShownAt?.let { ((lastUpdate ?: it) - it).nanoseconds } ?: Duration.ZERO
         val endedAt = index
         phase = Phase.Idle
+        preparation += 1
+        isBetweenSteps = false
         target = null
         isTouching = false
         autoDismissProgress = null
@@ -274,15 +335,19 @@ public class CoachMarkTour(
 
     private fun isAvailable(index: Int) = available.getOrNull(index) == true
 
-    private fun availableIndex(from: Int): Int? = (from until steps.size).firstOrNull(::isAvailable)
+    /** A step that can show: its control is on screen, or it can bring it there. */
+    private fun isCandidate(index: Int) = isAvailable(index) || steps.getOrNull(index)?.prepare != null
 
-    private fun availableIndexAfter(current: Int): Int? =
-        if (current + 1 < steps.size) availableIndex(from = current + 1) else null
+    private fun availableIndexAfter(current: Int): Int? = (current + 1 until steps.size).firstOrNull(::isAvailable)
+
+    private fun candidateIndexAfter(current: Int): Int? = (current + 1 until steps.size).firstOrNull(::isCandidate)
 
     public companion object {
         /** Turns every tour and tip off, for UI tests and screenshots. [start] then does nothing. */
         @JvmStatic
         public var isEnabled: Boolean = true
+
+        private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
 
         private const val MAX_FRAME_SECONDS = 0.1
 

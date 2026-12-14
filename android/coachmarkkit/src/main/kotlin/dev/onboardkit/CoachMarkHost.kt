@@ -2,6 +2,8 @@ package dev.onboardkit
 
 import android.view.View
 import android.view.accessibility.AccessibilityManager
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -56,7 +58,9 @@ import kotlin.math.roundToInt
  * }
  * ```
  *
- * Back on the device skips a tour, as Skip tour does.
+ * Back on the device skips a tour, as Skip tour does. Between steps, while a
+ * step's `prepare` brings its control into view, a style that blocks the
+ * screen keeps it dimmed and untouchable.
  */
 @Composable
 public fun CoachMarkHost(
@@ -80,27 +84,30 @@ public fun CoachMarkHost(
             }
         }
     }
-    if (tour.phase != CoachMarkTour.Phase.Showing) return
-    val target = tour.target ?: return
-    if (!tour.showsTarget) return
-
+    val target = tour.target?.takeIf { tour.showsTarget }
     val resolved = theme.resolve()
     CompositionLocalProvider(LocalCoachMarkTheme provides theme, LocalResolvedTheme provides resolved) {
         if (style.blocksInteraction) {
-            BlockingOverlay(tour, style, target, resolved, hostView, overlay, onOverlay = { overlay = it })
-        } else {
+            // The same popup between steps, so the dim doesn't flicker as the next control scrolls in.
+            if (target != null || tour.isBetweenSteps) {
+                BlockingOverlay(tour, style, target, resolved, hostView, overlay, onOverlay = { overlay = it })
+            }
+        } else if (target != null) {
             PassThroughOverlay(tour, style, target, resolved, hostView, overlay)
         }
     }
 }
 
-/** A full-window popup that dims the screen and takes every touch. */
+/**
+ * A full-window popup that dims the screen and takes every touch. With no
+ * [target], between steps, it draws only the dim, and a tap on it does nothing.
+ */
 @Composable
 @Suppress("LongParameterList")
 private fun BlockingOverlay(
     tour: CoachMarkTour,
     style: CoachMarkStyle,
-    target: Rect,
+    target: Rect?,
     theme: ResolvedCoachMarkTheme,
     hostView: View,
     overlay: Overlay,
@@ -120,6 +127,15 @@ private fun BlockingOverlay(
                 }
                 .trackTouches(tour),
         ) {
+            if (target == null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(theme.dim)
+                        .pointerInput(Unit) { detectTapGestures { } },
+                )
+                return@Box
+            }
             val scope = remember(tour, target, overlay, theme.accent) {
                 CoachMarkStyleScope(
                     tour = tour,

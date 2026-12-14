@@ -39,6 +39,31 @@ private struct QuickStartView: View {
     }
 }
 
+private struct SettingsView: View {
+    @State private var tour = CoachMarkTour(id: "settings", steps: [])
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            List {
+                Toggle("Back up every night", isOn: .constant(false))
+                    .id("backup")
+                    .coachMarkTarget("backup")
+            }
+            .coachMarkTour(tour)
+            .onAppear {
+                tour.steps = [
+                    CoachMarkStep(target: "backup",
+                                  title: "Back up your plans",
+                                  message: "Copies go to iCloud every night.",
+                                  shape: .roundedRect(cornerRadius: 10),
+                                  prepare: { proxy.scrollTo("backup", anchor: .center) })
+                ]
+                tour.startIfNeeded()
+            }
+        }
+    }
+}
+
 private struct InlineTipView: View {
     let tour: CoachMarkTour
     let tipDismissed: Bool

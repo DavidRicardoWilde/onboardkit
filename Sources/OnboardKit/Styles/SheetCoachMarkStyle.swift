@@ -20,12 +20,10 @@ extension CoachMarkStyle where Self == SheetCoachMarkStyle {
 private struct SheetView: View {
     let configuration: CoachMarkStyleConfiguration
     @Environment(\.coachMarkTheme) private var theme
-    /// The measured height and the step it belongs to, so a size left over
-    /// from the previous step is never used for the next one.
-    @State private var measuredHeight: (index: Int, value: CGFloat)?
-    private var height: CGFloat {
-        measuredHeight.flatMap { $0.index == configuration.index ? $0.value : nil } ?? 0
-    }
+    /// The height measured for each step, so one left over from the previous
+    /// step is never used for the next.
+    @State private var measuredHeight = CoachMarkCardMeasurement()
+    private var height: CGFloat { measuredHeight.height(forStep: configuration.index) }
 
     private let radius: CGFloat = 28
     private let maxWidth: CGFloat = 560
@@ -47,7 +45,7 @@ private struct SheetView: View {
             .frame(width: width)
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-                    measuredHeight = (configuration.index, $0)
+                    measuredHeight.record($0, forStep: configuration.index)
                 }
             // Outside the measuring modifier, so each step is measured afresh even
             // when it is the same size as the last.

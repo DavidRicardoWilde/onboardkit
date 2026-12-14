@@ -77,9 +77,33 @@ class CoachMarkLayoutTest {
     }
 
     @Test
-    fun skipMovesBesideTheCardWhenTheCornerIsCovered() {
+    fun skipSitsInTheTopLeftCornerWhenItIsFree() {
+        val layout = checkNotNull(layout(Box(170f, 400f, 44f, 44f), skipWidth = 96f))
+        assertEquals(Box(20f, 63f, 96f, 36f), layout.skip)
+    }
+
+    @Test
+    fun skipMovesToTheTopRightCornerWhenTheLeftIsCovered() {
         val layout = checkNotNull(layout(Box(16f, 62f, 44f, 44f), skipWidth = 96f))
+        assertEquals(Box(274f, 63f, 96f, 36f), layout.skip)
+    }
+
+    @Test
+    fun skipMovesBesideTheCardWhenBothCornersAreCovered() {
+        val layout = checkNotNull(
+            CoachMarkLayout.of(
+                target = Box(16f, 62f, 358f, 44f),
+                containerWidth = width,
+                containerHeight = height,
+                safeArea = safeArea,
+                cardHeight = 200f,
+                shape = SpotShape.RoundedRect(12f),
+                skipWidth = 96f,
+                skipHeight = 36f,
+            ),
+        )
         val skip = checkNotNull(layout.skip)
         assertTrue(skip.top > layout.card.bottom)
+        assertEquals(layout.card.left, skip.left)
     }
 }

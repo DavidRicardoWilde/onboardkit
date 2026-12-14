@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -314,14 +315,16 @@ internal fun CoachMarkAutoDismissLine(progress: Float, color: Color) {
     }
 }
 
-/** Skip tour, as a soft pill floating on the dim. */
+/** Skip tour, as a pill floating on the dim. */
 @Composable
 internal fun CoachMarkSkipPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .heightIn(min = 36.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.18f))
+            // Nearly opaque, so page text under the dim doesn't show through and look cut by the pill.
+            .background(Color(0xF5342C44))
+            .border(1.dp, Color.White.copy(alpha = 0.35f), CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp)
             .testTag("coachMark.skip"),

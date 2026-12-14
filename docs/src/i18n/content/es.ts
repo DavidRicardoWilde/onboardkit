@@ -98,6 +98,7 @@ const t: Content = {
               ['`accent`', 'el del tema', 'Colorea la etiqueta, los puntos de paso y el progreso de este paso.'],
               ['`action`', 'ninguno', 'Un botón propio del paso. Al tocarlo termina el recorrido y luego ejecuta la acción.'],
               ['`minimumDwell`', 'el del recorrido', 'El tiempo mínimo de este paso antes de Siguiente.'],
+              ['`prepare`', 'ninguno', 'Trae el control a la pantalla primero, por ejemplo desplazándose hasta él. Se ejecuta después de la actualización de vista en curso; luego el recorrido espera al control en lugar de saltarse el paso.'],
             ],
           },
         },
@@ -108,6 +109,7 @@ const t: Content = {
           list: [
             'Si el control de un paso no está en pantalla cuando el recorrido llega a él, ese paso se salta.',
             'Atrás solo vuelve a pasos que se mostraron.',
+            'Un paso con `prepare` no se salta: el recorrido lo ejecuta, mantiene la pantalla atenuada y espera hasta `patience` a que aparezca su control.',
             'Si ningún control aparece dentro del tiempo de `patience`, el recorrido termina como no disponible y no se marca como visto, así que se mostrará la próxima vez.',
           ],
         },

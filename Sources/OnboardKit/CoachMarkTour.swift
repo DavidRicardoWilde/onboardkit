@@ -20,15 +20,17 @@ import SwiftUI
 /// }
 /// ```
 ///
-/// A step whose control isn't on screen is passed over. Nothing shows, and
-/// no touch is blocked, until a step's control is found.
+/// A step whose control isn't on screen is passed over, unless it has a
+/// `prepare` that brings the control into view. Nothing shows, and no touch
+/// is blocked, until a step's control is found.
 @MainActor
 @Observable
 public final class CoachMarkTour {
     public enum Phase: Equatable, Sendable {
         /// Not started, or ended.
         case idle
-        /// Started; looking for a step's control on screen.
+        /// Started, or moving to a step that prepares itself; looking for a
+        /// step's control on screen.
         case waiting
         /// A step is on screen.
         case showing
@@ -58,12 +60,24 @@ public final class CoachMarkTour {
     @ObservationIgnored var isAppActive = true
     @ObservationIgnored var isVoiceOverRunning = false
 
+    /// True while a tour that has shown a step waits for the next one's
+    /// control (a step whose `prepare` scrolls it into view). Styles that block
+    /// the screen keep it dimmed and take every touch meanwhile.
+    private(set) var isBetweenSteps = false
+
+    /// Runs a step's `prepare` on a later turn of the main loop. Tests replace it.
+    @ObservationIgnored var schedulePreparation: (@escaping @MainActor () -> Void) -> Void = { work in
+        DispatchQueue.main.async { MainActor.assumeIsolated { work() } }
+    }
+    /// Bumped by every start and move, so a `prepare` scheduled for a step the
+    /// tour has since left, or for an earlier run of the tour, does nothing.
+    @ObservationIgnored private var preparation = 0
+
     private(set) var available: [Bool] = []
     private(set) var dwellProgress: Double = 1
     private(set) var dwellRemaining = 0
     private(set) var autoDismissProgress: Double?
 
-    @ObservationIgnored private var startIndex = 0
     @ObservationIgnored private var waitingSince: Date?
     @ObservationIgnored private var foundAt: Date?
     @ObservationIgnored private var firstShownAt: Date?
@@ -96,8 +110,8 @@ public final class CoachMarkTour {
     var seenKey: String { "\(id).v\(version)" }
 
     var step: CoachMarkStep { steps[index] }
-    var nextIndex: Int? { availableIndex(after: index) }
-    var previousIndex: Int? { (0..<index).last { isAvailable($0) } }
+    var nextIndex: Int? { candidateIndex(after: index) }
+    var previousIndex: Int? { (0..<index).last { isCandidate($0) } }
     var isLastStep: Bool { nextIndex == nil }
     var canGoBack: Bool { previousIndex != nil }
     var canAdvance: Bool { dwellRemaining == 0 }
@@ -122,14 +136,15 @@ public final class CoachMarkTour {
     /// whose control is on screen).
     public func start(at step: Int = 0) {
         guard Self.isEnabled, phase == .idle, steps.indices.contains(step) else { return }
-        startIndex = step
         index = step
         waitingSince = nil
         foundAt = nil
         firstShownAt = nil
         lastUpdate = nil
+        isBetweenSteps = false
         available = Array(repeating: false, count: steps.count)
         phase = .waiting
+        prepare(step)
     }
 
     /// Forgets that this tour was seen, so `startIfNeeded()` shows it again.
@@ -145,12 +160,12 @@ public final class CoachMarkTour {
     public func next() {
         guard phase == .showing, canAdvance else { return }
         guard let nextIndex else { return end(.finished) }
-        show(nextIndex, at: lastUpdate ?? Date())
+        move(to: nextIndex, at: lastUpdate ?? Date())
     }
 
     public func back() {
         guard phase == .showing, let previousIndex else { return }
-        show(previousIndex, at: lastUpdate ?? Date())
+        move(to: previousIndex, at: lastUpdate ?? Date())
     }
 
     /// Ends the tour and records it as seen. Always allowed.
@@ -186,15 +201,27 @@ public final class CoachMarkTour {
             return
         case .waiting:
             if waitingSince == nil { waitingSince = now }
-            if let first = availableIndex(from: startIndex) {
+            // A step that doesn't prepare itself gives way at once to a later
+            // one already on screen, as a missing control is passed over.
+            if steps[index].prepare == nil, !isAvailable(index), let later = availableIndex(after: index) {
+                wait(for: later, at: now)
+            }
+            if isAvailable(index) {
                 if foundAt == nil { foundAt = now }
                 if now.timeIntervalSince(foundAt ?? now) >= timing.showDelay.timeInterval {
-                    show(first, at: now)
-                    setTarget(frames[first])
+                    show(index, at: now)
+                    setTarget(frames[index])
                 }
             } else {
                 foundAt = nil
-                if now.timeIntervalSince(waitingSince ?? now) > timing.patience.timeInterval { end(.unavailable) }
+                guard now.timeIntervalSince(waitingSince ?? now) > timing.patience.timeInterval else { break }
+                if let later = candidateIndex(after: index) {
+                    wait(for: later, at: now)
+                } else {
+                    // Gave up on the last steps: a tour that showed some of
+                    // itself counts as seen, one that showed nothing doesn't.
+                    end(firstShownAt == nil ? .unavailable : .finished)
+                }
             }
         case .showing:
             setTarget(frames[index])
@@ -224,8 +251,41 @@ public final class CoachMarkTour {
         if target != frame { target = frame }
     }
 
+    /// Shows a step whose control is on screen at once; waits for one that
+    /// prepares itself, keeping the screen as it is meanwhile.
+    private func move(to newIndex: Int, at now: Date) {
+        if steps[newIndex].prepare == nil, isAvailable(newIndex) {
+            show(newIndex, at: now)
+        } else {
+            phase = .waiting
+            target = nil
+            isBetweenSteps = firstShownAt != nil
+            wait(for: newIndex, at: now)
+        }
+    }
+
+    private func wait(for newIndex: Int, at now: Date) {
+        index = newIndex
+        waitingSince = now
+        foundAt = nil
+        prepare(newIndex)
+    }
+
+    /// Schedules the step's `prepare` for after the current update: a tour
+    /// can start inside a view update, where a scroll asserts.
+    private func prepare(_ stepIndex: Int) {
+        preparation += 1
+        guard let prepare = steps[stepIndex].prepare else { return }
+        let token = preparation
+        schedulePreparation { [weak self] in
+            guard let self, self.preparation == token, self.phase == .waiting, self.index == stepIndex else { return }
+            prepare()
+        }
+    }
+
     private func show(_ newIndex: Int, at now: Date) {
         index = newIndex
+        isBetweenSteps = false
         stepShownAt = now
         if firstShownAt == nil { firstShownAt = now }
         autoDismissElapsed = 0
@@ -242,6 +302,8 @@ public final class CoachMarkTour {
         let duration = firstShownAt.map { (lastUpdate ?? Date()).timeIntervalSince($0) } ?? 0
         let endedAt = index
         phase = .idle
+        preparation += 1
+        isBetweenSteps = false
         target = nil
         interactiveFrame = nil
         isTouching = false
@@ -254,12 +316,17 @@ public final class CoachMarkTour {
         available.indices.contains(index) && available[index]
     }
 
-    private func availableIndex(from start: Int) -> Int? {
-        (start..<steps.count).first { isAvailable($0) }
+    /// A step that can show: its control is on screen, or it can bring it there.
+    private func isCandidate(_ index: Int) -> Bool {
+        isAvailable(index) || steps[index].prepare != nil
     }
 
     private func availableIndex(after current: Int) -> Int? {
-        current + 1 < steps.count ? availableIndex(from: current + 1) : nil
+        steps.indices.dropFirst(current + 1).first { isAvailable($0) }
+    }
+
+    private func candidateIndex(after current: Int) -> Int? {
+        steps.indices.dropFirst(current + 1).first { isCandidate($0) }
     }
 }
 

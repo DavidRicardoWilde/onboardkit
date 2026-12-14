@@ -1,4 +1,4 @@
-# OnboardKit API reference (0.2.0)
+# OnboardKit API reference (0.3.0)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 
@@ -14,6 +14,7 @@ Swift first, Kotlin second. Names, defaults and behaviour match on both platform
 | `accent` | the theme's | Colours the eyebrow, step dots and progress for this step. |
 | `action` | `nil` | A button of the step's own. Tapping it ends the tour (reason `action`), then runs it. |
 | `minimumDwell` | the tour's | This step's minimum time before Next. |
+| `prepare` | `nil` | Brings the control on screen first (a scroll). Run on a later main-loop turn, skipped if the tour moved on; the tour then waits up to `patience` instead of passing the step over. |
 
 ```swift
 CoachMarkStep(target: "backup",
@@ -36,7 +37,31 @@ CoachMarkStep(
 ```
 
 Swift also has an initializer taking `Text` for `eyebrow`, `title` and `message`.
-Steps whose control is not on screen are passed over; Back returns only to steps shown.
+Steps whose control is not on screen are passed over, unless they have `prepare`; Back
+returns only to steps shown. Between steps that prepare themselves, the blocking styles
+keep the screen dimmed and untouchable.
+
+```swift
+ScrollViewReader { proxy in
+    List { row.id("backup").coachMarkTarget("backup") }
+        .coachMarkTour(tour)
+        .onAppear {
+            tour.steps = [CoachMarkStep(target: "backup", title: "Back up your plans",
+                                        message: "Copies go to iCloud every night.",
+                                        prepare: { proxy.scrollTo("backup", anchor: .center) })]
+            tour.startIfNeeded()
+        }
+}
+```
+
+```kotlin
+CoachMarkStep(
+    target = "backup",
+    title = "Back up your plans",
+    message = "Copies go to iCloud every night.",
+    prepare = { scope.launch { listState.animateScrollToItem(backupRow) } },
+)
+```
 
 ## Tour
 

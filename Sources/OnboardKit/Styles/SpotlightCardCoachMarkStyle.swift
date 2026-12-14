@@ -20,12 +20,10 @@ private struct SpotlightCardView: View {
     let configuration: CoachMarkStyleConfiguration
     @Environment(\.coachMarkTheme) private var theme
     @Environment(\.colorSchemeContrast) private var contrast
-    /// The measured height and the step it belongs to, so a size left over
-    /// from the previous step is never used for the next one.
-    @State private var measuredCardHeight: (index: Int, value: CGFloat)?
-    private var cardHeight: CGFloat {
-        measuredCardHeight.flatMap { $0.index == configuration.index ? $0.value : nil } ?? 0
-    }
+    /// The height measured for each step, so one left over from the previous
+    /// step is never used for the next.
+    @State private var measuredCardHeight = CoachMarkCardMeasurement()
+    private var cardHeight: CGFloat { measuredCardHeight.height(forStep: configuration.index) }
     @State private var skipSize = CGSize(width: 96, height: 36)
 
     private let metrics = CoachMarkLayout.Metrics()
@@ -56,7 +54,7 @@ private struct SpotlightCardView: View {
             .frame(width: layout.cardFrame.width)
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-                    measuredCardHeight = (configuration.index, $0)
+                    measuredCardHeight.record($0, forStep: configuration.index)
                 }
             // Outside the measuring modifier, so each step is measured afresh even
             // when it is the same size as the last.
@@ -72,7 +70,12 @@ private struct SpotlightCardView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.18)))
+                    // Nearly opaque, so page text under the dim doesn't show
+                    // through and look cut by the pill.
+                    .background {
+                        Capsule().fill(Color(red: 52 / 255, green: 44 / 255, blue: 68 / 255).opacity(0.96))
+                            .overlay(Capsule().strokeBorder(Color.white.opacity(0.35), lineWidth: 1))
+                    }
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
