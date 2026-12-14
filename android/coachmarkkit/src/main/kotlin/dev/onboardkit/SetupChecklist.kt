@@ -138,6 +138,7 @@ public class SetupChecklist(
  * @param detail A line under the title, such as "Under a minute".
  * @param requires The id of a task that must be done first. Until then this one is locked.
  * @param lockedNote Shown in place of [detail] while locked, such as "Needs a family first".
+ * @param isStarted Begun but not finished, so the card offers to continue it rather than start it.
  */
 @Immutable
 public data class SetupChecklistItem(
@@ -148,6 +149,7 @@ public data class SetupChecklistItem(
     val isDone: Boolean = false,
     val requires: String? = null,
     val lockedNote: String? = null,
+    val isStarted: Boolean = false,
 )
 
 /**

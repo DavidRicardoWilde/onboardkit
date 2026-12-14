@@ -6,6 +6,8 @@ This changelog follows the version tags in Git. See [all tags](https://github.co
 
 - `CoachMarkTour.outsideTap`: `.ignore` (`CoachMarkOutsideTap.Ignore` on Android) keeps a tour open when the dim is tapped, so a tap meant for the page underneath doesn't end it. The default, `.dismiss`, keeps today's behaviour.
 - `CoachMarkTour.allowsBack`: `false` hides Back on every step and makes `back()` do nothing. On by default.
+- `SetupChecklistItem.isStarted`: a task begun but not finished; the card's next-task row then says "Pick up where you left off" instead of "Next up". New label in all six languages.
+- `SetupChecklistCard(allowsHiding:)`: `false` drops the close button, for apps that decide themselves when the card shows.
 - The popover style's close button closes a single coach mark directly rather than through the outside-tap rule.
 
 ## 0.3.0

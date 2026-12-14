@@ -72,6 +72,7 @@ public fun SetupChecklistCard(
     completionMessage: String? = null,
     onShowAll: (() -> Unit)? = null,
     theme: CoachMarkTheme = LocalCoachMarkTheme.current,
+    allowsHiding: Boolean = true,
 ) {
     val resolved = theme.resolve()
     AnimatedContent(
@@ -81,9 +82,35 @@ public fun SetupChecklistCard(
         label = "setupChecklist",
     ) { state ->
         when (state) {
-            SetupChecklist.CardState.Active -> ProgressCard(checklist, resolved, title, onSelect, onShowAll)
+            SetupChecklist.CardState.Active -> ProgressCard(checklist, resolved, title, onSelect, onShowAll, allowsHiding)
             SetupChecklist.CardState.Complete -> CompleteCard(checklist, resolved, completionTitle, completionMessage)
             SetupChecklist.CardState.Hidden -> Spacer(Modifier)
+        }
+    }
+}
+
+@Composable
+private fun HideButton(checklist: SetupChecklist, theme: ResolvedCoachMarkTheme, hideLabel: String) {
+    Box(
+        modifier = Modifier
+            .offset(x = 8.dp)
+            .size(48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = checklist::hide)
+            .semantics { contentDescription = hideLabel }
+            .testTag("setupChecklist.hide"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(
+            Modifier
+                .size(30.dp)
+                .background(theme.onSurface.copy(alpha = 0.06f), CircleShape),
+        ) {
+            val a = size.width * 0.36f
+            val b = size.width * 0.64f
+            val stroke = 2.dp.toPx()
+            drawLine(theme.onSurfaceVariant, Offset(a, a), Offset(b, b), stroke, StrokeCap.Round)
+            drawLine(theme.onSurfaceVariant, Offset(b, a), Offset(a, b), stroke, StrokeCap.Round)
         }
     }
 }
@@ -95,6 +122,7 @@ private fun ProgressCard(
     title: String?,
     onSelect: (SetupChecklistItem) -> Unit,
     onShowAll: (() -> Unit)?,
+    allowsHiding: Boolean,
 ) {
     val accent = theme.accent
     val progress = stringResource(R.string.onboarding_checklist_progress, checklist.doneCount, checklist.count)
@@ -117,28 +145,7 @@ private fun ProgressCard(
                     modifier = Modifier.semantics { heading() },
                 )
             }
-            Box(
-                modifier = Modifier
-                    .offset(x = 8.dp)
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = checklist::hide)
-                    .semantics { contentDescription = hideLabel }
-                    .testTag("setupChecklist.hide"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Canvas(
-                    Modifier
-                        .size(30.dp)
-                        .background(theme.onSurface.copy(alpha = 0.06f), CircleShape),
-                ) {
-                    val a = size.width * 0.36f
-                    val b = size.width * 0.64f
-                    val stroke = 2.dp.toPx()
-                    drawLine(theme.onSurfaceVariant, Offset(a, a), Offset(b, b), stroke, StrokeCap.Round)
-                    drawLine(theme.onSurfaceVariant, Offset(b, a), Offset(a, b), stroke, StrokeCap.Round)
-                }
-            }
+            if (allowsHiding) HideButton(checklist, theme, hideLabel)
         }
         SetupChecklistProgressBar(checklist, theme, progress)
         checklist.nextItem?.let { next ->
@@ -156,7 +163,13 @@ private fun ProgressCard(
                 next.icon?.let { OnboardingIconTile(it, accent) }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        stringResource(R.string.onboarding_checklist_nextUp),
+                        stringResource(
+                            if (next.isStarted) {
+                                R.string.onboarding_checklist_continue
+                            } else {
+                                R.string.onboarding_checklist_nextUp
+                            },
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = theme.onSurfaceVariant,
                     )

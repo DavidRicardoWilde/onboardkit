@@ -14,6 +14,7 @@
 "onboarding.checklist.title" = "Termina la configuración";
 "onboarding.checklist.progress %lld %lld" = "%1$lld de %2$lld listos";
 "onboarding.checklist.nextUp" = "A continuación";
+"onboarding.checklist.continue" = "Continúa donde lo dejaste";
 "onboarding.checklist.seeAll %lld" = "Ver los %lld";
 "onboarding.checklist.hide" = "Ocultar la tarjeta de configuración";
 "onboarding.checklist.allSet" = "Todo listo";

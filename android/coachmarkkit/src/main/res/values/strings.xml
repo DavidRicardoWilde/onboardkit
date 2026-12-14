@@ -16,6 +16,7 @@
     <string name="onboarding_checklist_title">Finish setting up</string>
     <string name="onboarding_checklist_progress">%1$d of %2$d done</string>
     <string name="onboarding_checklist_nextUp">Next up</string>
+    <string name="onboarding_checklist_continue">Pick up where you left off</string>
     <string name="onboarding_checklist_seeAll">See all %1$d</string>
     <string name="onboarding_checklist_hide">Hide the setup card</string>
     <string name="onboarding_checklist_allSet">You’re all set</string>

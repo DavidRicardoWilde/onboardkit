@@ -157,11 +157,12 @@ public struct SetupChecklistItem: Identifiable {
         detail: LocalizedStringKey? = nil,
         systemImage: String? = nil,
         isDone: Bool = false,
+        isStarted: Bool = false,
         requires: String? = nil,
         lockedNote: LocalizedStringKey? = nil
     ) {
         self.init(id: id, title: Text(title), detail: detail.map { Text($0) }, systemImage: systemImage,
-                  isDone: isDone, requires: requires, lockedNote: lockedNote.map { Text($0) })
+                  isDone: isDone, isStarted: isStarted, requires: requires, lockedNote: lockedNote.map { Text($0) })
     }
 
     /// Builds a task from `Text` values, for text that is already localized or styled.
@@ -171,6 +172,7 @@ public struct SetupChecklistItem: Identifiable {
         detail: Text?,
         systemImage: String? = nil,
         isDone: Bool = false,
+        isStarted: Bool = false,
         requires: String? = nil,
         lockedNote: Text? = nil
     ) {
@@ -179,6 +181,7 @@ public struct SetupChecklistItem: Identifiable {
         self.detail = detail
         self.systemImage = systemImage
         self.isDone = isDone
+        self.isStarted = isStarted
         self.requires = requires
         self.lockedNote = lockedNote
     }

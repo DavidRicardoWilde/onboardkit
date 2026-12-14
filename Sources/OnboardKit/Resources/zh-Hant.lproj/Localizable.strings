@@ -14,6 +14,7 @@
 "onboarding.checklist.title" = "完成設定";
 "onboarding.checklist.progress %lld %lld" = "已完成 %1$lld/%2$lld";
 "onboarding.checklist.nextUp" = "下一步";
+"onboarding.checklist.continue" = "繼續上次的進度";
 "onboarding.checklist.seeAll %lld" = "查看全部 %lld 項";
 "onboarding.checklist.hide" = "隱藏設定卡片";
 "onboarding.checklist.allSet" = "全部設定好了";

@@ -189,15 +189,16 @@ and Reduce Motion. Icons are SF Symbol names on iOS and `ImageVector`s on Androi
 | --- | --- | --- |
 | `SetupChecklist(id:version:items:store:)` | `rememberSetupChecklist(id, items, version, store)` | One untitled section. |
 | `SetupChecklist(id:version:sections:store:)` | `rememberSetupChecklist(id, sections, version, store)` | Grouped, e.g. by stage. Non-composable: `SetupChecklist(id, sections, store, version)`, `SetupChecklist.of(id, items, store, version)`. |
-| `SetupChecklistItem(id:title:detail:systemImage:isDone:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. |
+| `SetupChecklistItem(id:title:detail:systemImage:isDone:isStarted:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote, isStarted)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. `isStarted` makes the card say "Pick up where you left off". |
 | `SetupChecklistSection(id:title:note:items:)` | `SetupChecklistSection(id, title, note, items)` | |
 | `setDone(_:_:)` | `setDone(id, isDone)` | Android: or pass items with current `isDone` each composition. |
 | `items`, `count`, `doneCount`, `progress`, `isComplete`, `nextItem`, `isLocked(_:)` | same | Derived. |
 | `cardState`: `.active` / `.complete` / `.hidden` | `CardState.Active` / `Complete` / `Hidden` | Complete = all done, thank-you not yet acknowledged. |
 | `hide()`, `show()`, `acknowledgeCompletion()`, `reset()` | same | Remembered in the `CoachMarkStore` under `<id>.v<version>.hidden` / `.complete`. |
 
-Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:onSelect:onShowAll:)`
-(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme)`)
+Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:allowsHiding:onSelect:onShowAll:)`
+(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme, allowsHiding)`;
+`allowsHiding = false` drops the close button)
 and `SetupChecklistList(_:showsHideButton:onSelect:)` (Kotlin: `SetupChecklistList(checklist, onSelect, modifier, showHideButton, theme)`).
 The card draws nothing when hidden; the list is not scrollable on its own, so wrap it.
 

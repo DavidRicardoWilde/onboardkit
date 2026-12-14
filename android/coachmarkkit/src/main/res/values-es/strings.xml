@@ -16,6 +16,7 @@
     <string name="onboarding_checklist_title">Termina la configuración</string>
     <string name="onboarding_checklist_progress">%1$d de %2$d listos</string>
     <string name="onboarding_checklist_nextUp">A continuación</string>
+    <string name="onboarding_checklist_continue">Continúa donde lo dejaste</string>
     <string name="onboarding_checklist_seeAll">Ver los %1$d</string>
     <string name="onboarding_checklist_hide">Ocultar la tarjeta de configuración</string>
     <string name="onboarding_checklist_allSet">Todo listo</string>

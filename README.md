@@ -553,6 +553,11 @@ task is done it says "You're all set" once, then disappears for good. Give the
 checklist `sections` to group tasks by stage, and raise its `version` when new tasks
 appear, such as at a birth or a plan upgrade, to bring the card back.
 
+Mark a task `isStarted` when it is begun but not finished, and the card offers to pick it
+up where the person left off rather than start it. Pass `allowsHiding: false` when setup
+must be finished, or when your app decides itself when the card shows; the card then has
+no close button.
+
 ### Learn by doing
 
 ```swift

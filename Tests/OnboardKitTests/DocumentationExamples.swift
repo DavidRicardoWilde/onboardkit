@@ -137,7 +137,8 @@ private enum Stage: Hashable { case pregnant, born }
 private struct SetupChecklistExample: View {
     @State private var setup = SetupChecklist(id: "setup", items: [
         SetupChecklistItem(id: "profile", title: "Add a profile", systemImage: "person.crop.circle.badge.plus"),
-        SetupChecklistItem(id: "family", title: "Create your family", detail: "Under a minute", systemImage: "person.2"),
+        SetupChecklistItem(id: "family", title: "Create your family", detail: "Under a minute", systemImage: "person.2",
+                           isStarted: true),
         SetupChecklistItem(id: "invite", title: "Invite a caregiver", systemImage: "envelope",
                            requires: "family", lockedNote: "Needs a family first")
     ])
@@ -147,6 +148,7 @@ private struct SetupChecklistExample: View {
     var body: some View {
         ScrollView {
             SetupChecklistCard(setup) { item in open(item.id) } onShowAll: { showsSetup = true }
+            SetupChecklistCard(setup, allowsHiding: false) { item in open(item.id) }
             Text("Feed")
         }
         .sheet(isPresented: $showsSetup) {
