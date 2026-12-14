@@ -8,8 +8,10 @@ extension View {
     /// popover or a full-screen page, covers the status bar and the sheet's
     /// header, and isn't clipped by the view it is applied to. It follows its
     /// control every frame through scrolling, rotation and sheet animations.
-    /// While no step's control is on screen it shows nothing and blocks no
-    /// touches.
+    /// Until a step's control is on screen it shows nothing and blocks no
+    /// touches. Between steps, while a step's `prepare` brings its control
+    /// into view, a style that blocks the screen keeps it dimmed and
+    /// untouchable.
     public func coachMarkTour(_ tour: CoachMarkTour) -> some View {
         modifier(CoachMarkTourModifier(tour: tour))
     }
@@ -59,6 +61,13 @@ private struct CoachMarkOverlay: View {
                     tour: tour, target: target, accent: tour.step.accent ?? theme.accent ?? .accentColor,
                     contentLayoutDirection: contentLayoutDirection
                 ))
+            } else if tour.isBetweenSteps, style.blocksInteraction {
+                // While the next step's control scrolls into view the page
+                // stays dimmed, and a tap on it does nothing.
+                theme.dim
+                    .contentShape(Rectangle())
+                    .onTapGesture {}
+                    .accessibilityHidden(true)
             }
         }
         .frame(width: tour.container.width, height: tour.container.height, alignment: .topLeading)
@@ -90,21 +99,39 @@ private struct CoachMarkPresenter: UIViewRepresentable {
 
     func updateUIView(_ view: UIView, context: Context) {
         let coordinator = context.coordinator
+        coordinator.tour = tour
+        coordinator.wantsPresented = isPresented
         if isPresented {
-            coordinator.present(from: view, tour: tour, blocksInteraction: blocksInteraction, makeOverlay: makeOverlay)
+            // Built on the next turn of the main loop, not inside this view
+            // update: an overlay hosting controller created during an update
+            // could miss every redraw after its first pass, leaving the card
+            // hidden with only the dim and the ring on screen.
+            let tour = tour, blocksInteraction = blocksInteraction, makeOverlay = makeOverlay
+            Task { @MainActor [weak view] in
+                guard let view, coordinator.wantsPresented else { return }
+                coordinator.present(from: view, tour: tour, blocksInteraction: blocksInteraction,
+                                    makeOverlay: makeOverlay)
+            }
         } else {
             coordinator.close()
         }
     }
 
     static func dismantleUIView(_ view: UIView, coordinator: Coordinator) {
+        // Also a tour asked for but not built yet, so it never stays
+        // "presented" with nothing on screen to end it.
+        coordinator.wantsPresented = false
         coordinator.tour?.cancel()
         coordinator.close()
     }
 
     @MainActor
     final class Coordinator: NSObject {
-        private(set) var tour: CoachMarkTour?
+        /// The tour last passed in, presented or not.
+        var tour: CoachMarkTour?
+        /// The latest `isPresented`, so a deferred `present` that lands after
+        /// the tour ended does nothing.
+        var wantsPresented = false
         private var window: CoachMarkWindow?
         private weak var hostWindow: UIWindow?
         private var displayLink: CADisplayLink?
@@ -114,21 +141,26 @@ private struct CoachMarkPresenter: UIViewRepresentable {
         func present(from view: UIView, tour: CoachMarkTour, blocksInteraction: Bool,
                      makeOverlay: @escaping () -> AnyView) {
             guard window == nil else { return }
-            // The host's view may not be in its window on the first pass.
+            // The host's view may not be in its window on the first pass: try
+            // once more on the next turn of the main loop.
             guard let host = view.window, let scene = host.windowScene else {
                 guard !isRetrying else { return }
                 isRetrying = true
                 Task { @MainActor [weak self, weak view] in
-                    guard let self, let view else { return }
+                    guard let self else { return }
                     self.isRetrying = false
-                    if tour.isPresented {
-                        self.present(from: view, tour: tour, blocksInteraction: blocksInteraction,
-                                     makeOverlay: makeOverlay)
+                    guard self.wantsPresented, tour.isPresented else { return }
+                    guard let view, view.window != nil else {
+                        // Still not on screen: end it unrecorded, so it isn't
+                        // left running with nothing drawn and shows next time.
+                        tour.cancel()
+                        return
                     }
+                    self.present(from: view, tour: tour, blocksInteraction: blocksInteraction,
+                                 makeOverlay: makeOverlay)
                 }
                 return
             }
-            self.tour = tour
             hostWindow = host
             let window = CoachMarkWindow(windowScene: scene)
             window.tour = tour
@@ -154,7 +186,6 @@ private struct CoachMarkPresenter: UIViewRepresentable {
         func close() {
             displayLink?.invalidate()
             displayLink = nil
-            tour = nil
             guard let window else { return }
             self.window = nil
             let host = hostWindow
@@ -201,7 +232,12 @@ private final class CoachMarkWindow: UIWindow {
     var blocksInteraction = true
 
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        guard let tour, tour.showsTarget else { return nil }
+        guard let tour else { return nil }
+        // Between steps the page stays untouchable, even where nothing is drawn.
+        if blocksInteraction, tour.isBetweenSteps {
+            return super.hitTest(point, with: event) ?? rootViewController?.view
+        }
+        guard tour.showsTarget else { return nil }
         if !blocksInteraction {
             guard let frame = tour.interactiveFrame, frame.contains(point) else { return nil }
         }

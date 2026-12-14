@@ -55,11 +55,37 @@ final class CoachMarkLayoutTests: XCTestCase {
         XCTAssertEqual(CoachMarkLayout.cornerRadius(of: capsule, shape: .roundedRect(cornerRadius: 12)), 16)
     }
 
-    func testSkipMovesBesideTheCardWhenTheCornerIsCovered() throws {
+    func testSkipSitsInTheTopLeftCornerWhenItIsFree() throws {
+        let layout = try XCTUnwrap(CoachMarkLayout(
+            target: CGRect(x: 170, y: 400, width: 44, height: 44), container: screen, safeArea: safeArea,
+            cardHeight: 200, skipSize: CGSize(width: 96, height: 36)))
+        XCTAssertEqual(layout.skipFrame, CGRect(x: 20, y: 63, width: 96, height: 36))
+    }
+
+    func testSkipMovesToTheTopRightCornerWhenTheLeftIsCovered() throws {
         let layout = try XCTUnwrap(CoachMarkLayout(
             target: CGRect(x: 16, y: 62, width: 44, height: 44), container: screen, safeArea: safeArea,
             cardHeight: 200, skipSize: CGSize(width: 96, height: 36)))
+        XCTAssertEqual(layout.skipFrame, CGRect(x: 274, y: 63, width: 96, height: 36))
+    }
+
+    func testSkipMovesBesideTheCardWhenBothCornersAreCovered() throws {
+        let layout = try XCTUnwrap(CoachMarkLayout(
+            target: CGRect(x: 16, y: 62, width: 358, height: 44), container: screen, safeArea: safeArea,
+            cardHeight: 200, shape: .roundedRect(cornerRadius: 12), skipSize: CGSize(width: 96, height: 36)))
         let skip = try XCTUnwrap(layout.skipFrame)
         XCTAssertGreaterThan(skip.minY, layout.cardFrame.maxY)
+        XCTAssertEqual(skip.minX, layout.cardFrame.minX)
+    }
+
+    func testCardMeasurementBelongsToItsStep() {
+        var measurement = CoachMarkCardMeasurement()
+        XCTAssertEqual(measurement.height(forStep: 0), 0)
+        measurement.record(180, forStep: 0)
+        XCTAssertEqual(measurement.height(forStep: 0), 180)
+        XCTAssertEqual(measurement.height(forStep: 1), 0, "the next step never borrows the last one's height")
+        measurement.record(180, forStep: 1)
+        XCTAssertEqual(measurement.height(forStep: 1), 180, "a card as tall as the last one still shows")
+        XCTAssertEqual(measurement.height(forStep: 0), 0)
     }
 }

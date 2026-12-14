@@ -16,8 +16,9 @@ import kotlin.math.min
  * fits above the bottom safe area, else over it, else on the side with more
  * room; it never leaves the safe area, and the arrow sits on the card's edge
  * under (or over) the target's centre, clear of the rounded corners. Skip
- * tour sits in the top start corner unless that covers the spotlight or the
- * card; then it goes on the far side of the card.
+ * tour sits in the top left corner unless that covers the spotlight or the
+ * card, then in the top right corner, and only when both are taken on the
+ * far side of the card, where it would sit on the page's content.
  */
 public data class CoachMarkLayout(
     val spot: Box,
@@ -145,7 +146,7 @@ public data class CoachMarkLayout(
             val arrowMin = left + metrics.arrowInset
             val arrowX = target.centerX.coerceIn(arrowMin, max(arrowMin, card.right - metrics.arrowInset))
             val skip = skipWidth?.let {
-                skipBox(it, skipHeight, spot, card, edge, safeArea, containerHeight, metrics)
+                skipBox(it, skipHeight, spot, card, edge, safeArea, containerWidth, containerHeight, metrics)
             }
             return CoachMarkLayout(
                 spot = spot,
@@ -182,11 +183,17 @@ public data class CoachMarkLayout(
             card: Box,
             edge: Edge,
             safeArea: Insets,
+            containerWidth: Float,
             containerHeight: Float,
             metrics: Metrics,
         ): Box {
-            val corner = Box(safeArea.left + metrics.gutter, safeArea.top + metrics.skipTop, width, height)
-            if (!corner.intersects(spot.outset(metrics.skipSpacing)) && !corner.intersects(card)) return corner
+            val top = safeArea.top + metrics.skipTop
+            val corners = listOf(
+                Box(safeArea.left + metrics.gutter, top, width, height),
+                Box(containerWidth - safeArea.right - metrics.gutter - width, top, width, height),
+            )
+            val spotZone = spot.outset(metrics.skipSpacing)
+            corners.firstOrNull { !it.intersects(spotZone) && !it.intersects(card) }?.let { return it }
             val beyond = if (edge == Edge.Below) {
                 card.bottom + metrics.skipSpacing
             } else {

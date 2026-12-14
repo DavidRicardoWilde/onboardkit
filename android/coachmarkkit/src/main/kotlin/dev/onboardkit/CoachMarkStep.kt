@@ -23,6 +23,11 @@ import kotlin.time.Duration
  * @param accent This step's accent, in place of the theme's.
  * @param action A button that ends the tour and does something, such as "Add one now".
  * @param minimumDwell This step's minimum time before Next, in place of the tour's.
+ * @param prepare Brings the control on screen before the step shows, such as
+ *   a scroll to it. The tour runs it on a later turn of the main thread, and
+ *   skips it if the tour has ended or moved on by then. It then waits up to
+ *   [CoachMarkTiming.patience] for the control rather than passing the step
+ *   over, keeping the screen dimmed between steps.
  */
 @Immutable
 public data class CoachMarkStep(
@@ -34,6 +39,7 @@ public data class CoachMarkStep(
     val accent: Color? = null,
     val action: CoachMarkAction? = null,
     val minimumDwell: Duration? = null,
+    val prepare: (() -> Unit)? = null,
 )
 
 /** A step's own button. It ends the tour, then runs [perform]. */

@@ -77,7 +77,7 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.2.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.3.0"))
 ],
 targets: [
     .target(
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.3.0")
 }
 ```
 
@@ -256,6 +256,7 @@ The Android demo has the same settings screen and sample page as the iOS one.
 | `accent` | the theme's | Colours the eyebrow, step dots and progress for this step. |
 | `action` | `nil` | A button of the step's own. Tapping it ends the tour, then runs the action. |
 | `minimumDwell` | the tour's | This step's minimum time before Next. |
+| `prepare` | `nil` | Brings the control on screen before the step shows, such as a scroll to it. |
 
 ```swift
 CoachMarkStep(target: "backup",
@@ -272,6 +273,58 @@ leaves out the step dots and Skip.
 Steps whose control is not on screen when the tour reaches them are passed over, and Back
 returns only to steps that were shown. If no step's control appears within the
 `patience` time, the tour ends with `.unavailable` and is not marked as seen.
+
+### Controls further down a scrolling page
+
+Give a step `prepare` to scroll its control into view. The tour runs it on a later turn
+of the main loop, never inside a view update (where `ScrollViewProxy.scrollTo` asserts),
+and skips it if the tour has ended or moved on by then. It then waits up to `patience`
+for the control instead of passing the step over; between steps the blocking styles keep
+the screen dimmed and take every touch, so the page can't be used half way through a
+tour. If the control never appears, the tour moves on to the next step, or finishes.
+
+```swift
+struct SettingsView: View {
+    @State private var tour = CoachMarkTour(id: "settings", steps: [])
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            List {
+                Toggle("Back up every night", isOn: .constant(false))
+                    .id("backup")
+                    .coachMarkTarget("backup")
+            }
+            .coachMarkTour(tour)
+            .onAppear {
+                tour.steps = [
+                    CoachMarkStep(target: "backup",
+                                  title: "Back up your plans",
+                                  message: "Copies go to iCloud every night.",
+                                  shape: .roundedRect(cornerRadius: 10),
+                                  prepare: { proxy.scrollTo("backup", anchor: .center) })
+                ]
+                tour.startIfNeeded()
+            }
+        }
+    }
+}
+```
+
+```kotlin
+val listState = rememberLazyListState()
+val scope = rememberCoroutineScope()
+val tour = rememberCoachMarkTour(
+    id = "settings",
+    steps = listOf(
+        CoachMarkStep(
+            target = "backup",
+            title = "Back up your plans",
+            message = "Copies go to iCloud every night.",
+            prepare = { scope.launch { listState.animateScrollToItem(backupRow) } },
+        ),
+    ),
+)
+```
 
 ## Styles
 

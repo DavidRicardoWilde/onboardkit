@@ -2,7 +2,14 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/onboardkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/onboardkit/releases) for the canonical release history.
 
-## Unreleased (0.2.0)
+## Unreleased (0.3.0)
+
+- `CoachMarkStep.prepare` brings a step's control on screen first, such as a scroll to it. It runs on a later turn of the main loop, never inside a view update (where `ScrollViewProxy.scrollTo` asserts), and is skipped if the tour ended or moved on. The tour then waits up to `patience` for that control instead of passing the step over, and the blocking styles keep the screen dimmed and untouchable between steps. A tour that gives up on its last steps after showing some finishes, rather than ending as unavailable.
+- iOS: the overlay window is built on the next turn of the main loop rather than inside a view update, where its card could miss every redraw and stay hidden. A tour whose view is removed before its overlay is built now ends as unavailable instead of staying presented, and a host view that never reaches a window ends the tour instead of retrying every turn.
+- Skip tour moves to the top right corner when the top left one covers the spotlight or the card, and only falls back to beside the card when both are covered. Its pill is nearly opaque, so page text under the dim no longer shows through it.
+- Each card's measured height is kept with its step (`CoachMarkCardMeasurement` on iOS), so a step never borrows the previous one's height.
+
+## 0.2.0
 
 - Onboarding components beyond coach marks, on both platforms: `SetupChecklist` with `SetupChecklistCard` and `SetupChecklistList`; `FirstUseGuide` with `FirstUseGuideView`; `Nudge` with `NudgeCard` and a `NudgeStore`; `MilestoneView` (`Milestone` on Android); `OnboardingChoiceList`; `OnboardingPage`; `SkipConfirmationView` (`SkipConfirmation` on Android); `TeachingEmptyState`; and `GuidancePacer` with `startIfNeeded(pacer:)` to keep guidance to one thing at a time.
 - New labels for these components in all six languages.

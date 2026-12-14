@@ -98,6 +98,7 @@ const en: Content = {
               ['`accent`', 'the theme’s', 'Colors the eyebrow, step dots and progress for this step.'],
               ['`action`', 'none', 'A button of the step’s own. Tapping it ends the tour, then runs the action.'],
               ['`minimumDwell`', 'the tour’s', 'This step’s minimum time before Next.'],
+              ['`prepare`', 'none', 'Brings the control on screen first, such as a scroll to it. Runs after the current view update; the tour then waits for the control instead of passing the step over.'],
             ],
           },
         },
@@ -108,6 +109,7 @@ const en: Content = {
           list: [
             'A step whose control is not on screen when the tour reaches it is passed over.',
             'Back returns only to steps that were shown.',
+            'A step with `prepare` is not passed over: the tour runs it, keeps the screen dimmed, and waits up to `patience` for its control.',
             'If no step’s control appears within the `patience` time, the tour ends as unavailable and is not marked as seen, so it shows next time.',
           ],
         },

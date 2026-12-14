@@ -23,6 +23,13 @@ public struct CoachMarkStep {
     public var action: CoachMarkAction?
     /// Overrides the tour's minimum time before Next, for this step only.
     public var minimumDwell: Duration?
+    /// Brings the control on screen before the step shows, such as a scroll
+    /// to it with `ScrollViewProxy.scrollTo`. The tour runs it on a later
+    /// turn of the main loop, never inside a view update, and skips it if the
+    /// tour has ended or moved on by then. It then waits up to
+    /// `CoachMarkTiming.patience` for the control rather than passing the
+    /// step over, keeping the screen dimmed between steps.
+    public var prepare: (@MainActor () -> Void)?
 
     public init(
         target: String,
@@ -32,10 +39,11 @@ public struct CoachMarkStep {
         shape: CoachMarkSpotShape = .circle,
         accent: Color? = nil,
         action: CoachMarkAction? = nil,
-        minimumDwell: Duration? = nil
+        minimumDwell: Duration? = nil,
+        prepare: (@MainActor () -> Void)? = nil
     ) {
         self.init(target: target, eyebrow: eyebrow.map { Text($0) }, title: Text(title), message: Text(message),
-                  shape: shape, accent: accent, action: action, minimumDwell: minimumDwell)
+                  shape: shape, accent: accent, action: action, minimumDwell: minimumDwell, prepare: prepare)
     }
 
     /// Builds a step from `Text` values, for text that is already localized or styled.
@@ -47,7 +55,8 @@ public struct CoachMarkStep {
         shape: CoachMarkSpotShape = .circle,
         accent: Color? = nil,
         action: CoachMarkAction? = nil,
-        minimumDwell: Duration? = nil
+        minimumDwell: Duration? = nil,
+        prepare: (@MainActor () -> Void)? = nil
     ) {
         self.target = target
         self.eyebrow = eyebrow
@@ -57,6 +66,7 @@ public struct CoachMarkStep {
         self.accent = accent
         self.action = action
         self.minimumDwell = minimumDwell
+        self.prepare = prepare
     }
 }
 

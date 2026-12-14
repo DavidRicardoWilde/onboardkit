@@ -3,7 +3,7 @@ name: onboardkit
 description: Adds coach marks, feature tours, inline tips and the rest of onboarding (setup checklists, just-in-time nudges, first-use guides, first-win screens, choice lists, skip confirmations, teaching empty states) to SwiftUI (iOS 17+) and Jetpack Compose (Android API 24+) apps with OnboardKit. Use when the user wants to point at a control and explain it, build a first-run or "what's new" tour, show a tip once, help people who skipped onboarding finish setup, or mentions OnboardKit, coachMarkTarget, coachMarkTour, CoachMarkHost, SetupChecklist or Nudge.
 license: MIT
 metadata:
-  library-version: "0.2.0"
+  library-version: "0.3.0"
   repository: https://github.com/DavidRicardoWilde/onboardkit
 ---
 
@@ -19,12 +19,12 @@ controls are tagged with `coachMarkTarget(id)`, and a style draws each step.
    build with Compose means Android. Do both if the app has both.
 2. **Install** (skip if `OnboardKit` / `dev.onboardkit` is already imported):
    - Swift Package Manager: `https://github.com/DavidRicardoWilde/onboardkit.git`,
-     `.upToNextMinor(from: "0.2.0")`, product `OnboardKit`, package `onboardkit`.
+     `.upToNextMinor(from: "0.3.0")`, product `OnboardKit`, package `onboardkit`.
      For an Xcode project with no `Package.swift`, tell the user to add it under
      **File › Add Package Dependencies…** unless you can edit the project safely.
    - Gradle: add `maven("https://jitpack.io")` to `dependencyResolutionManagement.repositories`
      in `settings.gradle.kts`, then
-     `implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")`.
+     `implementation("com.github.DavidRicardoWilde:onboardkit:0.3.0")`.
 3. **Tag each control** the tour talks about with a unique, stable id.
 4. **Describe the steps** and create the tour once per screen.
 5. **Attach the tour** to the screen and start it with `startIfNeeded()`.
@@ -99,6 +99,10 @@ fun ListsScreen() {
 - **Ids must match exactly.** `CoachMarkStep(target:)` uses the same string as
   `coachMarkTarget(_:)`. A step whose control is not on screen is skipped; if no control
   appears within `patience` (3 s), the tour ends as `.unavailable` and shows again next time.
+- **A control further down a scrolling page needs `prepare`.** Give its step
+  `prepare: { proxy.scrollTo("id", anchor: .center) }` (Compose:
+  `prepare = { scope.launch { listState.animateScrollToItem(i) } }`) instead of scrolling
+  yourself before `start()`; the tour runs it after the view update and waits for the control.
 - **Create the tour once.** SwiftUI: `@State private var tour = CoachMarkTour(…)`
   (it is `@Observable`; never a computed property or `let` in `body`). Compose:
   `rememberCoachMarkTour(…)`, never `CoachMarkTour(…)` inside a composable.

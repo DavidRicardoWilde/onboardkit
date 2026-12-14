@@ -12,9 +12,10 @@ import CoreGraphics
 /// under it when it fits between the target and the bottom safe area, else
 /// over it, else on the side with more room; it never leaves the safe area,
 /// and the arrow sits on the card's edge under (or over) the target's centre,
-/// clear of the card's corners. Skip tour sits in the top leading corner
-/// unless that covers the spotlight or the card; then it goes on the far
-/// side of the card.
+/// clear of the card's corners. Skip tour sits in the top left corner
+/// unless that covers the spotlight or the card, then in the top right
+/// corner, and only when both are taken on the far side of the card, where
+/// it would sit on the page's content.
 public struct CoachMarkLayout: Equatable, Sendable {
     public struct Insets: Equatable, Sendable {
         public var top: CGFloat
@@ -122,10 +123,16 @@ public struct CoachMarkLayout: Equatable, Sendable {
         arrowBase = CGPoint(x: arrowX, y: side == .below ? card.minY : card.maxY)
 
         skipFrame = skipSize.map { size in
-            let corner = CGRect(origin: CGPoint(x: safeArea.leading + metrics.gutter,
-                                                y: safeArea.top + metrics.skipTop), size: size)
+            let top = safeArea.top + metrics.skipTop
+            let corners = [
+                CGRect(origin: CGPoint(x: safeArea.leading + metrics.gutter, y: top), size: size),
+                CGRect(origin: CGPoint(x: container.width - safeArea.trailing - metrics.gutter - size.width, y: top),
+                       size: size)
+            ]
             let spotZone = spot.insetBy(dx: -metrics.skipSpacing, dy: -metrics.skipSpacing)
-            if !corner.intersects(spotZone), !corner.intersects(card) { return corner }
+            if let corner = corners.first(where: { !$0.intersects(spotZone) && !$0.intersects(card) }) {
+                return corner
+            }
             let beyond = side == .below ? card.maxY + metrics.skipSpacing
                                         : card.minY - metrics.skipSpacing - size.height
             let maxY = max(safeArea.top, container.height - safeArea.bottom - size.height)
@@ -156,5 +163,28 @@ public struct CoachMarkLayout: Equatable, Sendable {
 
     private static func clamp(_ value: CGFloat, _ lower: CGFloat, _ upper: CGFloat) -> CGFloat {
         min(max(value, lower), upper)
+    }
+}
+
+/// A card's measured height, kept with the step it was measured for.
+///
+/// A step never borrows another's height: its card stays hidden until it has
+/// been measured itself, then shows. Resetting the height to zero when the
+/// step changed instead raced with the measurement: when the reset landed
+/// after the new card had reported its height, and that height didn't change
+/// again, the card stayed hidden and the step showed only the dim and the
+/// ring.
+struct CoachMarkCardMeasurement: Equatable {
+    private(set) var step = -1
+    private(set) var height: CGFloat = 0
+
+    /// The card's height for `step`, or 0 while that step's card hasn't been measured.
+    func height(forStep step: Int) -> CGFloat {
+        step == self.step ? height : 0
+    }
+
+    mutating func record(_ height: CGFloat, forStep step: Int) {
+        self.step = step
+        self.height = height
     }
 }
