@@ -146,6 +146,8 @@ public struct SetupChecklistItem: Identifiable {
     public var detail: Text?
     public var systemImage: String?
     public var isDone: Bool
+    /// Begun but not finished, so the card offers to continue it rather than start it.
+    public var isStarted: Bool
     /// The id of a task that must be done first. Until then this one is locked.
     public var requires: String?
     /// Shown in place of `detail` while locked, such as "Needs a family first".
