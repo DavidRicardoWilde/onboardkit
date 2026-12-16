@@ -196,6 +196,35 @@ final class CoachMarkTourTests: XCTestCase {
         XCTAssertEqual(events.last.flatMap(reason), .finished)
     }
 
+    func testIgnoredOutsideTapKeepsTheTourOpen() {
+        let (tour, _) = makeTour()
+        tour.outsideTap = .ignore
+        tour.start()
+        tick(tour, at: 0)
+        tour.tapOutside()
+        XCTAssertEqual(tour.phase, .showing)
+        XCTAssertEqual(tour.index, 0)
+
+        let (single, _) = makeTour(["a"])
+        single.outsideTap = .ignore
+        single.start()
+        tick(single, at: 0)
+        single.tapOutside()
+        XCTAssertEqual(single.phase, .showing)
+    }
+
+    func testBackCanBeTurnedOff() {
+        let (tour, _) = makeTour()
+        tour.allowsBack = false
+        tour.start()
+        tick(tour, at: 0)
+        tour.next()
+        tick(tour, at: 0.016)
+        XCTAssertFalse(tour.canGoBack)
+        tour.back()
+        XCTAssertEqual(tour.index, 1)
+    }
+
     func testActionEndsTourThenRuns() {
         var ran = false
         let store = InMemoryCoachMarkStore()

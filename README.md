@@ -77,7 +77,7 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.3.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.4.0"))
 ],
 targets: [
     .target(
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.3.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.4.0")
 }
 ```
 
@@ -387,6 +387,21 @@ CoachMarkTiming(
 The clocks pause while the app is in the background, and with VoiceOver or TalkBack
 running auto-dismiss is turned off so a step never leaves mid-sentence.
 
+### Taps on the dim and Back
+
+A tap on the dim skips a tour, or closes a single coach mark. When people often tap
+the page underneath by mistake, keep the tour open instead; Next, Done, the step's
+action and Skip tour stay the ways out. Back can be turned off too, for short tours
+whose cards already carry a step action beside Next.
+
+```swift
+let tour = CoachMarkTour(id: "lists", steps: steps, outsideTap: .ignore, allowsBack: false)
+```
+
+```kotlin
+val tour = rememberCoachMarkTour("lists", steps, outsideTap = CoachMarkOutsideTap.Ignore, allowsBack = false)
+```
+
 ## Showing once
 
 `startIfNeeded()` starts the tour unless it has been seen, and returns whether it started.
@@ -537,6 +552,11 @@ button that hides it (`show()` brings it back, such as from a Settings row). Whe
 task is done it says "You're all set" once, then disappears for good. Give the
 checklist `sections` to group tasks by stage, and raise its `version` when new tasks
 appear, such as at a birth or a plan upgrade, to bring the card back.
+
+Mark a task `isStarted` when it is begun but not finished, and the card offers to pick it
+up where the person left off rather than start it. Pass `allowsHiding: false` when setup
+must be finished, or when your app decides itself when the card shows; the card then has
+no close button.
 
 ### Learn by doing
 

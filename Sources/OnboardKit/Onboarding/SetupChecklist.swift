@@ -146,6 +146,8 @@ public struct SetupChecklistItem: Identifiable {
     public var detail: Text?
     public var systemImage: String?
     public var isDone: Bool
+    /// Begun but not finished, so the card offers to continue it rather than start it.
+    public var isStarted: Bool
     /// The id of a task that must be done first. Until then this one is locked.
     public var requires: String?
     /// Shown in place of `detail` while locked, such as "Needs a family first".
@@ -157,11 +159,12 @@ public struct SetupChecklistItem: Identifiable {
         detail: LocalizedStringKey? = nil,
         systemImage: String? = nil,
         isDone: Bool = false,
+        isStarted: Bool = false,
         requires: String? = nil,
         lockedNote: LocalizedStringKey? = nil
     ) {
         self.init(id: id, title: Text(title), detail: detail.map { Text($0) }, systemImage: systemImage,
-                  isDone: isDone, requires: requires, lockedNote: lockedNote.map { Text($0) })
+                  isDone: isDone, isStarted: isStarted, requires: requires, lockedNote: lockedNote.map { Text($0) })
     }
 
     /// Builds a task from `Text` values, for text that is already localized or styled.
@@ -171,6 +174,7 @@ public struct SetupChecklistItem: Identifiable {
         detail: Text?,
         systemImage: String? = nil,
         isDone: Bool = false,
+        isStarted: Bool = false,
         requires: String? = nil,
         lockedNote: Text? = nil
     ) {
@@ -179,6 +183,7 @@ public struct SetupChecklistItem: Identifiable {
         self.detail = detail
         self.systemImage = systemImage
         self.isDone = isDone
+        self.isStarted = isStarted
         self.requires = requires
         self.lockedNote = lockedNote
     }

@@ -16,6 +16,7 @@
     <string name="onboarding_checklist_title">설정 마치기</string>
     <string name="onboarding_checklist_progress">%2$d개 중 %1$d개 완료</string>
     <string name="onboarding_checklist_nextUp">다음 단계</string>
+    <string name="onboarding_checklist_continue">이어서 하기</string>
     <string name="onboarding_checklist_seeAll">%1$d개 모두 보기</string>
     <string name="onboarding_checklist_hide">설정 카드 숨기기</string>
     <string name="onboarding_checklist_allSet">모두 준비됐어요</string>

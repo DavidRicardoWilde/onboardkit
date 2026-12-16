@@ -10,7 +10,7 @@
       "name": "onboardkit",
       "source": "./",
       "description": "Teaches Claude Code to add coach marks, feature tours and inline tips with OnboardKit, on iOS and Android.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "license": "MIT",
       "homepage": "https://davidricardowilde.github.io/onboardkit/",
       "repository": "https://github.com/DavidRicardoWilde/onboardkit",

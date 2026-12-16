@@ -235,6 +235,37 @@ class CoachMarkTourTest {
     }
 
     @Test
+    fun ignoredOutsideTapKeepsTheTourOpen() {
+        val tour = makeTour()
+        tour.outsideTap = CoachMarkOutsideTap.Ignore
+        tour.start()
+        tour.tick(0.0)
+        tour.tapOutside()
+        assertEquals(CoachMarkTour.Phase.Showing, tour.phase)
+        assertEquals(0, tour.index)
+
+        val single = makeTour(listOf("a"))
+        single.outsideTap = CoachMarkOutsideTap.Ignore
+        single.start()
+        single.tick(0.0)
+        single.tapOutside()
+        assertEquals(CoachMarkTour.Phase.Showing, single.phase)
+    }
+
+    @Test
+    fun backCanBeTurnedOff() {
+        val tour = makeTour()
+        tour.allowsBack = false
+        tour.start()
+        tour.tick(0.0)
+        tour.next()
+        tour.tick(0.016)
+        assertFalse(tour.canGoBack)
+        tour.back()
+        assertEquals(1, tour.index)
+    }
+
+    @Test
     fun actionEndsTourThenRuns() {
         var ran = false
         val tour = CoachMarkTour(

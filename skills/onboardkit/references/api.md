@@ -1,4 +1,4 @@
-# OnboardKit API reference (0.3.0)
+# OnboardKit API reference (0.4.0)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 
@@ -68,13 +68,16 @@ CoachMarkStep(
 ```swift
 CoachMarkTour(id: String, version: Int = 1, steps: [CoachMarkStep],
               timing: CoachMarkTiming = .default,
-              store: CoachMarkStore = UserDefaultsCoachMarkStore.standard)
+              store: CoachMarkStore = UserDefaultsCoachMarkStore.standard,
+              outsideTap: CoachMarkOutsideTap = .dismiss, allowsBack: Bool = true)
 ```
 
 ```kotlin
 rememberCoachMarkTour(id: String, steps: List<CoachMarkStep>, version: Int = 1,
-                      timing: CoachMarkTiming = CoachMarkTiming(), store: CoachMarkStore? = null)
-// Outside composition: CoachMarkTour(id, steps, store, version = 1, timing = CoachMarkTiming())
+                      timing: CoachMarkTiming = CoachMarkTiming(), store: CoachMarkStore? = null,
+                      outsideTap: CoachMarkOutsideTap = CoachMarkOutsideTap.Dismiss, allowsBack: Boolean = true)
+// Outside composition: CoachMarkTour(id, steps, store, version = 1, timing = CoachMarkTiming(),
+//                                    outsideTap = CoachMarkOutsideTap.Dismiss, allowsBack = true)
 ```
 
 | Member | Meaning |
@@ -86,6 +89,8 @@ rememberCoachMarkTour(id: String, steps: List<CoachMarkStep>, version: Int = 1,
 | `next()`, `back()`, `skip()` | Drive it from code. |
 | `isPresented`, `phase`, `index`, `hasBeenSeen` | State, observable on both platforms. |
 | `onEvent` | Analytics callback, see Events. |
+| `outsideTap` | `.dismiss` (default: a tap on the dim skips a tour or closes a single mark) or `.ignore` (Kotlin `Dismiss`/`Ignore`). |
+| `allowsBack` | `false` hides Back on every step. Default `true`. |
 | `CoachMarkTour.isEnabled` | Static switch; `false` stops every tour and inline tip. |
 
 Seen state is keyed by `id` and `version`. iOS: `UserDefaults.standard`, prefix
@@ -184,15 +189,16 @@ and Reduce Motion. Icons are SF Symbol names on iOS and `ImageVector`s on Androi
 | --- | --- | --- |
 | `SetupChecklist(id:version:items:store:)` | `rememberSetupChecklist(id, items, version, store)` | One untitled section. |
 | `SetupChecklist(id:version:sections:store:)` | `rememberSetupChecklist(id, sections, version, store)` | Grouped, e.g. by stage. Non-composable: `SetupChecklist(id, sections, store, version)`, `SetupChecklist.of(id, items, store, version)`. |
-| `SetupChecklistItem(id:title:detail:systemImage:isDone:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. |
+| `SetupChecklistItem(id:title:detail:systemImage:isDone:isStarted:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote, isStarted)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. `isStarted` makes the card say "Pick up where you left off". |
 | `SetupChecklistSection(id:title:note:items:)` | `SetupChecklistSection(id, title, note, items)` | |
 | `setDone(_:_:)` | `setDone(id, isDone)` | Android: or pass items with current `isDone` each composition. |
 | `items`, `count`, `doneCount`, `progress`, `isComplete`, `nextItem`, `isLocked(_:)` | same | Derived. |
 | `cardState`: `.active` / `.complete` / `.hidden` | `CardState.Active` / `Complete` / `Hidden` | Complete = all done, thank-you not yet acknowledged. |
 | `hide()`, `show()`, `acknowledgeCompletion()`, `reset()` | same | Remembered in the `CoachMarkStore` under `<id>.v<version>.hidden` / `.complete`. |
 
-Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:onSelect:onShowAll:)`
-(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme)`)
+Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:allowsHiding:onSelect:onShowAll:)`
+(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme, allowsHiding)`;
+`allowsHiding = false` drops the close button)
 and `SetupChecklistList(_:showsHideButton:onSelect:)` (Kotlin: `SetupChecklistList(checklist, onSelect, modifier, showHideButton, theme)`).
 The card draws nothing when hidden; the list is not scrollable on its own, so wrap it.
 

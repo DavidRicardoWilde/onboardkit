@@ -16,6 +16,7 @@
     <string name="onboarding_checklist_title">完成設定</string>
     <string name="onboarding_checklist_progress">已完成 %1$d/%2$d</string>
     <string name="onboarding_checklist_nextUp">下一步</string>
+    <string name="onboarding_checklist_continue">繼續上次的進度</string>
     <string name="onboarding_checklist_seeAll">查看全部 %1$d 項</string>
     <string name="onboarding_checklist_hide">隱藏設定卡片</string>
     <string name="onboarding_checklist_allSet">全部設定好了</string>

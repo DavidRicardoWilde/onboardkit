@@ -14,6 +14,7 @@
 "onboarding.checklist.title" = "Finish setting up";
 "onboarding.checklist.progress %lld %lld" = "%1$lld of %2$lld done";
 "onboarding.checklist.nextUp" = "Next up";
+"onboarding.checklist.continue" = "Pick up where you left off";
 "onboarding.checklist.seeAll %lld" = "See all %lld";
 "onboarding.checklist.hide" = "Hide the setup card";
 "onboarding.checklist.allSet" = "You’re all set";

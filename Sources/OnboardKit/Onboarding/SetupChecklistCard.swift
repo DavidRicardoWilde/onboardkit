@@ -21,6 +21,7 @@ public struct SetupChecklistCard: View {
     private let completionMessage: Text?
     private let onSelect: (SetupChecklistItem) -> Void
     private let onShowAll: (() -> Void)?
+    private let allowsHiding: Bool
     @Environment(\.coachMarkTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -31,14 +32,19 @@ public struct SetupChecklistCard: View {
     ///   - onSelect: Opens the screen that does a task.
     ///   - onShowAll: Opens the full list, usually `SetupChecklistList` in a sheet.
     ///     Without it the card has no "See all" button.
+    ///   - allowsHiding: Whether the card has a close button that hides it for
+    ///     good. Turn it off when setup must be finished, or when the app decides
+    ///     itself when the card shows.
     public init(
         _ checklist: SetupChecklist,
         title: LocalizedStringKey? = nil,
         completionTitle: LocalizedStringKey? = nil,
         completionMessage: LocalizedStringKey? = nil,
+        allowsHiding: Bool = true,
         onSelect: @escaping (SetupChecklistItem) -> Void,
         onShowAll: (() -> Void)? = nil
     ) {
+        self.allowsHiding = allowsHiding
         self.checklist = checklist
         self.title = title.map { Text($0) }
         self.completionTitle = completionTitle.map { Text($0) }
@@ -72,19 +78,7 @@ public struct SetupChecklistCard: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 Spacer(minLength: 8)
-                Button(action: checklist.hide) {
-                    Image(systemName: "xmark")
-                        .font(.footnote.weight(.bold))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 30, height: 30)
-                        .background(Color.primary.opacity(0.06), in: Circle())
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .padding(.trailing, -8)
-                .accessibilityLabel(Text("onboarding.checklist.hide", bundle: .module))
-                .accessibilityIdentifier("setupChecklist.hide")
+                if allowsHiding { hideButton }
             }
             SetupChecklistProgressBar(checklist: checklist, accent: accent)
             if let next = checklist.nextItem {
@@ -92,7 +86,9 @@ public struct SetupChecklistCard: View {
                     HStack(spacing: 12) {
                         OnboardingIconTile(systemImage: next.systemImage ?? "circle.dashed", accent: accent)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("onboarding.checklist.nextUp", bundle: .module)
+                            Text(next.isStarted ? LocalizedStringKey("onboarding.checklist.continue")
+                                                : LocalizedStringKey("onboarding.checklist.nextUp"),
+                                 bundle: .module)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             next.title
@@ -127,6 +123,22 @@ public struct SetupChecklistCard: View {
         .onboardingCard(theme)
         .accessibilityElement(children: .contain)
         .transition(.opacity)
+    }
+
+    private var hideButton: some View {
+        Button(action: checklist.hide) {
+            Image(systemName: "xmark")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.secondary)
+                .frame(width: 30, height: 30)
+                .background(Color.primary.opacity(0.06), in: Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.trailing, -8)
+        .accessibilityLabel(Text("onboarding.checklist.hide", bundle: .module))
+        .accessibilityIdentifier("setupChecklist.hide")
     }
 
     private var completeCard: some View {

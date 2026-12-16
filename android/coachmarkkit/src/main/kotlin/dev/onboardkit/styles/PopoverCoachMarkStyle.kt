@@ -184,7 +184,7 @@ private fun CloseButton(scope: CoachMarkStyleScope, theme: ResolvedCoachMarkThem
         modifier = Modifier
             .size(36.dp)
             .clip(CircleShape)
-            .clickable(role = Role.Button) { if (scope.isTour) scope.skip() else scope.tapOutside() }
+            .clickable(role = Role.Button) { if (scope.isTour) scope.skip() else scope.next() }
             .semantics { contentDescription = label }
             .testTag("coachMark.close"),
         contentAlignment = Alignment.Center,

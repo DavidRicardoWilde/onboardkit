@@ -50,6 +50,10 @@ public class CoachMarkTour(
     /** Bump to show a changed tour again to people who saw an older one. */
     public val version: Int = 1,
     timing: CoachMarkTiming = CoachMarkTiming(),
+    /** What a tap on the dim does. A tour is skipped by default. */
+    outsideTap: CoachMarkOutsideTap = CoachMarkOutsideTap.Dismiss,
+    /** Whether the card offers Back to the previous step. On by default. */
+    allowsBack: Boolean = true,
 ) {
     public enum class Phase {
         /** Not started, or ended. */
@@ -64,6 +68,8 @@ public class CoachMarkTour(
 
     public var steps: List<CoachMarkStep> by mutableStateOf(steps)
     public var timing: CoachMarkTiming by mutableStateOf(timing)
+    public var outsideTap: CoachMarkOutsideTap by mutableStateOf(outsideTap)
+    public var allowsBack: Boolean by mutableStateOf(allowsBack)
 
     /** Every step shown and how the tour ended, for analytics or logging. */
     public var onEvent: ((CoachMarkEvent) -> Unit)? = null
@@ -123,7 +129,7 @@ public class CoachMarkTour(
     internal val nextIndex: Int? get() = candidateIndexAfter(index)
     internal val previousIndex: Int? get() = (0 until index).lastOrNull(::isCandidate)
     internal val isLastStep: Boolean get() = nextIndex == null
-    internal val canGoBack: Boolean get() = previousIndex != null
+    internal val canGoBack: Boolean get() = allowsBack && previousIndex != null
     internal val canAdvance: Boolean get() = dwellRemaining == 0
 
     /** The step is on screen with its control in view, so the overlay should take touches. */
@@ -178,7 +184,7 @@ public class CoachMarkTour(
     }
 
     public fun back() {
-        if (phase != Phase.Showing) return
+        if (phase != Phase.Showing || !allowsBack) return
         val previous = previousIndex ?: return
         move(previous, lastUpdate ?: 0L)
     }
@@ -196,8 +202,13 @@ public class CoachMarkTour(
         action.perform()
     }
 
-    /** A tap outside the coach mark: a tour is skipped, a single coach mark closes. */
+    /**
+     * A tap outside the coach mark: with [CoachMarkOutsideTap.Dismiss], a tour
+     * is skipped and a single coach mark closes; with [CoachMarkOutsideTap.Ignore],
+     * nothing happens.
+     */
     internal fun tapOutside() {
+        if (outsideTap != CoachMarkOutsideTap.Dismiss) return
         if (isTour) skip() else if (canAdvance) next()
     }
 
@@ -368,18 +379,36 @@ public fun rememberCoachMarkTour(
     version: Int = 1,
     timing: CoachMarkTiming = CoachMarkTiming(),
     store: CoachMarkStore? = null,
+    outsideTap: CoachMarkOutsideTap = CoachMarkOutsideTap.Dismiss,
+    allowsBack: Boolean = true,
 ): CoachMarkTour {
     val context = LocalContext.current
     val tour = remember(id, version) {
-        CoachMarkTour(id, steps, store ?: SharedPreferencesCoachMarkStore.from(context), version, timing)
+        CoachMarkTour(
+            id, steps, store ?: SharedPreferencesCoachMarkStore.from(context), version, timing, outsideTap, allowsBack
+        )
     }
     // Applied after composition, so changing steps or timing never writes state mid-composition.
     SideEffect {
         tour.steps = steps
         tour.timing = timing
+        tour.outsideTap = outsideTap
+        tour.allowsBack = allowsBack
         if (store != null) tour.store = store
     }
     return tour
+}
+
+/** What a tap on the dim around a coach mark does. */
+public enum class CoachMarkOutsideTap {
+    /** Skips a tour, or closes a single coach mark. The default. */
+    Dismiss,
+
+    /**
+     * Nothing: a tap meant for the page underneath doesn't end the tour.
+     * Next, Done, the step's action and Skip tour are the ways out.
+     */
+    Ignore,
 }
 
 /** How a tour ended. */
