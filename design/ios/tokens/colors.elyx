@@ -1,0 +1,28 @@
+import "./colors-dark.elyx" as dark
+
+// iOS system colours the demo app's Form, List, sheets and navigation bar resolve to.
+// The app tints everything rose (.tint(rose)), so links, steppers and checkmarks are rose.
+@variants(dark.iosDark)
+export ios = tokens {
+  grouped-background: #f2f2f7,
+  cell: #ffffff,
+  label: #000000,
+  secondary-label: #3c3c4399,
+  tertiary-label: #3c3c434d,
+  separator: #3c3c434a,
+  tint: #d96690,
+  tint-12: #d966901f,
+  destructive: #ff3b30,
+  // Stepper and bordered button background (tertiarySystemFill / tint at 15%)
+  stepper-fill: #7676801f,
+  bordered-fill: #d9669026,
+  // Track of ProgressView
+  progress-track: #78788033,
+  // iOS 26 glass toolbar buttons and the sheet behind
+  glass: #ffffffcc,
+  glass-border: #0000000d,
+  sheet-backdrop: #00000033,
+  grabber: #3c3c434d,
+  status: #000000,
+  home-indicator: #000000
+}

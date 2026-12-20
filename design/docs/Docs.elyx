@@ -1,0 +1,26 @@
+import "./screens/site.elyx" as Site
+
+home = frame : Site.home {
+  left: 0px,
+  top: 0px
+}
+
+homeDark = frame : Site.homeDark {
+  left: 1640px,
+  top: 0px
+}
+
+homeMobile = frame : Site.homeMobile {
+  left: 3280px,
+  top: 0px
+}
+
+stylesPage = frame : Site.stylesPage {
+  left: 3870px,
+  top: 0px
+}
+
+stylesAndroid = frame : Site.stylesAndroid {
+  left: 5510px,
+  top: 0px
+}

@@ -1,0 +1,3602 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/components/parts.elyx" as P
+import "design/components/styles.elyx" as S
+import "design/components/onboarding.elyx" as O
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/stack.svg" as stackIcon
+import "design/assets/icons/list.svg" as listIcon
+import "design/assets/icons/chevron-back.svg" as chevronBackIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/cart.svg" as cartIcon
+import "design/assets/icons/cart-filled.svg" as cartFilledIcon
+import "design/assets/icons/run.svg" as runIcon
+import "design/assets/icons/book.svg" as bookIcon
+import "design/assets/icons/creditcard.svg" as creditcardIcon
+import "design/assets/icons/airplane.svg" as airplaneIcon
+import "design/assets/icons/leaf.svg" as leafIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/star.svg" as starIcon
+import "design/assets/icons/date-range.svg" as dateRangeIcon
+import "design/assets/icons/place.svg" as placeIcon
+import "design/assets/icons/favorite.svg" as favoriteIcon
+import "design/assets/icons/face.svg" as faceIcon
+import "design/assets/icons/person.svg" as personIcon
+import "design/assets/icons/email.svg" as emailIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/create.svg" as createIcon
+import "design/assets/icons/home.svg" as homeIcon
+import "design/assets/icons/account-circle.svg" as accountCircleIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/group.svg" as groupIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/cloud.svg" as cloudIcon
+import "design/assets/icons/drop.svg" as dropIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/group-off.svg" as groupOffIcon
+import "design/assets/icons/cloud-off.svg" as cloudOffIcon
+import "design/assets/icons/key.svg" as keyIcon
+import "design/assets/icons/family.svg" as familyIcon
+import "design/android/tokens/colors.elyx" as D
+import "design/android/components/chrome.elyx" as UI
+
+@with-context(platform="android")
+file {}
+
+export sampleList = frame {
+  doc: "SampleList: full screen on the background colour, the top row (Close, Weekly plan, the switcher), two cards of list rows divided from 72 dp, and the New list FAB. Android lists Budget and Travel only.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 120px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export spotlight1 = frame {
+  doc: "CoachMarkStyle.SpotlightCard, step 1 of 3, laid out as on iOS within the system bars.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 652px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, arrow, card, skip],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 348px,
+        top: 64px,
+        width: 52px,
+        height: 52px,
+        corner-radius: 26px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 346.5px,
+      top: 62.5px,
+      width: 55px,
+      height: 55px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 27.5px
+    }
+
+    arrow = asset : S.popoverArrowUp {
+      ignore-stack: .true,
+      left: 356px,
+      top: 130px,
+      width: 16px,
+      height: 8px,
+      fill: C.ok.surface
+    }
+
+    card = frame : S.spotlightCard {
+      ignore-stack: .true,
+      left: 32px,
+      top: 138px
+    }
+
+    skip = frame : P.skipPill {
+      ignore-stack: .true,
+      left: 20px,
+      top: 52px
+    }
+  }
+}
+
+export spotlight2 = frame {
+  doc: "CoachMarkStyle.SpotlightCard, step 2 of 3, laid out as on iOS within the system bars.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 1184px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, arrow, card, skip],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 12px,
+        top: 248px,
+        width: 388px,
+        height: 87px,
+        corner-radius: 18px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 10.5px,
+      top: 246.5px,
+      width: 391px,
+      height: 90px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 19.5px
+    }
+
+    arrow = asset : S.popoverArrowUp {
+      ignore-stack: .true,
+      left: 198px,
+      top: 349px,
+      width: 16px,
+      height: 8px,
+      fill: C.ok.surface
+    }
+
+    card = frame : S.spotlightCardStep2 {
+      ignore-stack: .true,
+      left: 26px,
+      top: 357px
+    }
+
+    skip = frame : P.skipPill {
+      ignore-stack: .true,
+      left: 20px,
+      top: 52px
+    }
+  }
+}
+
+export spotlight3 = frame {
+  doc: "CoachMarkStyle.SpotlightCard, step 3 of 3, laid out as on iOS within the system bars.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 1716px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, arrow, card, skip],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 140.5px,
+        top: 815px,
+        width: 131px,
+        height: 64px,
+        corner-radius: 32px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 139px,
+      top: 813.5px,
+      width: 134px,
+      height: 67px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 33.5px
+    }
+
+    arrow = asset : S.popoverArrowDown {
+      ignore-stack: .true,
+      left: 198px,
+      top: 793px,
+      width: 16px,
+      height: 8px,
+      fill: C.ok.surface
+    }
+
+    card = frame : S.spotlightCardStep3 {
+      ignore-stack: .true,
+      left: 26px,
+      top: 602px
+    }
+
+    skip = frame : P.skipPill {
+      ignore-stack: .true,
+      left: 20px,
+      top: 52px
+    }
+  }
+}
+
+export popover1 = frame {
+  doc: "CoachMarkStyle.Popover, step 1 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 2248px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [arrow, card],
+
+    arrow = asset : S.popoverArrowUp {
+      ignore-stack: .true,
+      left: 365px,
+      top: 118px,
+      width: 18px,
+      height: 9px
+    }
+
+    card = frame : S.popover {
+      ignore-stack: .true,
+      left: 96px,
+      top: 127px
+    }
+  }
+}
+
+export popover2 = frame {
+  doc: "CoachMarkStyle.Popover, step 2 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 2780px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [arrow, card],
+
+    arrow = asset : S.popoverArrowUp {
+      ignore-stack: .true,
+      left: 197px,
+      top: 337px,
+      width: 18px,
+      height: 9px
+    }
+
+    card = frame : S.popoverStep2 {
+      ignore-stack: .true,
+      left: 56px,
+      top: 346px
+    }
+  }
+}
+
+export cutout1 = frame {
+  doc: "CoachMarkStyle.Cutout(), step 1 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 3312px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, leader, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.deep-dim,
+      filter: {type: .gaussian-blur, radius: 10px},
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: -30px,
+        top: -30px,
+        width: 472px,
+        height: 975px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 346px,
+        top: 62px,
+        width: 56px,
+        height: 56px,
+        corner-radius: 28px,
+        fill: #000000
+      }
+    }
+
+    leader = frame {
+      ignore-stack: .true,
+      left: 370px,
+      top: 122px,
+      width: 1px,
+      height: 20px,
+      fill: C.ok.cutout-leader
+    }
+
+    card = frame : S.cutout {
+      ignore-stack: .true,
+      left: 24px,
+      top: 146px,
+      width: 364px
+    }
+  }
+}
+
+export cutout2 = frame {
+  doc: "CoachMarkStyle.Cutout(), step 2 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 3844px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, leader, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.deep-dim,
+      filter: {type: .gaussian-blur, radius: 10px},
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: -30px,
+        top: -30px,
+        width: 472px,
+        height: 975px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 10px,
+        top: 246px,
+        width: 392px,
+        height: 91px,
+        corner-radius: 20px,
+        fill: #000000
+      }
+    }
+
+    leader = frame {
+      ignore-stack: .true,
+      left: 34px,
+      top: 341px,
+      width: 1px,
+      height: 20px,
+      fill: C.ok.cutout-leader
+    }
+
+    card = frame : S.cutoutStep2 {
+      ignore-stack: .true,
+      left: 24px,
+      top: 365px,
+      width: 364px
+    }
+  }
+}
+
+export cutout3 = frame {
+  doc: "CoachMarkStyle.Cutout(), step 3 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 4376px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, leader, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.deep-dim,
+      filter: {type: .gaussian-blur, radius: 10px},
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: -30px,
+        top: -30px,
+        width: 472px,
+        height: 975px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 138.5px,
+        top: 813px,
+        width: 135px,
+        height: 68px,
+        corner-radius: 34px,
+        fill: #000000
+      }
+    }
+
+    leader = frame {
+      ignore-stack: .true,
+      left: 162.5px,
+      top: 789px,
+      width: 1px,
+      height: 20px,
+      fill: C.ok.cutout-leader
+    }
+
+    card = frame : S.cutoutStep3 {
+      ignore-stack: .true,
+      left: 24px,
+      top: 634px,
+      width: 364px
+    }
+  }
+}
+
+export sheet1 = frame {
+  doc: "CoachMarkStyle.Sheet, step 1 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 4908px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      opacity: 0.75,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 348px,
+        top: 64px,
+        width: 52px,
+        height: 52px,
+        corner-radius: 26px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 346.5px,
+      top: 62.5px,
+      width: 55px,
+      height: 55px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 27.5px
+    }
+
+    card = frame : S.sheet {
+      ignore-stack: .true,
+      left: 0px,
+      top: 604px
+    }
+  }
+}
+
+export sheet2 = frame {
+  doc: "CoachMarkStyle.Sheet, step 2 of 3.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 5440px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      opacity: 0.75,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 12px,
+        top: 248px,
+        width: 388px,
+        height: 87px,
+        corner-radius: 18px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 10.5px,
+      top: 246.5px,
+      width: 391px,
+      height: 90px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 19.5px
+    }
+
+    card = frame : S.sheetStep2 {
+      ignore-stack: .true,
+      left: 0px,
+      top: 604px
+    }
+  }
+}
+
+export sheet3 = frame {
+  doc: "CoachMarkStyle.Sheet, step 3 of 3, from the top.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 5972px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, todayTitle, today, moreTitle, more, bottom, gestureBar, tour],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  tour = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 412px,
+    height: 915px,
+    children: [dim, ring, card],
+
+    dim = boolean {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 915px,
+      operation: .subtract,
+      fill: C.ok.dim,
+      opacity: 0.75,
+      children: [screen, hole],
+
+      screen = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 412px,
+        height: 915px,
+        fill: #000000
+      }
+
+      hole = shape {
+        type: .rect,
+        left: 140.5px,
+        top: 815px,
+        width: 131px,
+        height: 64px,
+        corner-radius: 32px,
+        fill: #000000
+      }
+    }
+
+    ring = frame {
+      ignore-stack: .true,
+      left: 139px,
+      top: 813.5px,
+      width: 134px,
+      height: 67px,
+      border: {color: C.ok.ring, width: M.mx.ring-width},
+      corner-radius: 33.5px
+    }
+
+    card = frame : S.sheetTop {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px
+    }
+  }
+}
+
+export inlineTip = frame {
+  doc: "CoachMarkInlineTip under the top row and coachMarkBeacon on the switcher.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 6504px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, top, tip, todayTitle, today, moreTitle, more, bottom, gestureBar, beacon],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  top = frame : UI.topRow {
+    width: 100%
+  }
+
+  tip = frame : S.inlineTip {
+    width: 100%
+  }
+
+  todayTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "On your Today screen"
+    }
+  }
+
+  today = frame : UI.card {
+    width: 100%,
+    overrides: [insert(groceries, after = .nil), insert(d1, after = groceries), insert(workouts, after = d1), insert(d2, after = workouts), insert(reading, after = d2)],
+
+    groceries = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: cartFilledIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Groceries"
+        }
+
+        subtitle {
+          contents: "Milk, eggs, coffee"
+        }
+
+        progress {
+          value {
+            width: 30%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    workouts = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: favoriteIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Workouts"
+        }
+
+        subtitle {
+          contents: "3 of 4 this week"
+        }
+
+        progress {
+          value {
+            width: 75%
+          }
+        }
+      }
+    }
+
+    d2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    reading = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: starIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Reading"
+        }
+
+        subtitle {
+          contents: "Chapter 12 of 30"
+        }
+
+        progress {
+          value {
+            width: 40%
+          }
+        }
+      }
+    }
+  }
+
+  moreTitle = frame : UI.sectionTitle {
+    width: 100%,
+    padding: [8px, 16px, 0px],
+
+    label {
+      contents: "More lists"
+    }
+  }
+
+  more = frame : UI.card {
+    width: 100%,
+    overrides: [insert(budget, after = .nil), insert(d1, after = budget), insert(travel, after = d1)],
+
+    budget = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: dateRangeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Budget"
+        }
+
+        subtitle {
+          contents: "Monthly spending"
+        }
+
+        progress {
+          value {
+            width: 60%
+          }
+        }
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 72px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    travel = frame : UI.listRow {
+      width: 100%,
+
+      tile {
+        glyph {
+          contents: placeIcon
+        }
+      }
+
+      words {
+        title {
+          contents: "Travel"
+        }
+
+        subtitle {
+          contents: "Lisbon in March"
+        }
+
+        progress {
+          value {
+            width: 10%
+          }
+        }
+      }
+    }
+  }
+
+  bottom = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 819px,
+    width: 412px,
+    height: 56px,
+    layout: {stack: {justify-content: .center}},
+    children: [add],
+
+    add = frame : UI.fab {}
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+
+  beacon = frame : P.beacon {
+    ignore-stack: .true,
+    left: 379px,
+    top: 55px
+  }
+}

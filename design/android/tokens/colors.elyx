@@ -1,0 +1,27 @@
+import "./colors-dark.elyx" as dark
+
+// The demo's MaterialTheme: lightColorScheme(primary = Rose, background = #F2F2F7,
+// surface = White); dark mode uses darkColorScheme(primary = Rose). Other roles are the
+// Material 3 baseline. android/demo/src/main/kotlin/dev/onboardkit/demo/MainActivity.kt
+@variants(dark.mdDark)
+export md = tokens {
+  primary: #d96690,
+  primary-12: #d966901f,
+  // LinearProgressIndicator track: ProgressIndicatorDefaults.linearTrackColor (secondaryContainer)
+  track: #e8def8,
+  on-primary: #ffffff,
+  background: #f2f2f7,
+  surface: #ffffff,
+  on-surface: #1d1b20,
+  on-surface-6: #1d1b200f,
+  on-surface-variant: #49454f,
+  surface-container-highest: #e6e0e9,
+  outline: #79747e,
+  outline-variant: #cac4d0,
+  disabled-container: #1d1b201f,
+  disabled-content: #1d1b2061,
+  // The demo's red for Forget seen tours and Reset everything
+  danger: #e5484d,
+  status: #1d1b20,
+  gesture: #1d1b20
+}

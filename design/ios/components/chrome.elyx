@@ -1,0 +1,797 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/ios/tokens/colors.elyx" as I
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/stack.svg" as stackIcon
+import "design/assets/icons/chevron-back.svg" as chevronBackIcon
+import "design/assets/icons/chevron.svg" as chevronIcon
+import "design/assets/icons/check.svg" as checkIcon
+import "design/assets/icons/minus.svg" as minusIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/unfold-more.svg" as unfoldMoreIcon
+import "design/assets/icons/cart.svg" as cartIcon
+
+// The iOS demo app's chrome (OnboardKitDemo, iOS 26 on iPhone 17 Pro, 402 × 874 pt): a
+// NavigationStack with a grouped Form, the sample list in a sheet, and Onboarding patterns.
+
+export statusBar = frame {
+  doc: "Status bar, 54 pt (iPhone 17 Pro, 402 × 874 pt).",
+  left: 360px,
+  top: 0px,
+  width: 402px,
+  height: 54px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  padding: [18px, 32px, 0px, 48px],
+  children: [time, indicators],
+
+  time = text {
+    fill: I.ios.status,
+    contents: "9:41",
+    font-size: T.typo.headline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  indicators = frame {
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [signal, wifi, battery],
+
+    signal = frame {
+      width: 18px,
+      height: 11px,
+      fill: I.ios.status,
+      corner-radius: 2px
+    }
+
+    wifi = frame {
+      width: 16px,
+      height: 11px,
+      fill: I.ios.status,
+      corner-radius: [8px, 8px, 2px, 2px]
+    }
+
+    battery = frame {
+      width: 27px,
+      height: 13px,
+      layout: {stack: {}},
+      border: opacity(I.ios.status, 40%),
+      corner-radius: 4px,
+      padding: 2px,
+      children: [level],
+
+      level = frame {
+        width: 100%,
+        height: 100%,
+        fill: I.ios.status,
+        corner-radius: 2px
+      }
+    }
+  }
+}
+export homeIndicator = frame {
+  doc: "Home indicator, 34 pt bottom safe area.",
+  left: 360px,
+  top: 154px,
+  width: 402px,
+  height: 34px,
+  layout: {stack: {align-items: .end, justify-content: .center}},
+  padding: [0px, 0px, 8px],
+  children: [bar],
+
+  bar = frame {
+    width: 139px,
+    height: 5px,
+    fill: I.ios.home-indicator,
+    corner-radius: 100px
+  }
+}
+export glassButton = frame {
+  doc: "iOS 26 toolbar button: a 44 pt glass circle with the tinted symbol. Close (xmark) here; Switch lists (square.stack) and Back (chevron.left) override the glyph.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 360px,
+  top: 288px,
+  width: 44px,
+  height: 44px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: I.ios.glass,
+  border: I.ios.glass-border,
+  corner-radius: 100px,
+  shadow: {drop-shadow: {color: #0000000f, offset: point(0px, 2px), blur-radius: 12px}},
+  children: [glyph],
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: I.ios.tint,
+    contents: closeIcon
+  }
+}
+export navInline = frame {
+  doc: "Inline navigation bar in a sheet: Close (cancellationAction) and Switch lists (primaryAction, the tour's first target) as glass circles, title headline.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 360px,
+  top: 432px,
+  width: 402px,
+  height: 60px,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  padding: [8px, 16px],
+  children: [leading, title, trailing],
+
+  leading = frame {
+    width: 44px,
+    height: 44px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: I.ios.glass,
+    border: I.ios.glass-border,
+    corner-radius: 100px,
+    shadow: {drop-shadow: {color: #0000000f, offset: point(0px, 2px), blur-radius: 12px}},
+    children: [glyph],
+
+    glyph = asset {
+      width: 20px,
+      height: 20px,
+      fill: I.ios.tint,
+      contents: closeIcon
+    }
+  }
+
+  title = text {
+    fill: I.ios.label,
+    contents: "Weekly plan",
+    font-size: T.typo.headline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  trailing = frame {
+    width: 44px,
+    height: 44px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: I.ios.glass,
+    border: I.ios.glass-border,
+    corner-radius: 100px,
+    shadow: {drop-shadow: {color: #0000000f, offset: point(0px, 2px), blur-radius: 12px}},
+    children: [glyph],
+
+    glyph = asset {
+      width: 20px,
+      height: 20px,
+      fill: I.ios.tint,
+      contents: stackIcon
+    }
+  }
+}
+export navLarge = frame {
+  doc: "Large title with a glass Back button, as on Onboarding patterns.",
+  left: 360px,
+  top: 592px,
+  width: 402px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  padding: [4px, 16px, 8px],
+  children: [bar, title],
+
+  bar = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    children: [back],
+
+    back = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: I.ios.glass,
+      border: I.ios.glass-border,
+      corner-radius: 100px,
+      shadow: {drop-shadow: {color: #0000000f, offset: point(0px, 2px), blur-radius: 12px}},
+      children: [glyph],
+
+      glyph = asset {
+        width: 22px,
+        height: 22px,
+        fill: I.ios.label,
+        contents: chevronBackIcon
+      }
+    }
+  }
+
+  title = text {
+    fill: I.ios.label,
+    contents: "Onboarding",
+    font-size: T.typo.large-title,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+}
+export navLargeRoot = frame {
+  doc: "Large title at the root of the NavigationStack (DemoView).",
+  left: 360px,
+  top: 793px,
+  width: 402px,
+  layout: {stack: {direction: .column}},
+  padding: [8px, 16px, 8px],
+  children: [title],
+
+  title = text {
+    fill: I.ios.label,
+    contents: "OnboardKit",
+    font-size: T.typo.large-title,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+}
+export sectionHeader = frame {
+  doc: "Form/List section header, iOS 26: sentence case, subheadline semibold, secondary.",
+  left: 360px,
+  top: 950px,
+  width: 370px,
+  layout: {stack: {}},
+  padding: [0px, 16px, 8px],
+  children: [label],
+
+  label = text {
+    fill: I.ios.secondary-label,
+    contents: "Style",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+}
+export sectionFooter = frame {
+  doc: "Section footer: footnote, secondary.",
+  left: 360px,
+  top: 1076px,
+  width: 370px,
+  layout: {stack: {}},
+  padding: [8px, 16px, 0px],
+  children: [label],
+
+  label = text {
+    width: 100%,
+    fill: I.ios.secondary-label,
+    contents: "Auto-dismiss pauses while you touch the coach mark and is off while VoiceOver runs.",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export cellGroup = frame {
+  doc: "Inset grouped section background: secondarySystemGroupedBackground, radius 26 (iOS 26). Rows are inserted.",
+  left: 360px,
+  top: 1216px,
+  width: 370px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.cell,
+  corner-radius: 26px,
+  overflow: .clip
+}
+@variants(rowLink, rowDestructive, rowFootnote)
+export rowText = frame {
+  doc: "Plain row: body text, 52 pt minimum, separator inset 16. Hide the separator on a group's last row.",
+  left: 360px,
+  top: 1316px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    min-height: 52px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [11px, 16px],
+    children: [title],
+
+    title = text {
+      width: 100%,
+      fill: I.ios.label,
+      contents: "Groceries",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+export rowLink = frame : rowText {
+  doc: "Button row in a Form: the label in the tint.",
+  left: 360px,
+  top: 1469px,
+  content {
+    title {
+      contents: "Open the sample list",
+      fill: I.ios.tint
+    }
+  }
+}
+export rowDestructive = frame : rowText {
+  doc: "Button(role: .destructive): systemRed label.",
+  left: 360px,
+  top: 1622px,
+  content {
+    title {
+      contents: "Forget seen tours",
+      fill: I.ios.destructive
+    }
+  }
+}
+export rowFootnote = frame : rowText {
+  doc: "Events section row: footnote.",
+  left: 1122px,
+  top: 0px,
+  content {
+    min-height: 40px,
+
+    title {
+      contents: "Shown step 1: switcher",
+      font-size: T.typo.footnote
+    }
+  }
+}
+@variants(rowCheckOff)
+export rowCheck = frame {
+  doc: "Inline Picker option, selected: body label and a tinted checkmark.",
+  left: 1122px,
+  top: 141px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    min-height: 52px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [11px, 16px],
+    children: [title, check],
+
+    title = text {
+      width: 100%,
+      fill: I.ios.label,
+      contents: "Spotlight card",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    check = asset {
+      width: 20px,
+      height: 20px,
+      fill: I.ios.tint,
+      contents: checkIcon
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+export rowCheckOff = frame : rowCheck {
+  doc: "Inline Picker option, not selected.",
+  left: 1122px,
+  top: 294px,
+  content {
+    title {
+      contents: "Popover"
+    }
+
+    check {
+      display: .hidden
+    }
+  }
+}
+export rowNav = frame {
+  doc: "NavigationLink row: label and a tertiary chevron.",
+  left: 1122px,
+  top: 447px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    min-height: 52px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [11px, 16px],
+    children: [title, chevron],
+
+    title = text {
+      width: 100%,
+      fill: I.ios.label,
+      contents: "Onboarding patterns",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    chevron = asset {
+      width: 14px,
+      height: 14px,
+      fill: I.ios.tertiary-label,
+      contents: chevronIcon
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+export rowStepper = frame {
+  doc: "Stepper row: label and a 94 × 32 capsule stepper; − is dimmed at the lower bound.",
+  left: 1122px,
+  top: 600px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    min-height: 52px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [11px, 16px],
+    children: [title, stepper],
+
+    title = text {
+      width: 100%,
+      fill: I.ios.label,
+      contents: "Auto-dismiss: off",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    stepper = frame {
+      width: 94px,
+      height: 32px,
+      layout: {stack: {align-items: .center}},
+      fill: I.ios.stepper-fill,
+      corner-radius: 100px,
+      children: [minus, divider, plus],
+
+      minus = frame {
+        width: 100%,
+        height: 100%,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        children: [glyph],
+
+        glyph = asset {
+          width: 18px,
+          height: 18px,
+          fill: I.ios.tertiary-label,
+          contents: minusIcon
+        }
+      }
+
+      divider = frame {
+        width: 1px,
+        height: 18px,
+        fill: I.ios.separator
+      }
+
+      plus = frame {
+        width: 100%,
+        height: 100%,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        children: [glyph],
+
+        glyph = asset {
+          width: 18px,
+          height: 18px,
+          fill: I.ios.label,
+          contents: addIcon
+        }
+      }
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+@variants(rowPickerDisabled)
+export rowPicker = frame {
+  doc: "Menu Picker row: label, the value in the tint and up-down chevrons. Disabled (secondary, both parts) while Auto-dismiss is off.",
+  left: 1122px,
+  top: 755px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    min-height: 52px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [11px, 16px],
+    children: [title, value],
+
+    title = text {
+      width: 100%,
+      fill: I.ios.label,
+      contents: "Indicator",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    value = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [label, chevrons],
+
+      label = text {
+        fill: I.ios.tint,
+        contents: "Bar",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+
+      chevrons = asset {
+        width: 16px,
+        height: 16px,
+        fill: I.ios.tint,
+        contents: unfoldMoreIcon
+      }
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+export rowPickerDisabled = frame : rowPicker {
+  doc: "Disabled: Auto-dismiss is off.",
+  left: 1122px,
+  top: 908px,
+  content {
+    title {
+      fill: I.ios.tertiary-label
+    }
+
+    value {
+      label {
+        fill: I.ios.tertiary-label
+      }
+
+      chevrons {
+        fill: I.ios.tertiary-label
+      }
+    }
+  }
+}
+export listRow = frame {
+  doc: "Sample list row: a 40 pt icon on the tint at 12% (radius 11), headline title, subheadline secondary subtitle and a tinted ProgressView; 4 pt vertical padding inside the List row.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 1122px,
+  top: 1061px,
+  width: 100%,
+  layout: {stack: {direction: .column}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    padding: [15px, 16px],
+    children: [tile, words],
+
+    tile = frame {
+      width: 40px,
+      height: 40px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: I.ios.tint-12,
+      corner-radius: 11px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: I.ios.tint,
+        contents: cartIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [title, subtitle, progress],
+
+      title = text {
+        fill: I.ios.label,
+        contents: "Groceries",
+        font-size: T.typo.headline,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      subtitle = text {
+        fill: I.ios.secondary-label,
+        contents: "Milk, eggs, coffee",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+
+      progress = frame {
+        width: 100%,
+        height: 4px,
+        layout: {stack: {}},
+        fill: I.ios.progress-track,
+        corner-radius: 100px,
+        overflow: .clip,
+        children: [value],
+
+        value = frame {
+          width: 30%,
+          height: 100%,
+          fill: I.ios.tint,
+          corner-radius: 100px
+        }
+      }
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 70px],
+    children: [line],
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: I.ios.separator
+    }
+  }
+}
+export newListButton = frame {
+  doc: "New list: a tinted capsule, 50 pt high, 22 pt side padding, body semibold white. The tour's third target, in the bottom safe-area inset.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 1122px,
+  top: 1243px,
+  height: 50px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: I.ios.tint,
+  corner-radius: 100px,
+  padding: [0px, 22px],
+  shadow: {drop-shadow: {color: #d9669040, offset: point(0px, 6px), blur-radius: 16px}},
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: C.ok.white,
+    contents: addIcon
+  }
+
+  label = text {
+    fill: C.ok.white,
+    contents: "New list",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+}
+@variants(borderedProminent, borderedDisabled, plainButton)
+export borderedButton = frame {
+  doc: "Button with .buttonStyle(.bordered): tint at 15%, tinted label, capsule (iOS 26).",
+  left: 1122px,
+  top: 1393px,
+  height: 34px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: I.ios.bordered-fill,
+  corner-radius: 100px,
+  padding: [0px, 14px],
+  children: [label],
+
+  label = text {
+    fill: I.ios.tint,
+    contents: "Log a record (3)",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export borderedProminent = frame : borderedButton {
+  doc: ".borderedProminent: tint fill, white label.",
+  left: 1122px,
+  top: 1527px,
+  fill: I.ios.tint,
+
+  label {
+    contents: "Tap (0)",
+    fill: C.ok.white
+  }
+}
+export borderedDisabled = frame : borderedButton {
+  doc: "Bordered and disabled (Finish before the first tap).",
+  left: 1122px,
+  top: 1661px,
+  fill: I.ios.stepper-fill,
+
+  label {
+    contents: "Finish",
+    fill: I.ios.tertiary-label
+  }
+}
+export plainButton = frame : borderedButton {
+  doc: "Plain button: tinted label.",
+  left: 1896px,
+  top: 0px,
+  fill: #00000000,
+  padding: [0px, 0px],
+
+  label {
+    contents: "Reset"
+  }
+}
+export sheetGrabber = frame {
+  doc: "Sheet grabber for medium-detent sheets.",
+  left: 1896px,
+  top: 134px,
+  width: 402px,
+  height: 16px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  children: [bar],
+
+  bar = frame {
+    width: 36px,
+    height: 5px,
+    fill: I.ios.grabber,
+    corner-radius: 100px
+  }
+}

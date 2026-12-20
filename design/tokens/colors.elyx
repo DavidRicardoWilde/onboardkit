@@ -1,0 +1,57 @@
+import "./colors-dark.elyx" as dark
+import "./colors-android.elyx" as android
+import "./colors-android-dark.elyx" as androidDark
+
+// CoachMarkTheme's defaults and the system colours the built-in styles draw with,
+// on iOS in light mode. Sources/OnboardKit/CoachMarkTheme.swift and the styles.
+// Dark mode is in colors-dark.elyx; Android, where the surface and text colours come
+// from MaterialTheme.colorScheme, in colors-android*.elyx.
+// The accent is the demo apps' rose (CoachMarkTheme(accent: rose)); with no accent the
+// kit uses the app's accent colour (iOS) or colorScheme.primary (Android).
+
+@variants(dark.okDark, android.okAndroid, androidDark.okAndroidDark)
+export ok = tokens {
+  // CoachMarkTheme
+  dim: #1c1628a8,
+  deep-dim: #0e0b14ed,
+  ring: #fffffff2,
+  surface: #ffffff,
+  accent: #d96690,
+  primary-fill: #2e2640,
+  primary-label: #ffffff,
+  // Text: .primary, .secondary, .tertiary
+  label: #000000,
+  secondary-label: #3c3c4399,
+  tertiary-label: #3c3c434d,
+  // Color.primary at the opacities the parts use
+  primary-6: #0000000f,
+  primary-8: #00000014,
+  primary-10: #0000001a,
+  primary-12: #0000001f,
+  primary-14: #00000024,
+  primary-18: #0000002e,
+  primary-20: #00000033,
+  primary-25: #00000040,
+  divider: #3c3c4349,
+  // The accent at the opacities the parts use
+  accent-8: #d9669014,
+  accent-12: #d966901f,
+  accent-14: #d9669024,
+  accent-18: #d966902e,
+  accent-60: #d9669099,
+  // Spotlight card's Skip tour pill: rgb(52, 44, 68) at 96%, white 35% border
+  skip-pill: #342c44f5,
+  skip-pill-border: #ffffff59,
+  // Shadows
+  card-shadow: #00000040,
+  popover-shadow: #00000038,
+  sheet-shadow: #00000033,
+  onboarding-shadow: #0000000f,
+  // Cutout: white text on the deep dim
+  cutout-text: #ffffff,
+  cutout-secondary: #ffffffd1,
+  cutout-eyebrow: #ffffffb3,
+  cutout-button-label: #1a1a1a,
+  cutout-leader: #ffffff8c,
+  white: #ffffff
+}

@@ -1,0 +1,234 @@
+import "./screens/home.elyx" as Home
+import "./screens/sample-list.elyx" as SampleList
+import "./screens/onboarding.elyx" as Onboarding
+
+homeLight = frame : Home.home {
+  left: 0px,
+  top: 0px
+}
+
+homeTimedLight = frame : Home.homeTimed {
+  left: 522px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+homeDark = frame : Home.home {
+  left: 0px,
+  top: 1490px
+}
+
+@with-context(appearance="dark")
+homeTimedDark = frame : Home.homeTimed {
+  left: 522px,
+  top: 1490px
+}
+
+sampleListLight = frame : SampleList.sampleList {
+  left: 0px,
+  top: 2980px
+}
+
+spotlight1Light = frame : SampleList.spotlight1 {
+  left: 522px,
+  top: 2980px
+}
+
+spotlight2Light = frame : SampleList.spotlight2 {
+  left: 1044px,
+  top: 2980px
+}
+
+spotlight3Light = frame : SampleList.spotlight3 {
+  left: 1566px,
+  top: 2980px
+}
+
+popover1Light = frame : SampleList.popover1 {
+  left: 2088px,
+  top: 2980px
+}
+
+popover2Light = frame : SampleList.popover2 {
+  left: 2610px,
+  top: 2980px
+}
+
+cutout1Light = frame : SampleList.cutout1 {
+  left: 3132px,
+  top: 2980px
+}
+
+cutout2Light = frame : SampleList.cutout2 {
+  left: 3654px,
+  top: 2980px
+}
+
+cutout3Light = frame : SampleList.cutout3 {
+  left: 4176px,
+  top: 2980px
+}
+
+sheet1Light = frame : SampleList.sheet1 {
+  left: 4698px,
+  top: 2980px
+}
+
+sheet2Light = frame : SampleList.sheet2 {
+  left: 5220px,
+  top: 2980px
+}
+
+sheet3Light = frame : SampleList.sheet3 {
+  left: 5742px,
+  top: 2980px
+}
+
+inlineTipLight = frame : SampleList.inlineTip {
+  left: 6264px,
+  top: 2980px
+}
+
+@with-context(appearance="dark")
+sampleListDark = frame : SampleList.sampleList {
+  left: 0px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+spotlight1Dark = frame : SampleList.spotlight1 {
+  left: 522px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+spotlight2Dark = frame : SampleList.spotlight2 {
+  left: 1044px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+spotlight3Dark = frame : SampleList.spotlight3 {
+  left: 1566px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+popover1Dark = frame : SampleList.popover1 {
+  left: 2088px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+popover2Dark = frame : SampleList.popover2 {
+  left: 2610px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+cutout1Dark = frame : SampleList.cutout1 {
+  left: 3132px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+cutout2Dark = frame : SampleList.cutout2 {
+  left: 3654px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+cutout3Dark = frame : SampleList.cutout3 {
+  left: 4176px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+sheet1Dark = frame : SampleList.sheet1 {
+  left: 4698px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+sheet2Dark = frame : SampleList.sheet2 {
+  left: 5220px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+sheet3Dark = frame : SampleList.sheet3 {
+  left: 5742px,
+  top: 4154px
+}
+
+@with-context(appearance="dark")
+inlineTipDark = frame : SampleList.inlineTip {
+  left: 6264px,
+  top: 4154px
+}
+
+patternsLight = frame : Onboarding.patterns {
+  left: 0px,
+  top: 5328px
+}
+
+setupSheetLight = frame : Onboarding.setupSheet {
+  left: 522px,
+  top: 5328px
+}
+
+pageSheetLight = frame : Onboarding.pageSheet {
+  left: 1044px,
+  top: 5328px
+}
+
+pageChosenSheetLight = frame : Onboarding.pageChosenSheet {
+  left: 1566px,
+  top: 5328px
+}
+
+skipSheetLight = frame : Onboarding.skipSheet {
+  left: 2088px,
+  top: 5328px
+}
+
+milestoneSheetLight = frame : Onboarding.milestoneSheet {
+  left: 2610px,
+  top: 5328px
+}
+
+@with-context(appearance="dark")
+patternsDark = frame : Onboarding.patterns {
+  left: 0px,
+  top: 7298px
+}
+
+@with-context(appearance="dark")
+setupSheetDark = frame : Onboarding.setupSheet {
+  left: 522px,
+  top: 7298px
+}
+
+@with-context(appearance="dark")
+pageSheetDark = frame : Onboarding.pageSheet {
+  left: 1044px,
+  top: 7298px
+}
+
+@with-context(appearance="dark")
+pageChosenSheetDark = frame : Onboarding.pageChosenSheet {
+  left: 1566px,
+  top: 7298px
+}
+
+@with-context(appearance="dark")
+skipSheetDark = frame : Onboarding.skipSheet {
+  left: 2088px,
+  top: 7298px
+}
+
+@with-context(appearance="dark")
+milestoneSheetDark = frame : Onboarding.milestoneSheet {
+  left: 2610px,
+  top: 7298px
+}

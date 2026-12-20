@@ -1,0 +1,27 @@
+import "./fonts.elyx" as base
+
+// MaterialTheme.typography (Material 3 baseline): headlineLarge 32, headlineSmall 24,
+// titleLarge 22, titleMedium 16, bodyLarge 16, bodyMedium 14, bodySmall 12, labelLarge 14,
+// labelMedium 12, labelSmall 11. Each iOS role maps to the style the Compose code uses.
+
+@context(platform="android")
+file {}
+
+export typoAndroid = tokens : base.typo {
+  family: "Roboto",
+  regular: "Regular",
+  medium: "Medium",
+  semibold: "SemiBold",
+  bold: "Bold",
+  large-title: 32,
+  title2: 24,
+  title3: 22,
+  headline: 16,
+  body: 16,
+  subheadline: 14,
+  footnote: 12,
+  caption: 12,
+  caption2: 11,
+  button: 16,
+  text-button: 14
+}

@@ -1,0 +1,39 @@
+import "./colors.elyx" as base
+
+@context(appearance="dark")
+file {}
+
+export siteDark = tokens : base.site {
+  page: #171816,
+  ink: #eeeee9,
+  muted: #b0b1aa,
+  line: #343631,
+  violet: #b6a2ff,
+  surface: #222420,
+  surface-raised: #20221e,
+  surface-soft: #292b26,
+  surface-hover: #2d2f2a,
+  text-soft: #c1c2bb,
+  text-subtle: #a1a29b,
+  code-bg: #2b2d28,
+  code-text: #d2c5ff,
+  selected-bg: #302a43,
+  selected-text: #d1c5ff,
+  callout-bg: #272331,
+  callout-border: #49405f,
+  header-bg: #171816f0,
+  demo-top: #292b26,
+  demo-bottom: #1e201c,
+  control-border: #343631,
+  control-text: #c1c2bb,
+  primary-button: #eeeee9,
+  primary-button-text: #22231f,
+  toast-card: #222420eb,
+  toast-card-border: #454740,
+  mini-icon: #302a43,
+  mini-icon-muted: #2c342c,
+  glow-center: #514475,
+  glow-edge: #332d43,
+  check-bg: #29362c,
+  check-text: #a2d3ad
+}

@@ -1,0 +1,21 @@
+import "./colors.elyx" as base
+
+@context(appearance="dark")
+file {}
+
+export mdDark = tokens : base.md {
+  on-primary: #ffffff,
+  background: #141218,
+  surface: #141218,
+  on-surface: #e6e0e9,
+  on-surface-6: #e6e0e90f,
+  on-surface-variant: #cac4d0,
+  surface-container-highest: #36343b,
+  outline: #938f99,
+  outline-variant: #49454f,
+  disabled-container: #e6e0e91f,
+  disabled-content: #e6e0e961,
+  track: #4a4458,
+  status: #e6e0e9,
+  gesture: #e6e0e9
+}

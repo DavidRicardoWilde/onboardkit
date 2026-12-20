@@ -1,0 +1,2160 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/assets/icons/check.svg" as checkIcon
+import "design/assets/icons/lock.svg" as lockIcon
+import "design/assets/icons/chevron.svg" as chevronIcon
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/group.svg" as groupIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/cloud.svg" as cloudIcon
+import "design/assets/icons/check-circle.svg" as checkCircleIcon
+import "design/assets/icons/drop.svg" as dropIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/family.svg" as familyIcon
+import "design/assets/icons/key.svg" as keyIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/group-off.svg" as groupOffIcon
+import "design/assets/icons/cloud-off.svg" as cloudOffIcon
+import "design/components/parts.elyx" as P
+
+// The onboarding components (Sources/OnboardKit/Onboarding), shown with the demo app's content.
+
+export setupCard = frame {
+  doc: "SetupChecklistCard, active: '0 of 4 done' (caption bold, accent), Finish setting up (title3 bold), a hide button (xmark in a 30 pt circle at primary 6%), one 6 pt segment per item, the next item on the accent at 8% (radius 16) with its icon tile, and See all 4. Padding 18 on the onboarding card.",
+  meta: {code: "Sources/OnboardKit/Onboarding/SetupChecklistCard.swift"},
+  left: 360px,
+  top: 0px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  padding: 18px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+  children: [header, progress, next, seeAll],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start}},
+    children: [titles, hide],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [progressLabel, title],
+
+      progressLabel = text {
+        fill: C.ok.accent,
+        contents: "0 of 4 done",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        fill: C.ok.label,
+        contents: "Finish setting up",
+        font-size: T.typo.title3,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    hide = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      children: [circle],
+
+      circle = frame {
+        width: 30px,
+        height: 30px,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        fill: C.ok.primary-6,
+        corner-radius: 100px,
+        children: [glyph],
+
+        glyph = asset {
+          width: 13px,
+          height: 13px,
+          fill: C.ok.secondary-label,
+          contents: closeIcon
+        }
+      }
+    }
+  }
+
+  progress = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 4px}},
+    children: [p0, p1, p2, p3],
+
+    p0 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p1 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p2 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p3 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+  }
+
+  next = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    fill: C.ok.accent-8,
+    corner-radius: 16px,
+    padding: 12px,
+    children: [tile, words, chevron],
+
+    tile = frame : P.iconTile {
+      glyph {
+        contents: personAddIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [kicker, title, detail],
+
+      kicker = text {
+        fill: C.ok.secondary-label,
+        contents: "Next up",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Add a profile",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Name and birthday",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    chevron = asset {
+      width: 16px,
+      height: 16px,
+      fill: C.ok.tertiary-label,
+      contents: chevronIcon
+    }
+  }
+
+  seeAll = frame {
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 0px],
+    children: [label],
+
+    label = text {
+      fill: C.ok.accent,
+      contents: "See all 4",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+}
+export setupCardProgress = frame {
+  doc: "Two of four done: the next open item is Invite a caregiver, unlocked now the family exists.",
+  left: 360px,
+  top: 328px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  padding: 18px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+  children: [header, progress, next, seeAll],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start}},
+    children: [titles, hide],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [progressLabel, title],
+
+      progressLabel = text {
+        fill: C.ok.accent,
+        contents: "2 of 4 done",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        fill: C.ok.label,
+        contents: "Finish setting up",
+        font-size: T.typo.title3,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    hide = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      children: [circle],
+
+      circle = frame {
+        width: 30px,
+        height: 30px,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        fill: C.ok.primary-6,
+        corner-radius: 100px,
+        children: [glyph],
+
+        glyph = asset {
+          width: 13px,
+          height: 13px,
+          fill: C.ok.secondary-label,
+          contents: closeIcon
+        }
+      }
+    }
+  }
+
+  progress = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 4px}},
+    children: [p0, p1, p2, p3],
+
+    p0 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.accent,
+      corner-radius: 100px
+    }
+
+    p1 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.accent,
+      corner-radius: 100px
+    }
+
+    p2 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p3 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+  }
+
+  next = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    fill: C.ok.accent-8,
+    corner-radius: 16px,
+    padding: 12px,
+    children: [tile, words, chevron],
+
+    tile = frame : P.iconTile {
+      glyph {
+        contents: mailIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [kicker, title, detail],
+
+      kicker = text {
+        fill: C.ok.secondary-label,
+        contents: "Next up",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Invite a caregiver",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Send a link",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    chevron = asset {
+      width: 16px,
+      height: 16px,
+      fill: C.ok.tertiary-label,
+      contents: chevronIcon
+    }
+  }
+
+  seeAll = frame {
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 0px],
+    children: [label],
+
+    label = text {
+      fill: C.ok.accent,
+      contents: "See all 4",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+}
+export setupCardStarted = frame {
+  doc: "The next item was started (SetupChecklistItem.isStarted): its kicker reads 'Pick up where you left off'.",
+  left: 360px,
+  top: 656px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  padding: 18px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+  children: [header, progress, next, seeAll],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start}},
+    children: [titles, hide],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [progressLabel, title],
+
+      progressLabel = text {
+        fill: C.ok.accent,
+        contents: "1 of 4 done",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        fill: C.ok.label,
+        contents: "Finish setting up",
+        font-size: T.typo.title3,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    hide = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      children: [circle],
+
+      circle = frame {
+        width: 30px,
+        height: 30px,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        fill: C.ok.primary-6,
+        corner-radius: 100px,
+        children: [glyph],
+
+        glyph = asset {
+          width: 13px,
+          height: 13px,
+          fill: C.ok.secondary-label,
+          contents: closeIcon
+        }
+      }
+    }
+  }
+
+  progress = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 4px}},
+    children: [p0, p1, p2, p3],
+
+    p0 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.accent,
+      corner-radius: 100px
+    }
+
+    p1 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p2 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+
+    p3 = frame {
+      width: 100%,
+      height: 6px,
+      fill: C.ok.primary-12,
+      corner-radius: 100px
+    }
+  }
+
+  next = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    fill: C.ok.accent-8,
+    corner-radius: 16px,
+    padding: 12px,
+    children: [tile, words, chevron],
+
+    tile = frame : P.iconTile {
+      glyph {
+        contents: groupIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [kicker, title, detail],
+
+      kicker = text {
+        fill: C.ok.secondary-label,
+        contents: "Pick up where you left off",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Create your family",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Under a minute",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    chevron = asset {
+      width: 16px,
+      height: 16px,
+      fill: C.ok.tertiary-label,
+      contents: chevronIcon
+    }
+  }
+
+  seeAll = frame {
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 0px],
+    children: [label],
+
+    label = text {
+      fill: C.ok.accent,
+      contents: "See all 4",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+}
+export setupCardComplete = frame {
+  doc: "Complete: a 40 pt accent check, You’re all set with the app's completion message, every item ticked, and Got it. A success haptic plays when the card turns complete; it hides once acknowledged.",
+  left: 360px,
+  top: 984px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  padding: 18px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+  children: [top, items, button],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 40px,
+      height: 40px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent,
+      corner-radius: 100px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: C.ok.white,
+        contents: checkIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [title, message],
+
+      title = text {
+        fill: C.ok.label,
+        contents: "You’re all set",
+        font-size: T.typo.title3,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      message = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Everyone now sees the same record.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  items = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [i0, i1, i2, i3],
+
+    i0 = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, label],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: C.ok.accent,
+        contents: checkCircleIcon
+      }
+
+      label = text {
+        fill: C.ok.label,
+        contents: "Add a profile",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    i1 = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, label],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: C.ok.accent,
+        contents: checkCircleIcon
+      }
+
+      label = text {
+        fill: C.ok.label,
+        contents: "Create your family",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    i2 = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, label],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: C.ok.accent,
+        contents: checkCircleIcon
+      }
+
+      label = text {
+        fill: C.ok.label,
+        contents: "Invite a caregiver",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    i3 = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, label],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: C.ok.accent,
+        contents: checkCircleIcon
+      }
+
+      label = text {
+        fill: C.ok.label,
+        contents: "Turn on backup",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  button = frame : P.onboardingButton {
+    width: 100%,
+
+    label {
+      contents: "Got it"
+    }
+  }
+}
+export checklistList = frame {
+  doc: "SetupChecklistList, in the demo's Set up sheet: rows on an onboarding card (radius 18) divided from 62 pt. A done row is ticked, struck through, secondary, with Done in the accent; a locked row shows a lock and its locked note; an open row has a dashed accent ring and a chevron. Hide the setup card below.",
+  meta: {code: "Sources/OnboardKit/Onboarding/SetupChecklistList.swift"},
+  left: 360px,
+  top: 1336px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 22px}},
+  padding: 16px,
+  children: [rows, hide],
+
+  rows = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-8, width: 1px},
+    corner-radius: 18px,
+    overflow: .clip,
+    shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+    children: [r0, r1, r2, r3],
+
+    r0 = frame {
+      width: 100%,
+      min-height: 56px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      padding: [12px, 14px],
+      children: [markSlot, words, done, divider],
+
+      markSlot = frame {
+        layout: {stack: {}},
+        padding: [0px, 7px],
+        children: [mark],
+
+        mark = frame {
+          width: 26px,
+          height: 26px,
+          layout: {stack: {align-items: .center, justify-content: .center}},
+          fill: C.ok.accent,
+          corner-radius: 100px,
+          children: [glyph],
+
+          glyph = asset {
+            width: 14px,
+            height: 14px,
+            fill: C.ok.white,
+            contents: checkIcon
+          }
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Add a profile",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold,
+          strikethrough: .single
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Name and birthday",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+
+      done = text {
+        fill: C.ok.accent,
+        contents: "Done",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      divider = frame {
+        ignore-stack: .true,
+        left: 62px,
+        right: 0px,
+        bottom: 0px,
+        height: 0.5px,
+        fill: C.ok.divider
+      }
+    }
+
+    r1 = frame {
+      width: 100%,
+      min-height: 56px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      padding: [12px, 14px],
+      children: [markSlot, words, chevron, divider],
+
+      markSlot = frame {
+        layout: {stack: {}},
+        padding: [0px, 7px],
+        children: [mark],
+
+        mark = frame {
+          width: 26px,
+          height: 26px,
+          border: {color: C.ok.accent-60, width: 2px, dash: [4px, 3px]},
+          corner-radius: 100px
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          width: 100%,
+          fill: C.ok.label,
+          contents: "Create your family",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Under a minute",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+
+      chevron = asset {
+        width: 16px,
+        height: 16px,
+        fill: C.ok.tertiary-label,
+        contents: chevronIcon
+      }
+
+      divider = frame {
+        ignore-stack: .true,
+        left: 62px,
+        right: 0px,
+        bottom: 0px,
+        height: 0.5px,
+        fill: C.ok.divider
+      }
+    }
+
+    r2 = frame {
+      width: 100%,
+      min-height: 56px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      padding: [12px, 14px],
+      children: [markSlot, words, divider],
+
+      markSlot = frame {
+        layout: {stack: {}},
+        padding: [0px, 7px],
+        children: [mark],
+
+        mark = frame {
+          width: 26px,
+          height: 26px,
+          layout: {stack: {align-items: .center, justify-content: .center}},
+          fill: C.ok.primary-6,
+          corner-radius: 100px,
+          children: [glyph],
+
+          glyph = asset {
+            width: 11px,
+            height: 11px,
+            fill: C.ok.secondary-label,
+            contents: lockIcon
+          }
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Invite a caregiver",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Needs a family first",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+
+      divider = frame {
+        ignore-stack: .true,
+        left: 62px,
+        right: 0px,
+        bottom: 0px,
+        height: 0.5px,
+        fill: C.ok.divider
+      }
+    }
+
+    r3 = frame {
+      width: 100%,
+      min-height: 56px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      padding: [12px, 14px],
+      children: [markSlot, words, chevron],
+
+      markSlot = frame {
+        layout: {stack: {}},
+        padding: [0px, 7px],
+        children: [mark],
+
+        mark = frame {
+          width: 26px,
+          height: 26px,
+          border: {color: C.ok.accent-60, width: 2px, dash: [4px, 3px]},
+          corner-radius: 100px
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          width: 100%,
+          fill: C.ok.label,
+          contents: "Turn on backup",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Keeps records if you change phones",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+
+      chevron = asset {
+        width: 16px,
+        height: 16px,
+        fill: C.ok.tertiary-label,
+        contents: chevronIcon
+      }
+    }
+  }
+
+  hide = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [button],
+
+    button = frame : P.textButton {
+      label {
+        contents: "Hide the setup card"
+      }
+    }
+  }
+}
+export firstUseGuide = frame {
+  doc: "FirstUseGuideView: numbered steps on the accent at 8% (radius 20). Done steps get a check on accent 18% and strike through; the current step is a filled accent circle with a semibold line; upcoming ones are secondary. Shown at step 2 of 3.",
+  meta: {code: "Sources/OnboardKit/Onboarding/FirstUseGuide.swift"},
+  left: 1122px,
+  top: 0px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: C.ok.accent-8,
+  corner-radius: 20px,
+  padding: 16px,
+  children: [title, s0, s1, s2, footnote],
+
+  title = text {
+    fill: C.ok.label,
+    contents: "Your first count",
+    font-size: T.typo.headline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent-18,
+      corner-radius: 100px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 13px,
+        height: 13px,
+        fill: C.ok.accent,
+        contents: checkIcon
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.label,
+      contents: "Find somewhere quiet",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular,
+      strikethrough: .single
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent,
+      corner-radius: 100px,
+      children: [number],
+
+      number = text {
+        fill: C.ok.white,
+        contents: "2",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.label,
+      contents: "Tap the circle each time you feel a move",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent-8,
+      corner-radius: 100px,
+      children: [number],
+
+      number = text {
+        fill: C.ok.accent,
+        contents: "3",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.secondary-label,
+      contents: "Tap Finish when you’re done",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+  }
+
+  footnote = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "These tips go away once you’ve done it.",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export firstUseGuideStart = frame {
+  doc: "Step 1 of 3, as the demo opens.",
+  left: 1122px,
+  top: 307px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: C.ok.accent-8,
+  corner-radius: 20px,
+  padding: 16px,
+  children: [title, s0, s1, s2, footnote],
+
+  title = text {
+    fill: C.ok.label,
+    contents: "Your first count",
+    font-size: T.typo.headline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent,
+      corner-radius: 100px,
+      children: [number],
+
+      number = text {
+        fill: C.ok.white,
+        contents: "1",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.label,
+      contents: "Find somewhere quiet",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent-8,
+      corner-radius: 100px,
+      children: [number],
+
+      number = text {
+        fill: C.ok.accent,
+        contents: "2",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.secondary-label,
+      contents: "Tap the circle each time you feel a move",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 24px,
+      height: 24px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent-8,
+      corner-radius: 100px,
+      children: [number],
+
+      number = text {
+        fill: C.ok.accent,
+        contents: "3",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    words = text {
+      width: 100%,
+      fill: C.ok.secondary-label,
+      contents: "Tap Finish when you’re done",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+  }
+
+  footnote = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "These tips go away once you’ve done it.",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export nudgeCard = frame {
+  doc: "NudgeCard: a just-in-time prompt shown once its condition holds (here, three records). Icon tile, title (headline), message, the action and Not now, and a footnote. It asks again after a cooldown, then stops.",
+  meta: {code: "Sources/OnboardKit/Onboarding/NudgeCard.swift"},
+  left: 1122px,
+  top: 614px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  padding: 16px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}},
+  children: [top, buttons, footnote],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [tile, words],
+
+    tile = frame : P.iconTile {
+      glyph {
+        contents: cloudIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [title, message],
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "3 records, only on this phone",
+        font-size: T.typo.headline,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      message = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Turn on backup so a lost or new phone doesn’t lose them.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [action, later],
+
+    action = frame : P.onboardingButton {
+      width: 100%
+    }
+
+    later = frame : P.textButtonNotNow {}
+  }
+
+  footnote = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Asks once more after a week, then only in Settings.",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export milestone = frame {
+  doc: "MilestoneView: the first win. A 76 pt accent disc with a bold symbol inside a 112 pt halo (accent 14%) that springs in, title (title2 bold), message, the app's summary of what was done, then the next step and a quiet way out. Padding 24.",
+  meta: {code: "Sources/OnboardKit/Onboarding/MilestoneView.swift"},
+  left: 1122px,
+  top: 897px,
+  width: M.mx.screen-width,
+  height: 560px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 18px}},
+  fill: C.ok.surface,
+  padding: 24px,
+  children: [top, hero, words, summary, bottom, buttons],
+
+  top = frame {
+    width: 100%,
+    height: 100%
+  }
+
+  hero = frame {
+    width: 112px,
+    height: 112px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: C.ok.accent-14,
+    corner-radius: 100px,
+    children: [disc],
+
+    disc = frame {
+      width: 76px,
+      height: 76px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent,
+      corner-radius: 100px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 38px,
+        height: 38px,
+        fill: C.ok.white,
+        contents: checkIcon
+      }
+    }
+  }
+
+  words = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+    children: [title, message],
+
+    title = text {
+      fill: C.ok.label,
+      contents: "First feed logged",
+      font-size: T.typo.title2,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      align: .center
+    }
+
+    message = text {
+      width: 100%,
+      fill: C.ok.secondary-label,
+      contents: "That’s the whole loop. Next time it’s one tap from Home.",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular,
+      align: .center
+    }
+  }
+
+  summary = frame {
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    fill: C.ok.primary-6,
+    corner-radius: 100px,
+    padding: [10px, 14px],
+    children: [glyph, label],
+
+    glyph = asset {
+      width: 16px,
+      height: 16px,
+      fill: C.ok.label,
+      contents: dropIcon
+    }
+
+    label = text {
+      fill: C.ok.label,
+      contents: "Bottle · 90 ml · 10:40",
+      font-size: T.typo.subheadline,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+
+  bottom = frame {
+    width: 100%,
+    height: 100%
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+    children: [action, secondary],
+
+    action = frame : P.onboardingButton {
+      width: 100%,
+
+      label {
+        contents: "Invite family"
+      }
+    }
+
+    secondary = frame : P.textButton {
+      label {
+        contents: "Just me for now"
+      }
+    }
+  }
+}
+export choiceList = frame {
+  doc: "OnboardingChoiceList: single-choice cards, 64 pt minimum, radius 18, a 44 pt icon tile, title with an optional badge (caption2 bold in an accent 14% capsule), detail and a radio. Nothing chosen yet.",
+  meta: {code: "Sources/OnboardKit/Onboarding/OnboardingChoiceList.swift"},
+  left: 1122px,
+  top: 1557px,
+  width: 354px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [c0, c1, c2],
+
+  c0 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-10, width: 1px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: heartIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Pregnant",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Week by week support",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.primary-25, width: 2px},
+      corner-radius: 100px
+    }
+  }
+
+  c1 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-10, width: 1px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: familyIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title, badge],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Baby is here",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        badge = frame {
+          layout: {stack: {}},
+          fill: C.ok.accent-14,
+          corner-radius: 100px,
+          padding: [3px, 7px],
+          children: [label],
+
+          label = text {
+            fill: C.ok.accent,
+            contents: "Most people",
+            font-size: T.typo.caption2,
+            font-family: T.typo.family,
+            font-style: T.typo.bold
+          }
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Feeds, sleep and diapers",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.primary-25, width: 2px},
+      corner-radius: 100px
+    }
+  }
+
+  c2 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-10, width: 1px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: keyIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Caregiver",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Join through an invite",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.primary-25, width: 2px},
+      corner-radius: 100px
+    }
+  }
+}
+export choiceListSelected = frame {
+  doc: "Baby is here chosen: accent at 8% behind it, a 2 pt accent border and a filled radio.",
+  left: 1884px,
+  top: 0px,
+  width: 354px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [c0, c1, c2],
+
+  c0 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-10, width: 1px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: heartIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Pregnant",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Week by week support",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.primary-25, width: 2px},
+      corner-radius: 100px
+    }
+  }
+
+  c1 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.accent-8,
+    border: {color: C.ok.accent, width: 2px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: familyIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title, badge],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Baby is here",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        badge = frame {
+          layout: {stack: {}},
+          fill: C.ok.accent-14,
+          corner-radius: 100px,
+          padding: [3px, 7px],
+          children: [label],
+
+          label = text {
+            fill: C.ok.accent,
+            contents: "Most people",
+            font-size: T.typo.caption2,
+            font-family: T.typo.family,
+            font-style: T.typo.bold
+          }
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Feeds, sleep and diapers",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.accent, width: 2px},
+      corner-radius: 100px,
+      children: [dot],
+
+      dot = frame {
+        width: 12px,
+        height: 12px,
+        fill: C.ok.accent,
+        corner-radius: 100px
+      }
+    }
+  }
+
+  c2 = frame {
+    width: 100%,
+    min-height: 64px,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    fill: C.ok.surface,
+    border: {color: C.ok.primary-10, width: 1px},
+    corner-radius: 18px,
+    padding: 14px,
+    children: [tile, words, radio],
+
+    tile = frame : P.iconTile44 {
+      glyph {
+        contents: keyIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [titleRow, detail],
+
+      titleRow = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [title],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Caregiver",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+      }
+
+      detail = text {
+        fill: C.ok.secondary-label,
+        contents: "Join through an invite",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    radio = frame {
+      width: 22px,
+      height: 22px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: C.ok.primary-25, width: 2px},
+      corner-radius: 100px
+    }
+  }
+}
+export onboardingPage = frame {
+  doc: "OnboardingPage: a full-screen step. Eyebrow, title (largeTitle bold), message and the app's content (here a choice list), up to 560 wide, with the actions pinned in a bar at the bottom: the main action, a secondary one and a footnote. The action stays disabled until a choice is made.",
+  meta: {code: "Sources/OnboardKit/Onboarding/OnboardingPage.swift"},
+  left: 1884px,
+  top: 336px,
+  width: M.mx.screen-width,
+  height: 820px,
+  layout: {stack: {direction: .column}},
+  fill: C.ok.surface,
+  children: [content, bar],
+
+  content = frame {
+    width: 100%,
+    height: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [32px, 24px, 16px],
+    children: [titles, choices],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [eyebrow, title, message],
+
+      eyebrow = text {
+        fill: C.ok.accent,
+        contents: "Step 1",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Where are you in the journey?",
+        font-size: T.typo.large-title,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      message = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Home fills with the cards that fit, and changes with you later.",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    choices = frame : choiceList {
+      width: 100%
+    }
+  }
+
+  bar = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+    fill: C.ok.primary-6,
+    padding: [12px, 24px, 8px],
+    children: [action, secondary, footnote],
+
+    action = frame : P.onboardingButtonDisabled {
+      width: 100%
+    }
+
+    secondary = frame : P.textButton {
+      label {
+        contents: "Explore the app first"
+      }
+    }
+
+    footnote = text {
+      fill: C.ok.secondary-label,
+      contents: "Home keeps a short setup list until you’re done.",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular,
+      align: .center
+    }
+  }
+}
+export onboardingPageChosen = frame {
+  doc: "With a choice made, the main action enables.",
+  left: 2646px,
+  top: 0px,
+  width: M.mx.screen-width,
+  height: 820px,
+  layout: {stack: {direction: .column}},
+  fill: C.ok.surface,
+  children: [content, bar],
+
+  content = frame {
+    width: 100%,
+    height: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [32px, 24px, 16px],
+    children: [titles, choices],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [eyebrow, title, message],
+
+      eyebrow = text {
+        fill: C.ok.accent,
+        contents: "Step 1",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Where are you in the journey?",
+        font-size: T.typo.large-title,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      message = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Home fills with the cards that fit, and changes with you later.",
+        font-size: T.typo.body,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    choices = frame : choiceListSelected {
+      width: 100%
+    }
+  }
+
+  bar = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+    fill: C.ok.primary-6,
+    padding: [12px, 24px, 8px],
+    children: [action, secondary, footnote],
+
+    action = frame : P.onboardingButton {
+      width: 100%,
+
+      label {
+        contents: "Set up · about 2 min"
+      }
+    }
+
+    secondary = frame : P.textButton {
+      label {
+        contents: "Explore the app first"
+      }
+    }
+
+    footnote = text {
+      fill: C.ok.secondary-label,
+      contents: "Home keeps a short setup list until you’re done.",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular,
+      align: .center
+    }
+  }
+}
+export skipConfirmation = frame {
+  doc: "SkipConfirmationView: an honest skip. Title (title2 bold), message, what waits (36 pt icon tiles with a title and detail), the way back in and Skip for now (here Explore anyway). Padding 24; the demo shows it at the medium detent.",
+  meta: {code: "Sources/OnboardKit/Onboarding/SkipConfirmationView.swift"},
+  left: 2646px,
+  top: 920px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 18px}},
+  fill: C.ok.surface,
+  padding: 24px,
+  children: [titles, items, buttons],
+
+  titles = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [title, message],
+
+    title = text {
+      fill: C.ok.label,
+      contents: "Explore first? Sure.",
+      font-size: T.typo.title2,
+      font-family: T.typo.family,
+      font-style: T.typo.bold
+    }
+
+    message = text {
+      width: 100%,
+      fill: C.ok.secondary-label,
+      contents: "Here’s what waits until you finish. You can do each from Home later.",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+  }
+
+  items = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [i0, i1, i2],
+
+    i0 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .start, item-gap: 12px}},
+      children: [tile, words],
+
+      tile = frame : P.iconTile36 {
+        glyph {
+          contents: personQuestionIcon
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "No profile yet",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Records need someone to belong to.",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+    }
+
+    i1 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .start, item-gap: 12px}},
+      children: [tile, words],
+
+      tile = frame : P.iconTile36 {
+        glyph {
+          contents: groupOffIcon
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "No family",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Your partner won’t see what you log.",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+    }
+
+    i2 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .start, item-gap: 12px}},
+      children: [tile, words],
+
+      tile = frame : P.iconTile36 {
+        glyph {
+          contents: cloudOffIcon
+        }
+      }
+
+      words = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [title, detail],
+
+        title = text {
+          fill: C.ok.label,
+          contents: "Backup is off",
+          font-size: T.typo.body,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+
+        detail = text {
+          width: 100%,
+          fill: C.ok.secondary-label,
+          contents: "Records stay only on this phone.",
+          font-size: T.typo.subheadline,
+          font-family: T.typo.family,
+          font-style: T.typo.regular
+        }
+      }
+    }
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+    children: [action, skip],
+
+    action = frame : P.onboardingButton {
+      width: 100%,
+
+      label {
+        contents: "Quick start · 30 seconds"
+      }
+    }
+
+    skip = frame : P.textButton {
+      label {
+        contents: "Explore anyway"
+      }
+    }
+  }
+}
+export teachingEmptyState = frame {
+  doc: "TeachingEmptyState: an empty screen that shows the first step. A 64 pt icon tile, title (title3 bold), message, the action (up to 320 wide), a secondary action in the accent and a footnote, centred, up to 420 wide. The demo puts it on a secondary grouped card (radius 22).",
+  meta: {code: "Sources/OnboardKit/Onboarding/TeachingEmptyState.swift"},
+  left: 2646px,
+  top: 1428px,
+  width: 370px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: 22px,
+  padding: 24px,
+  children: [tile, title, message, buttons, footnote],
+
+  tile = frame : P.iconTile64 {}
+
+  title = text {
+    fill: C.ok.label,
+    contents: "Moments worth sharing",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    align: .center
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Write a line, add a photo, mark a first.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    align: .center
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+    padding: [6px, 0px, 0px],
+    children: [action, secondary],
+
+    action = frame : P.onboardingButton {
+      width: 100%,
+      max-width: 320px,
+
+      label {
+        contents: "Write the first entry"
+      }
+    }
+
+    secondary = frame : P.textButtonAccent {
+      label {
+        contents: "Create a family to share"
+      }
+    }
+  }
+
+  footnote = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Entries stay private until you create a family.",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    align: .center
+  }
+}

@@ -1,0 +1,13 @@
+import "./metrics.elyx" as base
+
+@context(platform="android")
+file {}
+
+export mxAndroid = tokens : base.mx {
+  text-button: 48px,
+  close: 36px,
+  spotlight-width: 360px,
+  cutout-width: 364px,
+  screen-width: 412px,
+  screen-height: 915px
+}

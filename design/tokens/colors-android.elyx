@@ -1,0 +1,14 @@
+import "./colors.elyx" as base
+
+// Android resolves surface, onSurface and onSurfaceVariant from MaterialTheme.colorScheme.
+// The demo uses lightColorScheme(primary = Rose, background = #F2F2F7, surface = White).
+
+@context(platform="android")
+file {}
+
+export okAndroid = tokens : base.ok {
+  label: #1c1b1f,
+  secondary-label: #49454f,
+  tertiary-label: #79747e,
+  divider: #cac4d0
+}

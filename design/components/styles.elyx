@@ -1,0 +1,1833 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/assets/icons/sparkle.svg" as sparkleIcon
+import "design/assets/shapes/arrow-up.svg" as arrowUpShape
+import "design/assets/shapes/arrow-down.svg" as arrowDownShape
+import "design/components/parts.elyx" as P
+
+// The four built-in coach mark styles and the inline tip, in every state a tour shows.
+
+export spotlightCard = frame {
+  doc: "SpotlightCardCoachMarkStyle, the default. Step 1 of 3: eyebrow (caption bold, uppercase, tracked, accent) with step dots, title (title3 bold), message (subheadline, secondary, 3 pt line spacing) and Next. 20 pt padding, theme.surface, radius 26, shadow black 25% r25 y20. Width min(360, screen − 40).",
+  meta: {code: "Sources/OnboardKit/Styles/SpotlightCardCoachMarkStyle.swift"},
+  left: 360px,
+  top: 0px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer, dots],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "OTHER LISTS",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    dots = frame : P.stepDots {}
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [primary],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+  }
+}
+export spotlightCardStep2 = frame {
+  doc: "Step 2 of 3: Back appears before Next.",
+  left: 360px,
+  top: 311px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer, dots],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "PROGRESS",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    dots = frame : P.stepDots2 {}
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Track progress at a glance",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each row fills as you tick things off, so you see the week without opening it.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [back, primary],
+
+    back = frame : P.textButton {}
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+  }
+}
+export spotlightCardStep3 = frame {
+  doc: "Step 3 of 3 with a step action: Back, the action (Add one now) in primaryFill, and Done as a quiet capsule.",
+  left: 360px,
+  top: 622px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer, dots],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "MAKE IT YOURS",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    dots = frame : P.stepDots3 {}
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Add a list",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Start a list for anything you track each week.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [back, action, primary],
+
+    back = frame : P.textButton {}
+
+    action = frame : P.actionButton {
+      width: 100%
+    }
+
+    primary = frame : P.primaryButtonSecondary {}
+  }
+}
+export spotlightCardWaiting = frame {
+  doc: "minimumDwell running: Next in 3, filling from the leading edge.",
+  left: 360px,
+  top: 913px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer, dots],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "OTHER LISTS",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    dots = frame : P.stepDots {}
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [primary],
+
+    primary = frame : P.primaryButtonWaiting {
+      width: 100%
+    }
+  }
+}
+export spotlightCardAutoDismiss = frame {
+  doc: "Auto-dismiss with the bar indicator: a 3 pt accent bar along the bottom edge drains (60% left). It pauses while touched.",
+  left: 360px,
+  top: 1224px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons, bar],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer, dots],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "OTHER LISTS",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    dots = frame : P.stepDots {}
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [primary],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+  }
+
+  bar = frame : P.autoDismissBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+    width: 100%
+  }
+}
+export spotlightCardSingle = frame {
+  doc: "A single coach mark (CoachMarkTour with one step and an eyebrow): no dots, Got it.",
+  left: 360px,
+  top: 1535px,
+  width: M.mx.spotlight-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: M.mx.card-radius,
+  padding: 20px,
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.card-shadow, offset: point(0px, 20px), blur-radius: 50px}},
+  children: [header, title, message, buttons],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [eyebrow, spacer],
+
+    eyebrow = text {
+      fill: C.ok.accent,
+      contents: "NEW",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold,
+      letter-spacing: 6%
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title3,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular,
+    line-height: 1.35
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [primary],
+
+    primary = frame : P.primaryButtonGotIt {
+      width: 100%
+    }
+  }
+}
+export popover = frame {
+  doc: "PopoverCoachMarkStyle: a small bubble in theme.primaryFill that leaves the screen usable (no dim). Bold title run into the message (subheadline), a close button, and in a tour '1 of 3' with Next in the accent. Radius 16, padding 12/16/10, shadow black 22% r18 y10. Width min(300, screen − 32). A 18 × 9 arrow joins it to the control.",
+  meta: {code: "Sources/OnboardKit/Styles/PopoverCoachMarkStyle.swift"},
+  left: 1080px,
+  top: 0px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 0px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top, footer],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButton {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [position, spacer, next],
+
+    position = text {
+      fill: opacity(C.ok.primary-label, 70%),
+      contents: "1 of 3",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    next = frame {
+      height: M.mx.text-button,
+      layout: {stack: {align-items: .center}},
+      children: [label],
+
+      label = text {
+        fill: C.ok.accent,
+        contents: "Next",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+  }
+}
+export popoverStep2 = frame {
+  doc: "Step 2: Back in primaryLabel at 75%.",
+  left: 1080px,
+  top: 238px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 0px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top, footer],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButton {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [position, spacer, back, next],
+
+    position = text {
+      fill: opacity(C.ok.primary-label, 70%),
+      contents: "2 of 3",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    back = frame : P.textButton {
+      label {
+        fill[0].color: opacity(C.ok.primary-label, 75%)
+      }
+    }
+
+    next = frame {
+      height: M.mx.text-button,
+      layout: {stack: {align-items: .center}},
+      children: [label],
+
+      label = text {
+        fill: C.ok.accent,
+        contents: "Next",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+  }
+}
+export popoverWaiting = frame {
+  doc: "minimumDwell: Next in 3, primaryLabel at 60%, disabled.",
+  left: 1080px,
+  top: 476px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 0px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top, footer],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButton {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [position, spacer, next],
+
+    position = text {
+      fill: opacity(C.ok.primary-label, 70%),
+      contents: "1 of 3",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    next = frame {
+      height: M.mx.text-button,
+      layout: {stack: {align-items: .center}},
+      children: [label],
+
+      label = text {
+        fill: opacity(C.ok.primary-label, 60%),
+        contents: "Next in 3",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+  }
+}
+export popoverRing = frame {
+  doc: "Auto-dismiss with the ring indicator: the countdown rings the close button.",
+  left: 1080px,
+  top: 714px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 0px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top, footer],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButtonRing {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [position, spacer, next],
+
+    position = text {
+      fill: opacity(C.ok.primary-label, 70%),
+      contents: "1 of 3",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    next = frame {
+      height: M.mx.text-button,
+      layout: {stack: {align-items: .center}},
+      children: [label],
+
+      label = text {
+        fill: C.ok.accent,
+        contents: "Next",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+  }
+}
+export popoverBar = frame {
+  doc: "Auto-dismiss with the bar indicator along the bottom edge.",
+  left: 1080px,
+  top: 952px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 0px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top, footer, bar],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButton {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    children: [position, spacer, next],
+
+    position = text {
+      fill: opacity(C.ok.primary-label, 70%),
+      contents: "1 of 3",
+      font-size: T.typo.footnote,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    next = frame {
+      height: M.mx.text-button,
+      layout: {stack: {align-items: .center}},
+      children: [label],
+
+      label = text {
+        fill: C.ok.accent,
+        contents: "Next",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+  }
+
+  bar = frame : P.autoDismissBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+    width: 100%
+  }
+}
+export popoverSingle = frame {
+  doc: "A single coach mark: the bubble alone; close dismisses.",
+  left: 1080px,
+  top: 1190px,
+  width: M.mx.popover-width,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: C.ok.primary-fill,
+  corner-radius: 16px,
+  padding: [12px, 10px, 12px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.popover-shadow, offset: point(0px, 10px), blur-radius: 36px}},
+  children: [top],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [words, close],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [message],
+
+      message = text {
+        width: 100%,
+        fill: C.ok.primary-label,
+        contents: "Switch lists here Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.regular,
+        subrange: [{range: [0, 17], font-style: T.typo.bold}]
+      }
+    }
+
+    close = frame : P.closeButton {}
+  }
+}
+@variants(popoverArrowDown)
+export popoverArrowUp = asset {
+  doc: "The popover's arrow, 18 × 9, pointing up at a control above the bubble; the spotlight card's is 16 × 8 in theme.surface.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 1080px,
+  top: 1386px,
+  width: 18px,
+  height: 10px,
+  fill: C.ok.primary-fill,
+  contents: arrowUpShape
+}
+export popoverArrowDown = asset : popoverArrowUp {
+  doc: "Pointing down, when the bubble sits above the control.",
+  left: 1080px,
+  top: 1496px,
+  contents: arrowDownShape
+}
+export cutout = frame {
+  doc: "CutoutCoachMarkStyle: words straight on a deep dim (plum-black at 93%), with a feathered hole over the control and a 1 pt white 55% leader line from the hole to the text. '1 of 3' (footnote semibold, white 70%), title (title2 bold, white), message (body, white 82%), a white Next capsule and Skip. A blurred second layer of deep dim sits behind the words.",
+  meta: {code: "Sources/OnboardKit/Styles/CutoutCoachMarkStyle.swift"},
+  left: 1080px,
+  top: 1606px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "1 of 3",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [primary, spacer, skip],
+
+    primary = frame : P.primaryButtonCutout {}
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export cutoutStep2 = frame {
+  doc: "Step 2: Back beside Next.",
+  left: 1794px,
+  top: 0px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "2 of 3",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Track progress at a glance",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Each row fills as you tick things off, so you see the week without opening it.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [primary, back, spacer, skip],
+
+    primary = frame : P.primaryButtonCutout {}
+
+    back = frame : P.textButton {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export cutoutStep3 = frame {
+  doc: "Step 3 with an action: a white action capsule, then Done in white at 20%.",
+  left: 1794px,
+  top: 273px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "3 of 3",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Add a list",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Start a list for anything you track each week.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [action, primary, back, spacer, skip],
+
+    action = frame {
+      height: M.mx.cutout-button,
+      layout: {stack: {align-items: .center}},
+      fill: C.ok.white,
+      corner-radius: 100px,
+      padding: [0px, 20px],
+      children: [label],
+
+      label = text {
+        fill: C.ok.cutout-button-label,
+        contents: "Add one now",
+        font-size: T.typo.button,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+    }
+
+    primary = frame : P.primaryButtonCutoutBeside {}
+
+    back = frame : P.textButton {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export cutoutWaiting = frame {
+  doc: "minimumDwell running on the dark: the waiting track is white at 8% filling with white 28%.",
+  left: 1794px,
+  top: 546px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "1 of 3",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [primary, spacer, skip],
+
+    primary = frame : P.primaryButtonCutout {
+      width: 120px,
+      fill[0].color: #ffffff14,
+      overrides: [insert(progress, after = .nil)],
+
+      progress = frame {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 40%,
+        height: 100%,
+        fill: #ffffff47
+      }
+
+      label {
+        fill[0].color: C.ok.white,
+        contents: "Next in 3"
+      }
+    }
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export cutoutAutoDismiss = frame {
+  doc: "Auto-dismiss: a capsule bar in white 70% above the buttons.",
+  left: 1794px,
+  top: 840px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, bar, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "1 of 3",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  bar = frame {
+    width: 100%,
+    height: 3px,
+    fill: #ffffff26,
+    corner-radius: 100px,
+    overflow: .clip,
+    children: [remaining],
+
+    remaining = frame {
+      width: 60%,
+      height: 100%,
+      fill: C.ok.cutout-eyebrow
+    }
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [primary, spacer, skip],
+
+    primary = frame : P.primaryButtonCutout {}
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export cutoutSingle = frame {
+  doc: "A single coach mark shows its eyebrow in place of the position.",
+  left: 1794px,
+  top: 1149px,
+  width: M.mx.cutout-width,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  children: [shade, position, title, message, buttons],
+
+  shade = frame {
+    ignore-stack: .true,
+    left: -32px,
+    top: -32px,
+    width: 418px,
+    height: 100%,
+    fill: C.ok.deep-dim,
+    corner-radius: 48px,
+    filter: {type: .gaussian-blur, radius: 28px}
+  }
+
+  position = text {
+    fill: C.ok.cutout-eyebrow,
+    contents: "New",
+    font-size: T.typo.footnote,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.cutout-text,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.cutout-secondary,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [6px, 0px, 0px],
+    children: [primary, spacer, skip],
+
+    primary = frame : P.primaryButtonCutout {}
+
+    spacer = frame {
+      width: 100%
+    }
+
+    skip = frame : P.textButtonSkip {
+      label {
+        fill[0].color: #ffffffbf
+      }
+    }
+  }
+}
+export sheet = frame {
+  doc: "SheetCoachMarkStyle: a bottom sheet over a lighter dim (theme.dim at 75%) with the spotlight ringed. Grabber (36 × 5, primary 18%), segmented progress, eyebrow, title (title2 bold), message (body, secondary), Next and Skip tour. Radius 28 on the top corners, 24 pt sides, bottom padding max(safe area, 16). Up to 560 wide, centred.",
+  meta: {code: "Sources/OnboardKit/Styles/SheetCoachMarkStyle.swift"},
+  left: 1794px,
+  top: 1443px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [28px, 28px, 0px, 0px],
+  padding: [10px, 24px, 34px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, -10px), blur-radius: 48px}},
+  children: [grabber, segments, eyebrow, title, message, buttons],
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  segments = frame : P.segments {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "OTHER LISTS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [primary, row],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [spacer, skip],
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+}
+export sheetStep2 = frame {
+  doc: "Step 2: Back on the leading side of the bottom row.",
+  left: 2556px,
+  top: 0px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [28px, 28px, 0px, 0px],
+  padding: [10px, 24px, 34px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, -10px), blur-radius: 48px}},
+  children: [grabber, segments, eyebrow, title, message, buttons],
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  segments = frame : P.segments2 {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "PROGRESS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Track progress at a glance",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each row fills as you tick things off, so you see the week without opening it.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [primary, row],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [back, spacer, skip],
+
+      back = frame : P.textButton {}
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+}
+export sheetStep3 = frame {
+  doc: "Step 3 with an action: the action in primaryFill, then Done as a quiet full-width capsule.",
+  left: 2556px,
+  top: 411px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [28px, 28px, 0px, 0px],
+  padding: [10px, 24px, 34px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, -10px), blur-radius: 48px}},
+  children: [grabber, segments, eyebrow, title, message, buttons],
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  segments = frame : P.segments3 {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "MAKE IT YOURS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Add a list",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Start a list for anything you track each week.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [action, primary, row],
+
+    action = frame : P.actionButton {
+      width: 100%
+    }
+
+    primary = frame : P.primaryButtonSecondary {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [back, spacer, skip],
+
+      back = frame : P.textButton {}
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+}
+export sheetWaiting = frame {
+  doc: "minimumDwell running: Next in 3.",
+  left: 2556px,
+  top: 878px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [28px, 28px, 0px, 0px],
+  padding: [10px, 24px, 34px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, -10px), blur-radius: 48px}},
+  children: [grabber, segments, eyebrow, title, message, buttons],
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  segments = frame : P.segments {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "OTHER LISTS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [primary, row],
+
+    primary = frame : P.primaryButtonWaiting {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [spacer, skip],
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+}
+export sheetTop = frame {
+  doc: "From the top: when a bottom sheet would cover the control (here the New list button), the sheet drops from the top, rounds its bottom corners, pads below the status bar (safe area + 8) and puts the grabber last.",
+  left: 2556px,
+  top: 1310px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [0px, 0px, 28px, 28px],
+  padding: [70px, 24px, 16px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, 10px), blur-radius: 48px}},
+  children: [segments, eyebrow, title, message, grabber, buttons],
+
+  segments = frame : P.segments3 {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "MAKE IT YOURS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Add a list",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Start a list for anything you track each week.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [primary, row],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [back, spacer, skip],
+
+      back = frame : P.textButton {}
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+}
+export sheetAutoDismiss = frame {
+  doc: "Auto-dismiss with the bar along the bottom edge.",
+  left: 3318px,
+  top: 0px,
+  width: M.mx.screen-width,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.ok.surface,
+  corner-radius: [28px, 28px, 0px, 0px],
+  padding: [10px, 24px, 34px],
+  overflow: .clip,
+  shadow: {drop-shadow: {color: C.ok.sheet-shadow, offset: point(0px, -10px), blur-radius: 48px}},
+  children: [grabber, segments, eyebrow, title, message, buttons, bar],
+
+  grabber = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: [handle],
+
+    handle = frame {
+      width: 36px,
+      height: 5px,
+      fill: C.ok.primary-18,
+      corner-radius: 100px
+    }
+  }
+
+  segments = frame : P.segments {
+    width: 100%
+  }
+
+  eyebrow = text {
+    fill: C.ok.accent,
+    contents: "OTHER LISTS",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.bold,
+    letter-spacing: 6%
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Switch lists here",
+    font-size: T.typo.title2,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Each list is one part of your plan. Tap here to jump to another and choose what it shows.",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    padding: [4px, 0px, 0px],
+    children: [primary, row],
+
+    primary = frame : P.primaryButton {
+      width: 100%
+    }
+
+    row = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center}},
+      children: [spacer, skip],
+
+      spacer = frame {
+        width: 100%
+      }
+
+      skip = frame : P.textButtonSkipTour {}
+    }
+  }
+
+  bar = frame : P.autoDismissBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+    width: 100%
+  }
+}
+@variants(inlineTipNoAction)
+export inlineTip = frame {
+  doc: "CoachMarkInlineTip: a tip that sits in the layout instead of over it. Sparkle and eyebrow (New) in the accent, title (headline), message (subheadline, secondary), the action and Not now. The accent at 12%, radius 20, padding 16/18/6. Remembered as seen by id and version.",
+  meta: {code: "Sources/OnboardKit/CoachMarkInlineTip.swift"},
+  left: 3318px,
+  top: 432px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 8px}},
+  fill: C.ok.accent-12,
+  corner-radius: 20px,
+  padding: [16px, 18px, 6px],
+  children: [eyebrow, title, message, buttons],
+
+  eyebrow = frame {
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [sparkle, label],
+
+    sparkle = asset {
+      width: 12px,
+      height: 12px,
+      fill: C.ok.accent,
+      contents: sparkleIcon
+    }
+
+    label = text {
+      fill: C.ok.accent,
+      contents: "New",
+      font-size: T.typo.caption,
+      font-family: T.typo.family,
+      font-style: T.typo.bold
+    }
+  }
+
+  title = text {
+    width: 100%,
+    fill: C.ok.label,
+    contents: "Your other lists live up here",
+    font-size: T.typo.headline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+
+  message = text {
+    width: 100%,
+    fill: C.ok.secondary-label,
+    contents: "Tap the stack to switch lists or pick what each one shows.",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  buttons = frame {
+    layout: {stack: {align-items: .center, item-gap: 4px}},
+    left: -8px,
+    children: [action, dismiss],
+
+    action = frame : P.textButtonAccent {}
+
+    dismiss = frame : P.textButtonNotNow {}
+  }
+}
+export inlineTipNoAction = frame : inlineTip {
+  doc: "Without an action: Not now alone.",
+  left: 3318px,
+  top: 694px,
+  buttons {
+    action {
+      display: .none
+    }
+  }
+}

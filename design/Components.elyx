@@ -1,0 +1,2304 @@
+import "./components/parts.elyx" as Parts
+import "./components/styles.elyx" as Styles
+import "./components/onboarding.elyx" as Onboarding
+import "./ios/components/chrome.elyx" as IOSChrome
+import "./android/components/chrome.elyx" as AndroidChrome
+
+partsStepDots = frame : Parts.stepDots {
+  left: 360px,
+  top: 0px
+}
+
+partsStepDots2 = frame : Parts.stepDots2 {
+  left: 360px,
+  top: 106px
+}
+
+partsStepDots3 = frame : Parts.stepDots3 {
+  left: 360px,
+  top: 212px
+}
+
+partsSegments = frame : Parts.segments {
+  left: 360px,
+  top: 318px
+}
+
+partsSegments2 = frame : Parts.segments2 {
+  left: 360px,
+  top: 422px
+}
+
+partsSegments3 = frame : Parts.segments3 {
+  left: 360px,
+  top: 526px
+}
+
+partsPrimaryButton = frame : Parts.primaryButton {
+  left: 360px,
+  top: 630px
+}
+
+partsPrimaryButtonDone = frame : Parts.primaryButtonDone {
+  left: 360px,
+  top: 780px
+}
+
+partsPrimaryButtonGotIt = frame : Parts.primaryButtonGotIt {
+  left: 360px,
+  top: 930px
+}
+
+partsPrimaryButtonWaiting = frame : Parts.primaryButtonWaiting {
+  left: 360px,
+  top: 1080px
+}
+
+partsPrimaryButtonSecondary = frame : Parts.primaryButtonSecondary {
+  left: 360px,
+  top: 1230px
+}
+
+partsPrimaryButtonCutout = frame : Parts.primaryButtonCutout {
+  left: 360px,
+  top: 1380px
+}
+
+partsPrimaryButtonCutoutBeside = frame : Parts.primaryButtonCutoutBeside {
+  left: 360px,
+  top: 1526px
+}
+
+partsActionButton = frame : Parts.actionButton {
+  left: 360px,
+  top: 1672px
+}
+
+partsTextButton = frame : Parts.textButton {
+  left: 1074px,
+  top: 0px
+}
+
+partsTextButtonSkip = frame : Parts.textButtonSkip {
+  left: 1074px,
+  top: 144px
+}
+
+partsTextButtonSkipTour = frame : Parts.textButtonSkipTour {
+  left: 1074px,
+  top: 288px
+}
+
+partsTextButtonNotNow = frame : Parts.textButtonNotNow {
+  left: 1074px,
+  top: 432px
+}
+
+partsTextButtonAccent = frame : Parts.textButtonAccent {
+  left: 1074px,
+  top: 576px
+}
+
+partsAutoDismissBar = frame : Parts.autoDismissBar {
+  left: 1074px,
+  top: 720px
+}
+
+partsCloseButton = frame : Parts.closeButton {
+  left: 1074px,
+  top: 823px
+}
+
+partsCloseButtonRing = frame : Parts.closeButtonRing {
+  left: 1074px,
+  top: 955px
+}
+
+partsSkipPill = frame : Parts.skipPill {
+  left: 1074px,
+  top: 1087px
+}
+
+partsRing = frame : Parts.ring {
+  left: 1074px,
+  top: 1223px
+}
+
+partsBeacon = frame : Parts.beacon {
+  left: 1074px,
+  top: 1383px
+}
+
+partsIconTile = frame : Parts.iconTile {
+  left: 1074px,
+  top: 1513px
+}
+
+partsIconTile36 = frame : Parts.iconTile36 {
+  left: 1074px,
+  top: 1653px
+}
+
+partsIconTile44 = frame : Parts.iconTile44 {
+  left: 1794px,
+  top: 0px
+}
+
+partsIconTile64 = frame : Parts.iconTile64 {
+  left: 1794px,
+  top: 144px
+}
+
+partsOnboardingButton = frame : Parts.onboardingButton {
+  left: 1794px,
+  top: 308px
+}
+
+partsOnboardingButtonDisabled = frame : Parts.onboardingButtonDisabled {
+  left: 1794px,
+  top: 458px
+}
+
+partsOnboardingCard = frame : Parts.onboardingCard {
+  left: 1794px,
+  top: 608px
+}
+
+@with-context(appearance="dark")
+partsStepDotsDark = frame : Parts.stepDots {
+  left: 2924px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+partsStepDots2Dark = frame : Parts.stepDots2 {
+  left: 2924px,
+  top: 106px
+}
+
+@with-context(appearance="dark")
+partsStepDots3Dark = frame : Parts.stepDots3 {
+  left: 2924px,
+  top: 212px
+}
+
+@with-context(appearance="dark")
+partsSegmentsDark = frame : Parts.segments {
+  left: 2924px,
+  top: 318px
+}
+
+@with-context(appearance="dark")
+partsSegments2Dark = frame : Parts.segments2 {
+  left: 2924px,
+  top: 422px
+}
+
+@with-context(appearance="dark")
+partsSegments3Dark = frame : Parts.segments3 {
+  left: 2924px,
+  top: 526px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonDark = frame : Parts.primaryButton {
+  left: 2924px,
+  top: 630px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonDoneDark = frame : Parts.primaryButtonDone {
+  left: 2924px,
+  top: 780px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonGotItDark = frame : Parts.primaryButtonGotIt {
+  left: 2924px,
+  top: 930px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonWaitingDark = frame : Parts.primaryButtonWaiting {
+  left: 2924px,
+  top: 1080px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonSecondaryDark = frame : Parts.primaryButtonSecondary {
+  left: 2924px,
+  top: 1230px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonCutoutDark = frame : Parts.primaryButtonCutout {
+  left: 2924px,
+  top: 1380px
+}
+
+@with-context(appearance="dark")
+partsPrimaryButtonCutoutBesideDark = frame : Parts.primaryButtonCutoutBeside {
+  left: 2924px,
+  top: 1526px
+}
+
+@with-context(appearance="dark")
+partsActionButtonDark = frame : Parts.actionButton {
+  left: 2924px,
+  top: 1672px
+}
+
+@with-context(appearance="dark")
+partsTextButtonDark = frame : Parts.textButton {
+  left: 3638px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+partsTextButtonSkipDark = frame : Parts.textButtonSkip {
+  left: 3638px,
+  top: 144px
+}
+
+@with-context(appearance="dark")
+partsTextButtonSkipTourDark = frame : Parts.textButtonSkipTour {
+  left: 3638px,
+  top: 288px
+}
+
+@with-context(appearance="dark")
+partsTextButtonNotNowDark = frame : Parts.textButtonNotNow {
+  left: 3638px,
+  top: 432px
+}
+
+@with-context(appearance="dark")
+partsTextButtonAccentDark = frame : Parts.textButtonAccent {
+  left: 3638px,
+  top: 576px
+}
+
+@with-context(appearance="dark")
+partsAutoDismissBarDark = frame : Parts.autoDismissBar {
+  left: 3638px,
+  top: 720px
+}
+
+@with-context(appearance="dark")
+partsCloseButtonDark = frame : Parts.closeButton {
+  left: 3638px,
+  top: 823px
+}
+
+@with-context(appearance="dark")
+partsCloseButtonRingDark = frame : Parts.closeButtonRing {
+  left: 3638px,
+  top: 955px
+}
+
+@with-context(appearance="dark")
+partsSkipPillDark = frame : Parts.skipPill {
+  left: 3638px,
+  top: 1087px
+}
+
+@with-context(appearance="dark")
+partsRingDark = frame : Parts.ring {
+  left: 3638px,
+  top: 1223px
+}
+
+@with-context(appearance="dark")
+partsBeaconDark = frame : Parts.beacon {
+  left: 3638px,
+  top: 1383px
+}
+
+@with-context(appearance="dark")
+partsIconTileDark = frame : Parts.iconTile {
+  left: 3638px,
+  top: 1513px
+}
+
+@with-context(appearance="dark")
+partsIconTile36Dark = frame : Parts.iconTile36 {
+  left: 3638px,
+  top: 1653px
+}
+
+@with-context(appearance="dark")
+partsIconTile44Dark = frame : Parts.iconTile44 {
+  left: 4358px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+partsIconTile64Dark = frame : Parts.iconTile64 {
+  left: 4358px,
+  top: 144px
+}
+
+@with-context(appearance="dark")
+partsOnboardingButtonDark = frame : Parts.onboardingButton {
+  left: 4358px,
+  top: 308px
+}
+
+@with-context(appearance="dark")
+partsOnboardingButtonDisabledDark = frame : Parts.onboardingButtonDisabled {
+  left: 4358px,
+  top: 458px
+}
+
+@with-context(appearance="dark")
+partsOnboardingCardDark = frame : Parts.onboardingCard {
+  left: 4358px,
+  top: 608px
+}
+
+@with-context(platform="android")
+partsStepDotsAndroid = frame : Parts.stepDots {
+  left: 360px,
+  top: 2122px
+}
+
+@with-context(platform="android")
+partsStepDots2Android = frame : Parts.stepDots2 {
+  left: 360px,
+  top: 2228px
+}
+
+@with-context(platform="android")
+partsStepDots3Android = frame : Parts.stepDots3 {
+  left: 360px,
+  top: 2334px
+}
+
+@with-context(platform="android")
+partsSegmentsAndroid = frame : Parts.segments {
+  left: 360px,
+  top: 2440px
+}
+
+@with-context(platform="android")
+partsSegments2Android = frame : Parts.segments2 {
+  left: 360px,
+  top: 2544px
+}
+
+@with-context(platform="android")
+partsSegments3Android = frame : Parts.segments3 {
+  left: 360px,
+  top: 2648px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonAndroid = frame : Parts.primaryButton {
+  left: 360px,
+  top: 2752px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonDoneAndroid = frame : Parts.primaryButtonDone {
+  left: 360px,
+  top: 2902px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonGotItAndroid = frame : Parts.primaryButtonGotIt {
+  left: 360px,
+  top: 3052px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonWaitingAndroid = frame : Parts.primaryButtonWaiting {
+  left: 360px,
+  top: 3202px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonSecondaryAndroid = frame : Parts.primaryButtonSecondary {
+  left: 360px,
+  top: 3352px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonCutoutAndroid = frame : Parts.primaryButtonCutout {
+  left: 360px,
+  top: 3502px
+}
+
+@with-context(platform="android")
+partsPrimaryButtonCutoutBesideAndroid = frame : Parts.primaryButtonCutoutBeside {
+  left: 360px,
+  top: 3648px
+}
+
+@with-context(platform="android")
+partsActionButtonAndroid = frame : Parts.actionButton {
+  left: 360px,
+  top: 3794px
+}
+
+@with-context(platform="android")
+partsTextButtonAndroid = frame : Parts.textButton {
+  left: 1074px,
+  top: 2122px
+}
+
+@with-context(platform="android")
+partsTextButtonSkipAndroid = frame : Parts.textButtonSkip {
+  left: 1074px,
+  top: 2266px
+}
+
+@with-context(platform="android")
+partsTextButtonSkipTourAndroid = frame : Parts.textButtonSkipTour {
+  left: 1074px,
+  top: 2410px
+}
+
+@with-context(platform="android")
+partsTextButtonNotNowAndroid = frame : Parts.textButtonNotNow {
+  left: 1074px,
+  top: 2554px
+}
+
+@with-context(platform="android")
+partsTextButtonAccentAndroid = frame : Parts.textButtonAccent {
+  left: 1074px,
+  top: 2698px
+}
+
+@with-context(platform="android")
+partsAutoDismissBarAndroid = frame : Parts.autoDismissBar {
+  left: 1074px,
+  top: 2842px
+}
+
+@with-context(platform="android")
+partsCloseButtonAndroid = frame : Parts.closeButton {
+  left: 1074px,
+  top: 2945px
+}
+
+@with-context(platform="android")
+partsCloseButtonRingAndroid = frame : Parts.closeButtonRing {
+  left: 1074px,
+  top: 3077px
+}
+
+@with-context(platform="android")
+partsSkipPillAndroid = frame : Parts.skipPill {
+  left: 1074px,
+  top: 3209px
+}
+
+@with-context(platform="android")
+partsRingAndroid = frame : Parts.ring {
+  left: 1074px,
+  top: 3345px
+}
+
+@with-context(platform="android")
+partsBeaconAndroid = frame : Parts.beacon {
+  left: 1074px,
+  top: 3505px
+}
+
+@with-context(platform="android")
+partsIconTileAndroid = frame : Parts.iconTile {
+  left: 1074px,
+  top: 3635px
+}
+
+@with-context(platform="android")
+partsIconTile36Android = frame : Parts.iconTile36 {
+  left: 1074px,
+  top: 3775px
+}
+
+@with-context(platform="android")
+partsIconTile44Android = frame : Parts.iconTile44 {
+  left: 1794px,
+  top: 2122px
+}
+
+@with-context(platform="android")
+partsIconTile64Android = frame : Parts.iconTile64 {
+  left: 1794px,
+  top: 2266px
+}
+
+@with-context(platform="android")
+partsOnboardingButtonAndroid = frame : Parts.onboardingButton {
+  left: 1794px,
+  top: 2430px
+}
+
+@with-context(platform="android")
+partsOnboardingButtonDisabledAndroid = frame : Parts.onboardingButtonDisabled {
+  left: 1794px,
+  top: 2580px
+}
+
+@with-context(platform="android")
+partsOnboardingCardAndroid = frame : Parts.onboardingCard {
+  left: 1794px,
+  top: 2730px
+}
+
+@with-context(platform="android", appearance="dark")
+partsStepDotsAndroidDark = frame : Parts.stepDots {
+  left: 2924px,
+  top: 2122px
+}
+
+@with-context(platform="android", appearance="dark")
+partsStepDots2AndroidDark = frame : Parts.stepDots2 {
+  left: 2924px,
+  top: 2228px
+}
+
+@with-context(platform="android", appearance="dark")
+partsStepDots3AndroidDark = frame : Parts.stepDots3 {
+  left: 2924px,
+  top: 2334px
+}
+
+@with-context(platform="android", appearance="dark")
+partsSegmentsAndroidDark = frame : Parts.segments {
+  left: 2924px,
+  top: 2440px
+}
+
+@with-context(platform="android", appearance="dark")
+partsSegments2AndroidDark = frame : Parts.segments2 {
+  left: 2924px,
+  top: 2544px
+}
+
+@with-context(platform="android", appearance="dark")
+partsSegments3AndroidDark = frame : Parts.segments3 {
+  left: 2924px,
+  top: 2648px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonAndroidDark = frame : Parts.primaryButton {
+  left: 2924px,
+  top: 2752px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonDoneAndroidDark = frame : Parts.primaryButtonDone {
+  left: 2924px,
+  top: 2902px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonGotItAndroidDark = frame : Parts.primaryButtonGotIt {
+  left: 2924px,
+  top: 3052px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonWaitingAndroidDark = frame : Parts.primaryButtonWaiting {
+  left: 2924px,
+  top: 3202px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonSecondaryAndroidDark = frame : Parts.primaryButtonSecondary {
+  left: 2924px,
+  top: 3352px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonCutoutAndroidDark = frame : Parts.primaryButtonCutout {
+  left: 2924px,
+  top: 3502px
+}
+
+@with-context(platform="android", appearance="dark")
+partsPrimaryButtonCutoutBesideAndroidDark = frame : Parts.primaryButtonCutoutBeside {
+  left: 2924px,
+  top: 3648px
+}
+
+@with-context(platform="android", appearance="dark")
+partsActionButtonAndroidDark = frame : Parts.actionButton {
+  left: 2924px,
+  top: 3794px
+}
+
+@with-context(platform="android", appearance="dark")
+partsTextButtonAndroidDark = frame : Parts.textButton {
+  left: 3638px,
+  top: 2122px
+}
+
+@with-context(platform="android", appearance="dark")
+partsTextButtonSkipAndroidDark = frame : Parts.textButtonSkip {
+  left: 3638px,
+  top: 2266px
+}
+
+@with-context(platform="android", appearance="dark")
+partsTextButtonSkipTourAndroidDark = frame : Parts.textButtonSkipTour {
+  left: 3638px,
+  top: 2410px
+}
+
+@with-context(platform="android", appearance="dark")
+partsTextButtonNotNowAndroidDark = frame : Parts.textButtonNotNow {
+  left: 3638px,
+  top: 2554px
+}
+
+@with-context(platform="android", appearance="dark")
+partsTextButtonAccentAndroidDark = frame : Parts.textButtonAccent {
+  left: 3638px,
+  top: 2698px
+}
+
+@with-context(platform="android", appearance="dark")
+partsAutoDismissBarAndroidDark = frame : Parts.autoDismissBar {
+  left: 3638px,
+  top: 2842px
+}
+
+@with-context(platform="android", appearance="dark")
+partsCloseButtonAndroidDark = frame : Parts.closeButton {
+  left: 3638px,
+  top: 2945px
+}
+
+@with-context(platform="android", appearance="dark")
+partsCloseButtonRingAndroidDark = frame : Parts.closeButtonRing {
+  left: 3638px,
+  top: 3077px
+}
+
+@with-context(platform="android", appearance="dark")
+partsSkipPillAndroidDark = frame : Parts.skipPill {
+  left: 3638px,
+  top: 3209px
+}
+
+@with-context(platform="android", appearance="dark")
+partsRingAndroidDark = frame : Parts.ring {
+  left: 3638px,
+  top: 3345px
+}
+
+@with-context(platform="android", appearance="dark")
+partsBeaconAndroidDark = frame : Parts.beacon {
+  left: 3638px,
+  top: 3505px
+}
+
+@with-context(platform="android", appearance="dark")
+partsIconTileAndroidDark = frame : Parts.iconTile {
+  left: 3638px,
+  top: 3635px
+}
+
+@with-context(platform="android", appearance="dark")
+partsIconTile36AndroidDark = frame : Parts.iconTile36 {
+  left: 3638px,
+  top: 3775px
+}
+
+@with-context(platform="android", appearance="dark")
+partsIconTile44AndroidDark = frame : Parts.iconTile44 {
+  left: 4358px,
+  top: 2122px
+}
+
+@with-context(platform="android", appearance="dark")
+partsIconTile64AndroidDark = frame : Parts.iconTile64 {
+  left: 4358px,
+  top: 2266px
+}
+
+@with-context(platform="android", appearance="dark")
+partsOnboardingButtonAndroidDark = frame : Parts.onboardingButton {
+  left: 4358px,
+  top: 2430px
+}
+
+@with-context(platform="android", appearance="dark")
+partsOnboardingButtonDisabledAndroidDark = frame : Parts.onboardingButtonDisabled {
+  left: 4358px,
+  top: 2580px
+}
+
+@with-context(platform="android", appearance="dark")
+partsOnboardingCardAndroidDark = frame : Parts.onboardingCard {
+  left: 4358px,
+  top: 2730px
+}
+
+stylesSpotlightCard = frame : Styles.spotlightCard {
+  left: 360px,
+  top: 4244px
+}
+
+stylesSpotlightCardStep2 = frame : Styles.spotlightCardStep2 {
+  left: 360px,
+  top: 4555px
+}
+
+stylesSpotlightCardStep3 = frame : Styles.spotlightCardStep3 {
+  left: 360px,
+  top: 4866px
+}
+
+stylesSpotlightCardWaiting = frame : Styles.spotlightCardWaiting {
+  left: 360px,
+  top: 5157px
+}
+
+stylesSpotlightCardAutoDismiss = frame : Styles.spotlightCardAutoDismiss {
+  left: 360px,
+  top: 5468px
+}
+
+stylesSpotlightCardSingle = frame : Styles.spotlightCardSingle {
+  left: 360px,
+  top: 5779px
+}
+
+stylesPopover = frame : Styles.popover {
+  left: 1080px,
+  top: 4244px
+}
+
+stylesPopoverStep2 = frame : Styles.popoverStep2 {
+  left: 1080px,
+  top: 4482px
+}
+
+stylesPopoverWaiting = frame : Styles.popoverWaiting {
+  left: 1080px,
+  top: 4720px
+}
+
+stylesPopoverRing = frame : Styles.popoverRing {
+  left: 1080px,
+  top: 4958px
+}
+
+stylesPopoverBar = frame : Styles.popoverBar {
+  left: 1080px,
+  top: 5196px
+}
+
+stylesPopoverSingle = frame : Styles.popoverSingle {
+  left: 1080px,
+  top: 5434px
+}
+
+stylesPopoverArrowUp = asset : Styles.popoverArrowUp {
+  left: 1080px,
+  top: 5630px
+}
+
+stylesPopoverArrowDown = asset : Styles.popoverArrowDown {
+  left: 1080px,
+  top: 5740px
+}
+
+stylesCutout = frame : Styles.cutout {
+  left: 1080px,
+  top: 5850px
+}
+
+stylesCutoutStep2 = frame : Styles.cutoutStep2 {
+  left: 1794px,
+  top: 4244px
+}
+
+stylesCutoutStep3 = frame : Styles.cutoutStep3 {
+  left: 1794px,
+  top: 4517px
+}
+
+stylesCutoutWaiting = frame : Styles.cutoutWaiting {
+  left: 1794px,
+  top: 4790px
+}
+
+stylesCutoutAutoDismiss = frame : Styles.cutoutAutoDismiss {
+  left: 1794px,
+  top: 5084px
+}
+
+stylesCutoutSingle = frame : Styles.cutoutSingle {
+  left: 1794px,
+  top: 5393px
+}
+
+stylesSheet = frame : Styles.sheet {
+  left: 1794px,
+  top: 5687px
+}
+
+stylesSheetStep2 = frame : Styles.sheetStep2 {
+  left: 2556px,
+  top: 4244px
+}
+
+stylesSheetStep3 = frame : Styles.sheetStep3 {
+  left: 2556px,
+  top: 4655px
+}
+
+stylesSheetWaiting = frame : Styles.sheetWaiting {
+  left: 2556px,
+  top: 5122px
+}
+
+stylesSheetTop = frame : Styles.sheetTop {
+  left: 2556px,
+  top: 5554px
+}
+
+stylesSheetAutoDismiss = frame : Styles.sheetAutoDismiss {
+  left: 3318px,
+  top: 4244px
+}
+
+stylesInlineTip = frame : Styles.inlineTip {
+  left: 3318px,
+  top: 4676px
+}
+
+stylesInlineTipNoAction = frame : Styles.inlineTipNoAction {
+  left: 3318px,
+  top: 4938px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardDark = frame : Styles.spotlightCard {
+  left: 4480px,
+  top: 4244px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardStep2Dark = frame : Styles.spotlightCardStep2 {
+  left: 4480px,
+  top: 4555px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardStep3Dark = frame : Styles.spotlightCardStep3 {
+  left: 4480px,
+  top: 4866px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardWaitingDark = frame : Styles.spotlightCardWaiting {
+  left: 4480px,
+  top: 5157px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardAutoDismissDark = frame : Styles.spotlightCardAutoDismiss {
+  left: 4480px,
+  top: 5468px
+}
+
+@with-context(appearance="dark")
+stylesSpotlightCardSingleDark = frame : Styles.spotlightCardSingle {
+  left: 4480px,
+  top: 5779px
+}
+
+@with-context(appearance="dark")
+stylesPopoverDark = frame : Styles.popover {
+  left: 5200px,
+  top: 4244px
+}
+
+@with-context(appearance="dark")
+stylesPopoverStep2Dark = frame : Styles.popoverStep2 {
+  left: 5200px,
+  top: 4482px
+}
+
+@with-context(appearance="dark")
+stylesPopoverWaitingDark = frame : Styles.popoverWaiting {
+  left: 5200px,
+  top: 4720px
+}
+
+@with-context(appearance="dark")
+stylesPopoverRingDark = frame : Styles.popoverRing {
+  left: 5200px,
+  top: 4958px
+}
+
+@with-context(appearance="dark")
+stylesPopoverBarDark = frame : Styles.popoverBar {
+  left: 5200px,
+  top: 5196px
+}
+
+@with-context(appearance="dark")
+stylesPopoverSingleDark = frame : Styles.popoverSingle {
+  left: 5200px,
+  top: 5434px
+}
+
+@with-context(appearance="dark")
+stylesPopoverArrowUpDark = asset : Styles.popoverArrowUp {
+  left: 5200px,
+  top: 5630px
+}
+
+@with-context(appearance="dark")
+stylesPopoverArrowDownDark = asset : Styles.popoverArrowDown {
+  left: 5200px,
+  top: 5740px
+}
+
+@with-context(appearance="dark")
+stylesCutoutDark = frame : Styles.cutout {
+  left: 5200px,
+  top: 5850px
+}
+
+@with-context(appearance="dark")
+stylesCutoutStep2Dark = frame : Styles.cutoutStep2 {
+  left: 5914px,
+  top: 4244px
+}
+
+@with-context(appearance="dark")
+stylesCutoutStep3Dark = frame : Styles.cutoutStep3 {
+  left: 5914px,
+  top: 4517px
+}
+
+@with-context(appearance="dark")
+stylesCutoutWaitingDark = frame : Styles.cutoutWaiting {
+  left: 5914px,
+  top: 4790px
+}
+
+@with-context(appearance="dark")
+stylesCutoutAutoDismissDark = frame : Styles.cutoutAutoDismiss {
+  left: 5914px,
+  top: 5084px
+}
+
+@with-context(appearance="dark")
+stylesCutoutSingleDark = frame : Styles.cutoutSingle {
+  left: 5914px,
+  top: 5393px
+}
+
+@with-context(appearance="dark")
+stylesSheetDark = frame : Styles.sheet {
+  left: 5914px,
+  top: 5687px
+}
+
+@with-context(appearance="dark")
+stylesSheetStep2Dark = frame : Styles.sheetStep2 {
+  left: 6676px,
+  top: 4244px
+}
+
+@with-context(appearance="dark")
+stylesSheetStep3Dark = frame : Styles.sheetStep3 {
+  left: 6676px,
+  top: 4655px
+}
+
+@with-context(appearance="dark")
+stylesSheetWaitingDark = frame : Styles.sheetWaiting {
+  left: 6676px,
+  top: 5122px
+}
+
+@with-context(appearance="dark")
+stylesSheetTopDark = frame : Styles.sheetTop {
+  left: 6676px,
+  top: 5554px
+}
+
+@with-context(appearance="dark")
+stylesSheetAutoDismissDark = frame : Styles.sheetAutoDismiss {
+  left: 7438px,
+  top: 4244px
+}
+
+@with-context(appearance="dark")
+stylesInlineTipDark = frame : Styles.inlineTip {
+  left: 7438px,
+  top: 4676px
+}
+
+@with-context(appearance="dark")
+stylesInlineTipNoActionDark = frame : Styles.inlineTipNoAction {
+  left: 7438px,
+  top: 4938px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardAndroid = frame : Styles.spotlightCard {
+  left: 360px,
+  top: 6444px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardStep2Android = frame : Styles.spotlightCardStep2 {
+  left: 360px,
+  top: 6755px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardStep3Android = frame : Styles.spotlightCardStep3 {
+  left: 360px,
+  top: 7066px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardWaitingAndroid = frame : Styles.spotlightCardWaiting {
+  left: 360px,
+  top: 7357px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardAutoDismissAndroid = frame : Styles.spotlightCardAutoDismiss {
+  left: 360px,
+  top: 7668px
+}
+
+@with-context(platform="android")
+stylesSpotlightCardSingleAndroid = frame : Styles.spotlightCardSingle {
+  left: 360px,
+  top: 7979px
+}
+
+@with-context(platform="android")
+stylesPopoverAndroid = frame : Styles.popover {
+  left: 1080px,
+  top: 6444px
+}
+
+@with-context(platform="android")
+stylesPopoverStep2Android = frame : Styles.popoverStep2 {
+  left: 1080px,
+  top: 6682px
+}
+
+@with-context(platform="android")
+stylesPopoverWaitingAndroid = frame : Styles.popoverWaiting {
+  left: 1080px,
+  top: 6920px
+}
+
+@with-context(platform="android")
+stylesPopoverRingAndroid = frame : Styles.popoverRing {
+  left: 1080px,
+  top: 7158px
+}
+
+@with-context(platform="android")
+stylesPopoverBarAndroid = frame : Styles.popoverBar {
+  left: 1080px,
+  top: 7396px
+}
+
+@with-context(platform="android")
+stylesPopoverSingleAndroid = frame : Styles.popoverSingle {
+  left: 1080px,
+  top: 7634px
+}
+
+@with-context(platform="android")
+stylesPopoverArrowUpAndroid = asset : Styles.popoverArrowUp {
+  left: 1080px,
+  top: 7830px
+}
+
+@with-context(platform="android")
+stylesPopoverArrowDownAndroid = asset : Styles.popoverArrowDown {
+  left: 1080px,
+  top: 7940px
+}
+
+@with-context(platform="android")
+stylesCutoutAndroid = frame : Styles.cutout {
+  left: 1080px,
+  top: 8050px
+}
+
+@with-context(platform="android")
+stylesCutoutStep2Android = frame : Styles.cutoutStep2 {
+  left: 1794px,
+  top: 6444px
+}
+
+@with-context(platform="android")
+stylesCutoutStep3Android = frame : Styles.cutoutStep3 {
+  left: 1794px,
+  top: 6717px
+}
+
+@with-context(platform="android")
+stylesCutoutWaitingAndroid = frame : Styles.cutoutWaiting {
+  left: 1794px,
+  top: 6990px
+}
+
+@with-context(platform="android")
+stylesCutoutAutoDismissAndroid = frame : Styles.cutoutAutoDismiss {
+  left: 1794px,
+  top: 7284px
+}
+
+@with-context(platform="android")
+stylesCutoutSingleAndroid = frame : Styles.cutoutSingle {
+  left: 1794px,
+  top: 7593px
+}
+
+@with-context(platform="android")
+stylesSheetAndroid = frame : Styles.sheet {
+  left: 1794px,
+  top: 7887px
+}
+
+@with-context(platform="android")
+stylesSheetStep2Android = frame : Styles.sheetStep2 {
+  left: 2556px,
+  top: 6444px
+}
+
+@with-context(platform="android")
+stylesSheetStep3Android = frame : Styles.sheetStep3 {
+  left: 2556px,
+  top: 6855px
+}
+
+@with-context(platform="android")
+stylesSheetWaitingAndroid = frame : Styles.sheetWaiting {
+  left: 2556px,
+  top: 7322px
+}
+
+@with-context(platform="android")
+stylesSheetTopAndroid = frame : Styles.sheetTop {
+  left: 2556px,
+  top: 7754px
+}
+
+@with-context(platform="android")
+stylesSheetAutoDismissAndroid = frame : Styles.sheetAutoDismiss {
+  left: 3318px,
+  top: 6444px
+}
+
+@with-context(platform="android")
+stylesInlineTipAndroid = frame : Styles.inlineTip {
+  left: 3318px,
+  top: 6876px
+}
+
+@with-context(platform="android")
+stylesInlineTipNoActionAndroid = frame : Styles.inlineTipNoAction {
+  left: 3318px,
+  top: 7138px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardAndroidDark = frame : Styles.spotlightCard {
+  left: 4490px,
+  top: 6444px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardStep2AndroidDark = frame : Styles.spotlightCardStep2 {
+  left: 4490px,
+  top: 6755px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardStep3AndroidDark = frame : Styles.spotlightCardStep3 {
+  left: 4490px,
+  top: 7066px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardWaitingAndroidDark = frame : Styles.spotlightCardWaiting {
+  left: 4490px,
+  top: 7357px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardAutoDismissAndroidDark = frame : Styles.spotlightCardAutoDismiss {
+  left: 4490px,
+  top: 7668px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSpotlightCardSingleAndroidDark = frame : Styles.spotlightCardSingle {
+  left: 4490px,
+  top: 7979px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverAndroidDark = frame : Styles.popover {
+  left: 5210px,
+  top: 6444px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverStep2AndroidDark = frame : Styles.popoverStep2 {
+  left: 5210px,
+  top: 6682px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverWaitingAndroidDark = frame : Styles.popoverWaiting {
+  left: 5210px,
+  top: 6920px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverRingAndroidDark = frame : Styles.popoverRing {
+  left: 5210px,
+  top: 7158px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverBarAndroidDark = frame : Styles.popoverBar {
+  left: 5210px,
+  top: 7396px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverSingleAndroidDark = frame : Styles.popoverSingle {
+  left: 5210px,
+  top: 7634px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverArrowUpAndroidDark = asset : Styles.popoverArrowUp {
+  left: 5210px,
+  top: 7830px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPopoverArrowDownAndroidDark = asset : Styles.popoverArrowDown {
+  left: 5210px,
+  top: 7940px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutAndroidDark = frame : Styles.cutout {
+  left: 5210px,
+  top: 8050px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutStep2AndroidDark = frame : Styles.cutoutStep2 {
+  left: 5924px,
+  top: 6444px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutStep3AndroidDark = frame : Styles.cutoutStep3 {
+  left: 5924px,
+  top: 6717px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutWaitingAndroidDark = frame : Styles.cutoutWaiting {
+  left: 5924px,
+  top: 6990px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutAutoDismissAndroidDark = frame : Styles.cutoutAutoDismiss {
+  left: 5924px,
+  top: 7284px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCutoutSingleAndroidDark = frame : Styles.cutoutSingle {
+  left: 5924px,
+  top: 7593px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetAndroidDark = frame : Styles.sheet {
+  left: 5924px,
+  top: 7887px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetStep2AndroidDark = frame : Styles.sheetStep2 {
+  left: 6686px,
+  top: 6444px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetStep3AndroidDark = frame : Styles.sheetStep3 {
+  left: 6686px,
+  top: 6855px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetWaitingAndroidDark = frame : Styles.sheetWaiting {
+  left: 6686px,
+  top: 7322px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetTopAndroidDark = frame : Styles.sheetTop {
+  left: 6686px,
+  top: 7754px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesSheetAutoDismissAndroidDark = frame : Styles.sheetAutoDismiss {
+  left: 7448px,
+  top: 6444px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesInlineTipAndroidDark = frame : Styles.inlineTip {
+  left: 7448px,
+  top: 6876px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesInlineTipNoActionAndroidDark = frame : Styles.inlineTipNoAction {
+  left: 7448px,
+  top: 7138px
+}
+
+onboardingSetupCard = frame : Onboarding.setupCard {
+  left: 360px,
+  top: 8620px
+}
+
+onboardingSetupCardProgress = frame : Onboarding.setupCardProgress {
+  left: 360px,
+  top: 8948px
+}
+
+onboardingSetupCardStarted = frame : Onboarding.setupCardStarted {
+  left: 360px,
+  top: 9276px
+}
+
+onboardingSetupCardComplete = frame : Onboarding.setupCardComplete {
+  left: 360px,
+  top: 9604px
+}
+
+onboardingChecklistList = frame : Onboarding.checklistList {
+  left: 360px,
+  top: 9956px
+}
+
+onboardingFirstUseGuide = frame : Onboarding.firstUseGuide {
+  left: 1122px,
+  top: 8620px
+}
+
+onboardingFirstUseGuideStart = frame : Onboarding.firstUseGuideStart {
+  left: 1122px,
+  top: 8927px
+}
+
+onboardingNudgeCard = frame : Onboarding.nudgeCard {
+  left: 1122px,
+  top: 9234px
+}
+
+onboardingMilestone = frame : Onboarding.milestone {
+  left: 1122px,
+  top: 9517px
+}
+
+onboardingChoiceList = frame : Onboarding.choiceList {
+  left: 1122px,
+  top: 10177px
+}
+
+onboardingChoiceListSelected = frame : Onboarding.choiceListSelected {
+  left: 1884px,
+  top: 8620px
+}
+
+onboardingOnboardingPage = frame : Onboarding.onboardingPage {
+  left: 1884px,
+  top: 8956px
+}
+
+onboardingOnboardingPageChosen = frame : Onboarding.onboardingPageChosen {
+  left: 2646px,
+  top: 8620px
+}
+
+onboardingSkipConfirmation = frame : Onboarding.skipConfirmation {
+  left: 2646px,
+  top: 9540px
+}
+
+onboardingTeachingEmptyState = frame : Onboarding.teachingEmptyState {
+  left: 2646px,
+  top: 10048px
+}
+
+@with-context(appearance="dark")
+onboardingSetupCardDark = frame : Onboarding.setupCard {
+  left: 3808px,
+  top: 8620px
+}
+
+@with-context(appearance="dark")
+onboardingSetupCardProgressDark = frame : Onboarding.setupCardProgress {
+  left: 3808px,
+  top: 8948px
+}
+
+@with-context(appearance="dark")
+onboardingSetupCardStartedDark = frame : Onboarding.setupCardStarted {
+  left: 3808px,
+  top: 9276px
+}
+
+@with-context(appearance="dark")
+onboardingSetupCardCompleteDark = frame : Onboarding.setupCardComplete {
+  left: 3808px,
+  top: 9604px
+}
+
+@with-context(appearance="dark")
+onboardingChecklistListDark = frame : Onboarding.checklistList {
+  left: 3808px,
+  top: 9956px
+}
+
+@with-context(appearance="dark")
+onboardingFirstUseGuideDark = frame : Onboarding.firstUseGuide {
+  left: 4570px,
+  top: 8620px
+}
+
+@with-context(appearance="dark")
+onboardingFirstUseGuideStartDark = frame : Onboarding.firstUseGuideStart {
+  left: 4570px,
+  top: 8927px
+}
+
+@with-context(appearance="dark")
+onboardingNudgeCardDark = frame : Onboarding.nudgeCard {
+  left: 4570px,
+  top: 9234px
+}
+
+@with-context(appearance="dark")
+onboardingMilestoneDark = frame : Onboarding.milestone {
+  left: 4570px,
+  top: 9517px
+}
+
+@with-context(appearance="dark")
+onboardingChoiceListDark = frame : Onboarding.choiceList {
+  left: 4570px,
+  top: 10177px
+}
+
+@with-context(appearance="dark")
+onboardingChoiceListSelectedDark = frame : Onboarding.choiceListSelected {
+  left: 5332px,
+  top: 8620px
+}
+
+@with-context(appearance="dark")
+onboardingOnboardingPageDark = frame : Onboarding.onboardingPage {
+  left: 5332px,
+  top: 8956px
+}
+
+@with-context(appearance="dark")
+onboardingOnboardingPageChosenDark = frame : Onboarding.onboardingPageChosen {
+  left: 6094px,
+  top: 8620px
+}
+
+@with-context(appearance="dark")
+onboardingSkipConfirmationDark = frame : Onboarding.skipConfirmation {
+  left: 6094px,
+  top: 9540px
+}
+
+@with-context(appearance="dark")
+onboardingTeachingEmptyStateDark = frame : Onboarding.teachingEmptyState {
+  left: 6094px,
+  top: 10048px
+}
+
+@with-context(platform="android")
+onboardingSetupCardAndroid = frame : Onboarding.setupCard {
+  left: 360px,
+  top: 10813px
+}
+
+@with-context(platform="android")
+onboardingSetupCardProgressAndroid = frame : Onboarding.setupCardProgress {
+  left: 360px,
+  top: 11141px
+}
+
+@with-context(platform="android")
+onboardingSetupCardStartedAndroid = frame : Onboarding.setupCardStarted {
+  left: 360px,
+  top: 11469px
+}
+
+@with-context(platform="android")
+onboardingSetupCardCompleteAndroid = frame : Onboarding.setupCardComplete {
+  left: 360px,
+  top: 11797px
+}
+
+@with-context(platform="android")
+onboardingChecklistListAndroid = frame : Onboarding.checklistList {
+  left: 360px,
+  top: 12149px
+}
+
+@with-context(platform="android")
+onboardingFirstUseGuideAndroid = frame : Onboarding.firstUseGuide {
+  left: 1122px,
+  top: 10813px
+}
+
+@with-context(platform="android")
+onboardingFirstUseGuideStartAndroid = frame : Onboarding.firstUseGuideStart {
+  left: 1122px,
+  top: 11120px
+}
+
+@with-context(platform="android")
+onboardingNudgeCardAndroid = frame : Onboarding.nudgeCard {
+  left: 1122px,
+  top: 11427px
+}
+
+@with-context(platform="android")
+onboardingMilestoneAndroid = frame : Onboarding.milestone {
+  left: 1122px,
+  top: 11710px
+}
+
+@with-context(platform="android")
+onboardingChoiceListAndroid = frame : Onboarding.choiceList {
+  left: 1122px,
+  top: 12370px
+}
+
+@with-context(platform="android")
+onboardingChoiceListSelectedAndroid = frame : Onboarding.choiceListSelected {
+  left: 1884px,
+  top: 10813px
+}
+
+@with-context(platform="android")
+onboardingOnboardingPageAndroid = frame : Onboarding.onboardingPage {
+  left: 1884px,
+  top: 11149px
+}
+
+@with-context(platform="android")
+onboardingOnboardingPageChosenAndroid = frame : Onboarding.onboardingPageChosen {
+  left: 2646px,
+  top: 10813px
+}
+
+@with-context(platform="android")
+onboardingSkipConfirmationAndroid = frame : Onboarding.skipConfirmation {
+  left: 2646px,
+  top: 11733px
+}
+
+@with-context(platform="android")
+onboardingTeachingEmptyStateAndroid = frame : Onboarding.teachingEmptyState {
+  left: 2646px,
+  top: 12241px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSetupCardAndroidDark = frame : Onboarding.setupCard {
+  left: 3818px,
+  top: 10813px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSetupCardProgressAndroidDark = frame : Onboarding.setupCardProgress {
+  left: 3818px,
+  top: 11141px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSetupCardStartedAndroidDark = frame : Onboarding.setupCardStarted {
+  left: 3818px,
+  top: 11469px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSetupCardCompleteAndroidDark = frame : Onboarding.setupCardComplete {
+  left: 3818px,
+  top: 11797px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingChecklistListAndroidDark = frame : Onboarding.checklistList {
+  left: 3818px,
+  top: 12149px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingFirstUseGuideAndroidDark = frame : Onboarding.firstUseGuide {
+  left: 4580px,
+  top: 10813px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingFirstUseGuideStartAndroidDark = frame : Onboarding.firstUseGuideStart {
+  left: 4580px,
+  top: 11120px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingNudgeCardAndroidDark = frame : Onboarding.nudgeCard {
+  left: 4580px,
+  top: 11427px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingMilestoneAndroidDark = frame : Onboarding.milestone {
+  left: 4580px,
+  top: 11710px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingChoiceListAndroidDark = frame : Onboarding.choiceList {
+  left: 4580px,
+  top: 12370px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingChoiceListSelectedAndroidDark = frame : Onboarding.choiceListSelected {
+  left: 5342px,
+  top: 10813px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingOnboardingPageAndroidDark = frame : Onboarding.onboardingPage {
+  left: 5342px,
+  top: 11149px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingOnboardingPageChosenAndroidDark = frame : Onboarding.onboardingPageChosen {
+  left: 6104px,
+  top: 10813px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSkipConfirmationAndroidDark = frame : Onboarding.skipConfirmation {
+  left: 6104px,
+  top: 11733px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingTeachingEmptyStateAndroidDark = frame : Onboarding.teachingEmptyState {
+  left: 6104px,
+  top: 12241px
+}
+
+iOSChromeStatusBar = frame : IOSChrome.statusBar {
+  left: 360px,
+  top: 13006px
+}
+
+iOSChromeHomeIndicator = frame : IOSChrome.homeIndicator {
+  left: 360px,
+  top: 13160px
+}
+
+iOSChromeGlassButton = frame : IOSChrome.glassButton {
+  left: 360px,
+  top: 13294px
+}
+
+iOSChromeNavInline = frame : IOSChrome.navInline {
+  left: 360px,
+  top: 13438px
+}
+
+iOSChromeNavLarge = frame : IOSChrome.navLarge {
+  left: 360px,
+  top: 13598px
+}
+
+iOSChromeNavLargeRoot = frame : IOSChrome.navLargeRoot {
+  left: 360px,
+  top: 13799px
+}
+
+iOSChromeSectionHeader = frame : IOSChrome.sectionHeader {
+  left: 360px,
+  top: 13956px
+}
+
+iOSChromeSectionFooter = frame : IOSChrome.sectionFooter {
+  left: 360px,
+  top: 14082px
+}
+
+iOSChromeCellGroup = frame : IOSChrome.cellGroup {
+  left: 360px,
+  top: 14222px
+}
+
+iOSChromeRowText = frame : IOSChrome.rowText {
+  left: 360px,
+  top: 14322px
+}
+
+iOSChromeRowLink = frame : IOSChrome.rowLink {
+  left: 360px,
+  top: 14475px
+}
+
+iOSChromeRowDestructive = frame : IOSChrome.rowDestructive {
+  left: 360px,
+  top: 14628px
+}
+
+iOSChromeRowFootnote = frame : IOSChrome.rowFootnote {
+  left: 1122px,
+  top: 13006px
+}
+
+iOSChromeRowCheck = frame : IOSChrome.rowCheck {
+  left: 1122px,
+  top: 13147px
+}
+
+iOSChromeRowCheckOff = frame : IOSChrome.rowCheckOff {
+  left: 1122px,
+  top: 13300px
+}
+
+iOSChromeRowNav = frame : IOSChrome.rowNav {
+  left: 1122px,
+  top: 13453px
+}
+
+iOSChromeRowStepper = frame : IOSChrome.rowStepper {
+  left: 1122px,
+  top: 13606px
+}
+
+iOSChromeRowPicker = frame : IOSChrome.rowPicker {
+  left: 1122px,
+  top: 13761px
+}
+
+iOSChromeRowPickerDisabled = frame : IOSChrome.rowPickerDisabled {
+  left: 1122px,
+  top: 13914px
+}
+
+iOSChromeListRow = frame : IOSChrome.listRow {
+  left: 1122px,
+  top: 14067px
+}
+
+iOSChromeNewListButton = frame : IOSChrome.newListButton {
+  left: 1122px,
+  top: 14249px
+}
+
+iOSChromeBorderedButton = frame : IOSChrome.borderedButton {
+  left: 1122px,
+  top: 14399px
+}
+
+iOSChromeBorderedProminent = frame : IOSChrome.borderedProminent {
+  left: 1122px,
+  top: 14533px
+}
+
+iOSChromeBorderedDisabled = frame : IOSChrome.borderedDisabled {
+  left: 1122px,
+  top: 14667px
+}
+
+iOSChromePlainButton = frame : IOSChrome.plainButton {
+  left: 1896px,
+  top: 13006px
+}
+
+iOSChromeSheetGrabber = frame : IOSChrome.sheetGrabber {
+  left: 1896px,
+  top: 13140px
+}
+
+@with-context(appearance="dark")
+iOSChromeStatusBarDark = frame : IOSChrome.statusBar {
+  left: 3058px,
+  top: 13006px
+}
+
+@with-context(appearance="dark")
+iOSChromeHomeIndicatorDark = frame : IOSChrome.homeIndicator {
+  left: 3058px,
+  top: 13160px
+}
+
+@with-context(appearance="dark")
+iOSChromeGlassButtonDark = frame : IOSChrome.glassButton {
+  left: 3058px,
+  top: 13294px
+}
+
+@with-context(appearance="dark")
+iOSChromeNavInlineDark = frame : IOSChrome.navInline {
+  left: 3058px,
+  top: 13438px
+}
+
+@with-context(appearance="dark")
+iOSChromeNavLargeDark = frame : IOSChrome.navLarge {
+  left: 3058px,
+  top: 13598px
+}
+
+@with-context(appearance="dark")
+iOSChromeNavLargeRootDark = frame : IOSChrome.navLargeRoot {
+  left: 3058px,
+  top: 13799px
+}
+
+@with-context(appearance="dark")
+iOSChromeSectionHeaderDark = frame : IOSChrome.sectionHeader {
+  left: 3058px,
+  top: 13956px
+}
+
+@with-context(appearance="dark")
+iOSChromeSectionFooterDark = frame : IOSChrome.sectionFooter {
+  left: 3058px,
+  top: 14082px
+}
+
+@with-context(appearance="dark")
+iOSChromeCellGroupDark = frame : IOSChrome.cellGroup {
+  left: 3058px,
+  top: 14222px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowTextDark = frame : IOSChrome.rowText {
+  left: 3058px,
+  top: 14322px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowLinkDark = frame : IOSChrome.rowLink {
+  left: 3058px,
+  top: 14475px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowDestructiveDark = frame : IOSChrome.rowDestructive {
+  left: 3058px,
+  top: 14628px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowFootnoteDark = frame : IOSChrome.rowFootnote {
+  left: 3820px,
+  top: 13006px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowCheckDark = frame : IOSChrome.rowCheck {
+  left: 3820px,
+  top: 13147px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowCheckOffDark = frame : IOSChrome.rowCheckOff {
+  left: 3820px,
+  top: 13300px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowNavDark = frame : IOSChrome.rowNav {
+  left: 3820px,
+  top: 13453px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowStepperDark = frame : IOSChrome.rowStepper {
+  left: 3820px,
+  top: 13606px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowPickerDark = frame : IOSChrome.rowPicker {
+  left: 3820px,
+  top: 13761px
+}
+
+@with-context(appearance="dark")
+iOSChromeRowPickerDisabledDark = frame : IOSChrome.rowPickerDisabled {
+  left: 3820px,
+  top: 13914px
+}
+
+@with-context(appearance="dark")
+iOSChromeListRowDark = frame : IOSChrome.listRow {
+  left: 3820px,
+  top: 14067px
+}
+
+@with-context(appearance="dark")
+iOSChromeNewListButtonDark = frame : IOSChrome.newListButton {
+  left: 3820px,
+  top: 14249px
+}
+
+@with-context(appearance="dark")
+iOSChromeBorderedButtonDark = frame : IOSChrome.borderedButton {
+  left: 3820px,
+  top: 14399px
+}
+
+@with-context(appearance="dark")
+iOSChromeBorderedProminentDark = frame : IOSChrome.borderedProminent {
+  left: 3820px,
+  top: 14533px
+}
+
+@with-context(appearance="dark")
+iOSChromeBorderedDisabledDark = frame : IOSChrome.borderedDisabled {
+  left: 3820px,
+  top: 14667px
+}
+
+@with-context(appearance="dark")
+iOSChromePlainButtonDark = frame : IOSChrome.plainButton {
+  left: 4594px,
+  top: 13006px
+}
+
+@with-context(appearance="dark")
+iOSChromeSheetGrabberDark = frame : IOSChrome.sheetGrabber {
+  left: 4594px,
+  top: 13140px
+}
+
+@with-context(platform="android")
+androidChromeStatusBarAndroid = frame : AndroidChrome.statusBar {
+  left: 360px,
+  top: 15101px
+}
+
+@with-context(platform="android")
+androidChromeGestureBarAndroid = frame : AndroidChrome.gestureBar {
+  left: 360px,
+  top: 15249px
+}
+
+@with-context(platform="android")
+androidChromeRoundIconAndroid = frame : AndroidChrome.roundIcon {
+  left: 360px,
+  top: 15373px
+}
+
+@with-context(platform="android")
+androidChromeTopRowAndroid = frame : AndroidChrome.topRow {
+  left: 360px,
+  top: 15517px
+}
+
+@with-context(platform="android")
+androidChromeHeadlineAndroid = frame : AndroidChrome.headline {
+  left: 360px,
+  top: 15677px
+}
+
+@with-context(platform="android")
+androidChromeSectionTitleAndroid = frame : AndroidChrome.sectionTitle {
+  left: 360px,
+  top: 15815px
+}
+
+@with-context(platform="android")
+androidChromeFootnoteAndroid = frame : AndroidChrome.footnote {
+  left: 360px,
+  top: 15939px
+}
+
+@with-context(platform="android")
+androidChromeCardAndroid = frame : AndroidChrome.card {
+  left: 360px,
+  top: 16067px
+}
+
+@with-context(platform="android")
+androidChromeDividerAndroid = frame : AndroidChrome.divider {
+  left: 360px,
+  top: 16175px
+}
+
+@with-context(platform="android")
+androidChromeRadioRowAndroid = frame : AndroidChrome.radioRow {
+  left: 360px,
+  top: 16276px
+}
+
+@with-context(platform="android")
+androidChromeRadioRowOffAndroid = frame : AndroidChrome.radioRowOff {
+  left: 360px,
+  top: 16432px
+}
+
+@with-context(platform="android")
+androidChromeStepperRowAndroid = frame : AndroidChrome.stepperRow {
+  left: 360px,
+  top: 16588px
+}
+
+@with-context(platform="android")
+androidChromeIndicatorRowAndroid = frame : AndroidChrome.indicatorRow {
+  left: 360px,
+  top: 16740px
+}
+
+@with-context(platform="android")
+androidChromeTextRowAndroid = frame : AndroidChrome.textRow {
+  left: 1143px,
+  top: 15101px
+}
+
+@with-context(platform="android")
+androidChromeTextRowDangerAndroid = frame : AndroidChrome.textRowDanger {
+  left: 1143px,
+  top: 15241px
+}
+
+@with-context(platform="android")
+androidChromeTextRowEventAndroid = frame : AndroidChrome.textRowEvent {
+  left: 1143px,
+  top: 15381px
+}
+
+@with-context(platform="android")
+androidChromeListRowAndroid = frame : AndroidChrome.listRow {
+  left: 1143px,
+  top: 15513px
+}
+
+@with-context(platform="android")
+androidChromeFabAndroid = frame : AndroidChrome.fab {
+  left: 1143px,
+  top: 15692px
+}
+
+@with-context(platform="android")
+androidChromeFilledButtonAndroid = frame : AndroidChrome.filledButton {
+  left: 1143px,
+  top: 15848px
+}
+
+@with-context(platform="android")
+androidChromeOutlinedButtonAndroid = frame : AndroidChrome.outlinedButton {
+  left: 1143px,
+  top: 15988px
+}
+
+@with-context(platform="android")
+androidChromeOutlinedDisabledAndroid = frame : AndroidChrome.outlinedDisabled {
+  left: 1143px,
+  top: 16128px
+}
+
+@with-context(platform="android")
+androidChromeTextButtonAndroid = frame : AndroidChrome.textButton {
+  left: 1143px,
+  top: 16268px
+}
+
+@with-context(platform="android")
+androidChromeTextButtonDangerAndroid = frame : AndroidChrome.textButtonDanger {
+  left: 1143px,
+  top: 16408px
+}
+
+@with-context(platform="android")
+androidChromeHeaderAndroid = frame : AndroidChrome.header {
+  left: 1143px,
+  top: 16548px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeStatusBarAndroidDark = frame : AndroidChrome.statusBar {
+  left: 2283px,
+  top: 15101px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeGestureBarAndroidDark = frame : AndroidChrome.gestureBar {
+  left: 2283px,
+  top: 15249px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeRoundIconAndroidDark = frame : AndroidChrome.roundIcon {
+  left: 2283px,
+  top: 15373px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTopRowAndroidDark = frame : AndroidChrome.topRow {
+  left: 2283px,
+  top: 15517px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeHeadlineAndroidDark = frame : AndroidChrome.headline {
+  left: 2283px,
+  top: 15677px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeSectionTitleAndroidDark = frame : AndroidChrome.sectionTitle {
+  left: 2283px,
+  top: 15815px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeFootnoteAndroidDark = frame : AndroidChrome.footnote {
+  left: 2283px,
+  top: 15939px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeCardAndroidDark = frame : AndroidChrome.card {
+  left: 2283px,
+  top: 16067px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeDividerAndroidDark = frame : AndroidChrome.divider {
+  left: 2283px,
+  top: 16175px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeRadioRowAndroidDark = frame : AndroidChrome.radioRow {
+  left: 2283px,
+  top: 16276px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeRadioRowOffAndroidDark = frame : AndroidChrome.radioRowOff {
+  left: 2283px,
+  top: 16432px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeStepperRowAndroidDark = frame : AndroidChrome.stepperRow {
+  left: 2283px,
+  top: 16588px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeIndicatorRowAndroidDark = frame : AndroidChrome.indicatorRow {
+  left: 2283px,
+  top: 16740px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTextRowAndroidDark = frame : AndroidChrome.textRow {
+  left: 3066px,
+  top: 15101px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTextRowDangerAndroidDark = frame : AndroidChrome.textRowDanger {
+  left: 3066px,
+  top: 15241px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTextRowEventAndroidDark = frame : AndroidChrome.textRowEvent {
+  left: 3066px,
+  top: 15381px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeListRowAndroidDark = frame : AndroidChrome.listRow {
+  left: 3066px,
+  top: 15513px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeFabAndroidDark = frame : AndroidChrome.fab {
+  left: 3066px,
+  top: 15692px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeFilledButtonAndroidDark = frame : AndroidChrome.filledButton {
+  left: 3066px,
+  top: 15848px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeOutlinedButtonAndroidDark = frame : AndroidChrome.outlinedButton {
+  left: 3066px,
+  top: 15988px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeOutlinedDisabledAndroidDark = frame : AndroidChrome.outlinedDisabled {
+  left: 3066px,
+  top: 16128px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTextButtonAndroidDark = frame : AndroidChrome.textButton {
+  left: 3066px,
+  top: 16268px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeTextButtonDangerAndroidDark = frame : AndroidChrome.textButtonDanger {
+  left: 3066px,
+  top: 16408px
+}
+
+@with-context(platform="android", appearance="dark")
+androidChromeHeaderAndroidDark = frame : AndroidChrome.header {
+  left: 3066px,
+  top: 16548px
+}
