@@ -1,0 +1,255 @@
+import "./screens/home.elyx" as Home
+import "./screens/sample-list.elyx" as SampleList
+import "./screens/onboarding.elyx" as Onboarding
+
+@with-context(platform="android")
+homeLight = frame : Home.home {
+  left: 0px,
+  top: 0px
+}
+
+@with-context(platform="android")
+homeTimedLight = frame : Home.homeTimed {
+  left: 532px,
+  top: 0px
+}
+
+@with-context(platform="android", appearance="dark")
+homeDark = frame : Home.home {
+  left: 0px,
+  top: 1399px
+}
+
+@with-context(platform="android", appearance="dark")
+homeTimedDark = frame : Home.homeTimed {
+  left: 532px,
+  top: 1399px
+}
+
+@with-context(platform="android")
+sampleListLight = frame : SampleList.sampleList {
+  left: 0px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+spotlight1Light = frame : SampleList.spotlight1 {
+  left: 532px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+spotlight2Light = frame : SampleList.spotlight2 {
+  left: 1064px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+spotlight3Light = frame : SampleList.spotlight3 {
+  left: 1596px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+popover1Light = frame : SampleList.popover1 {
+  left: 2128px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+popover2Light = frame : SampleList.popover2 {
+  left: 2660px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+cutout1Light = frame : SampleList.cutout1 {
+  left: 3192px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+cutout2Light = frame : SampleList.cutout2 {
+  left: 3724px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+cutout3Light = frame : SampleList.cutout3 {
+  left: 4256px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+sheet1Light = frame : SampleList.sheet1 {
+  left: 4788px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+sheet2Light = frame : SampleList.sheet2 {
+  left: 5320px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+sheet3Light = frame : SampleList.sheet3 {
+  left: 5852px,
+  top: 2798px
+}
+
+@with-context(platform="android")
+inlineTipLight = frame : SampleList.inlineTip {
+  left: 6384px,
+  top: 2798px
+}
+
+@with-context(platform="android", appearance="dark")
+sampleListDark = frame : SampleList.sampleList {
+  left: 0px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+spotlight1Dark = frame : SampleList.spotlight1 {
+  left: 532px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+spotlight2Dark = frame : SampleList.spotlight2 {
+  left: 1064px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+spotlight3Dark = frame : SampleList.spotlight3 {
+  left: 1596px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+popover1Dark = frame : SampleList.popover1 {
+  left: 2128px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+popover2Dark = frame : SampleList.popover2 {
+  left: 2660px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+cutout1Dark = frame : SampleList.cutout1 {
+  left: 3192px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+cutout2Dark = frame : SampleList.cutout2 {
+  left: 3724px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+cutout3Dark = frame : SampleList.cutout3 {
+  left: 4256px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+sheet1Dark = frame : SampleList.sheet1 {
+  left: 4788px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+sheet2Dark = frame : SampleList.sheet2 {
+  left: 5320px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+sheet3Dark = frame : SampleList.sheet3 {
+  left: 5852px,
+  top: 4013px
+}
+
+@with-context(platform="android", appearance="dark")
+inlineTipDark = frame : SampleList.inlineTip {
+  left: 6384px,
+  top: 4013px
+}
+
+@with-context(platform="android")
+patternsLight = frame : Onboarding.patterns {
+  left: 0px,
+  top: 5228px
+}
+
+@with-context(platform="android")
+checklistLight = frame : Onboarding.checklist {
+  left: 532px,
+  top: 5228px
+}
+
+@with-context(platform="android")
+pageLight = frame : Onboarding.page {
+  left: 1064px,
+  top: 5228px
+}
+
+@with-context(platform="android")
+pageChosenLight = frame : Onboarding.pageChosen {
+  left: 1596px,
+  top: 5228px
+}
+
+@with-context(platform="android")
+skipLight = frame : Onboarding.skip {
+  left: 2128px,
+  top: 5228px
+}
+
+@with-context(platform="android")
+milestoneLight = frame : Onboarding.milestone {
+  left: 2660px,
+  top: 5228px
+}
+
+@with-context(platform="android", appearance="dark")
+patternsDark = frame : Onboarding.patterns {
+  left: 0px,
+  top: 7100px
+}
+
+@with-context(platform="android", appearance="dark")
+checklistDark = frame : Onboarding.checklist {
+  left: 532px,
+  top: 7100px
+}
+
+@with-context(platform="android", appearance="dark")
+pageDark = frame : Onboarding.page {
+  left: 1064px,
+  top: 7100px
+}
+
+@with-context(platform="android", appearance="dark")
+pageChosenDark = frame : Onboarding.pageChosen {
+  left: 1596px,
+  top: 7100px
+}
+
+@with-context(platform="android", appearance="dark")
+skipDark = frame : Onboarding.skip {
+  left: 2128px,
+  top: 7100px
+}
+
+@with-context(platform="android", appearance="dark")
+milestoneDark = frame : Onboarding.milestone {
+  left: 2660px,
+  top: 7100px
+}

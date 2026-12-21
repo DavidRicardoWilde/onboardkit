@@ -1,0 +1,3340 @@
+use "design/assets/fonts/dm/DMSans-Variable.ttf"
+use "design/assets/fonts/dm/DMMono-Regular.ttf"
+use "design/assets/fonts/dm/DMMono-Medium.ttf"
+use "design/assets/fonts/playfair/PlayfairDisplay-Italic-Variable.ttf"
+import "design/docs/tokens/colors.elyx" as S
+import "design/docs/components/site.elyx" as D
+import "design/ios/screens/sample-list.elyx" as IOS
+import "design/android/screens/sample-list.elyx" as AND
+import "design/assets/icons/search.svg" as searchIcon
+import "docs/public/favicon.svg" as favicon
+
+export home = frame {
+  doc: "Home (index.astro), light, 1440 wide: hero and the About OnboardKit section.",
+  meta: {code: "docs/src/pages/[...locale]/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 470px,
+        layout: {stack: {direction: .column}},
+        padding: [39px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [47px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · JETPACK COMPOSE · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Show people around,",
+            font-size: 55,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "then step aside.",
+            font-size: 55,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 430px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Coach marks and feature tours that point at a control, say what it does, and remember they were seen. One API on iOS and Android.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building →",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · API 24+ · v0.1.0",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}, {range: [17, 18], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          right: 4px,
+          top: 118px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, p2, gapB, p3, gapC, grid, p4, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About OnboardKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "OnboardKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The tour logic is separate from the drawing. Every step is drawn by a style: four come built in, plus an inline tip that sits in your layout. Write your own when none of them fit.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [70, 75], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapB = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Beyond coach marks, it has the rest of onboarding: a setup checklist, first-use guides, just-in-time nudges, a first-win screen, choice lists, an honest skip and empty states that teach. See Onboarding patterns.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [191, 210], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapC = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [styles, timing],
+
+            styles = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STYLES",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Five looks, one API",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Spotlight card, popover, sheet, cutout and inline tip. Switch with one line.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            timing = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "TIMING",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Paced for reading",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Auto-dismiss with a draining bar or ring, and a minimum time before Next.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [once, both],
+
+            once = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "ONCE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Shows once",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Remembered by id and version. Raise the version and it shows again.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            both = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "BOTH",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "iOS and Android",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "The same names, defaults and behavior in SwiftUI and Compose.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+        }
+
+        p4 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The repository includes a demo app for each platform with a settings screen for every style and timing option. OnboardKit supports iOS 17 and later and Android 7 (API 24) and later, and has no dependencies beyond SwiftUI or Compose.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo apps in the OnboardKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "OnboardKit · Coach marks and feature tours",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+@with-context(appearance="dark")
+export homeDark = frame {
+  doc: "Home, dark theme (data-theme=dark or System at night).",
+  meta: {code: "docs/src/pages/[...locale]/index.astro"},
+  left: 1640px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 470px,
+        layout: {stack: {direction: .column}},
+        padding: [39px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [47px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · JETPACK COMPOSE · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Show people around,",
+            font-size: 55,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "then step aside.",
+            font-size: 55,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 430px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Coach marks and feature tours that point at a control, say what it does, and remember they were seen. One API on iOS and Android.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building →",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · API 24+ · v0.1.0",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}, {range: [17, 18], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          right: 4px,
+          top: 118px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, p2, gapB, p3, gapC, grid, p4, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About OnboardKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "OnboardKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The tour logic is separate from the drawing. Every step is drawn by a style: four come built in, plus an inline tip that sits in your layout. Write your own when none of them fit.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [70, 75], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapB = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Beyond coach marks, it has the rest of onboarding: a setup checklist, first-use guides, just-in-time nudges, a first-win screen, choice lists, an honest skip and empty states that teach. See Onboarding patterns.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [191, 210], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapC = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [styles, timing],
+
+            styles = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STYLES",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Five looks, one API",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Spotlight card, popover, sheet, cutout and inline tip. Switch with one line.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            timing = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "TIMING",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Paced for reading",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Auto-dismiss with a draining bar or ring, and a minimum time before Next.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [once, both],
+
+            once = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "ONCE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Shows once",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Remembered by id and version. Raise the version and it shows again.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            both = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "BOTH",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "iOS and Android",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "The same names, defaults and behavior in SwiftUI and Compose.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+        }
+
+        p4 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The repository includes a demo app for each platform with a settings screen for every style and timing option. OnboardKit supports iOS 17 and later and Android 7 (API 24) and later, and has no dependencies beyond SwiftUI or Compose.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo apps in the OnboardKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "OnboardKit · Coach marks and feature tours",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+export homeMobile = frame {
+  doc: "Home under 680 px: the sidebar becomes a scrolling row of section chips, the hero art drops below the copy.",
+  meta: {code: "docs/src/pages/[...locale]/index.astro"},
+  left: 3280px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbarMobile {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [0px, 20px],
+    children: [sidebar, main],
+
+    sidebar = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [14px, 0px],
+      overflow: .clip,
+      children: [search, nav, line],
+
+      search = frame {
+        width: 100%,
+        height: 40px,
+        layout: {stack: {align-items: .center, item-gap: 9px}},
+        fill: S.site.surface-raised,
+        border: {color: S.site.line, width: 1px},
+        corner-radius: 8px,
+        padding: [0px, 10px],
+        children: [badge, placeholder, kbd],
+
+        badge = frame {
+          width: 17px,
+          height: 17px,
+          layout: {stack: {}},
+          children: [lens],
+
+          lens = asset {
+            width: 17px,
+            height: 17px,
+            fill: S.site.text-subtle,
+            contents: searchIcon
+          }
+        }
+
+        placeholder = text {
+          width: 100%,
+          fill: S.site.text-subtle,
+          contents: "Search docs…",
+          font-size: 11,
+          font-family: "DM Sans",
+          font-style: "Regular"
+        }
+
+        kbd = frame {
+          fill: S.site.surface,
+          border: {color: S.site.line, width: 1px},
+          corner-radius: 4px,
+          padding: [3px, 5px],
+          layout: {stack: {}},
+          children: [keys],
+
+          keys = text {
+            fill: S.site.text-subtle,
+            contents: "⌘ K",
+            font-size: 9,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+        }
+      }
+
+      nav = frame {
+        layout: {stack: {item-gap: 5px}},
+        children: [c0, c1, c2, c3],
+
+        c0 = frame {
+          layout: {stack: {}},
+          fill: S.site.selected-bg,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.selected-text,
+            contents: "About OnboardKit",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "SemiBold"
+          }
+        }
+
+        c1 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "Get started",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+
+        c2 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "AI agents",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+
+        c3 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "Steps",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+      }
+
+      line = frame {
+        ignore-stack: .true,
+        left: 0px,
+        bottom: 0px,
+        width: 100%,
+        height: 1px,
+        fill: S.site.line
+      }
+    }
+
+    main = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 32px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 565px,
+        layout: {stack: {direction: .column}},
+        padding: [26px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [35px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · JETPACK COMPOSE · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Show people around,",
+            font-size: 45,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "then step aside.",
+            font-size: 45,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 10000px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Coach marks and feature tours that point at a control, say what it does, and remember they were seen. One API on iOS and Android.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building →",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · API 24+ · v0.1.0",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}, {range: [17, 18], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          left: 25px,
+          top: 300px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [36px, 0px, 36px],
+        children: [heading, p1, gap, p2, gapB, p3, gapC, grid, p4, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About OnboardKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "OnboardKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The tour logic is separate from the drawing. Every step is drawn by a style: four come built in, plus an inline tip that sits in your layout. Write your own when none of them fit.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [70, 75], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapB = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Beyond coach marks, it has the rest of onboarding: a setup checklist, first-use guides, just-in-time nudges, a first-win screen, choice lists, an honest skip and empty states that teach. See Onboarding patterns.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [191, 210], fill: S.site.ink, font-style: "SemiBold"}]
+        }
+
+        gapC = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 7px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 7px}},
+            children: [styles, timing],
+
+            styles = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STYLES",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Five looks, one API",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Spotlight card, popover, sheet, cutout and inline tip. Switch with one line.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            timing = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "TIMING",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Paced for reading",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Auto-dismiss with a draining bar or ring, and a minimum time before Next.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 7px}},
+            children: [once, both],
+
+            once = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "ONCE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Shows once",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Remembered by id and version. Raise the version and it shows again.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            both = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "BOTH",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "iOS and Android",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "The same names, defaults and behavior in SwiftUI and Compose.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+        }
+
+        p4 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The repository includes a demo app for each platform with a settings screen for every style and timing option. OnboardKit supports iOS 17 and later and Android 7 (API 24) and later, and has no dependencies beyond SwiftUI or Compose.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo apps in the OnboardKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "OnboardKit · Coach marks and feature tours",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+export stylesPage = frame {
+  doc: "Styles page (/styles/): the gallery of the five looks (iOS tab), the style code, and how taps outside behave. The gallery phones instance the iOS demo screens.",
+  meta: {code: "docs/src/i18n/content/en.ts"},
+  left: 3870px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar04 {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [styles, footer],
+
+      styles = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, gallery, code, gap2, h3, checks, p2, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "04",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "CHOOSE A LOOK",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "Styles",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Every step is drawn by a style. The spotlight card is the default. Choose another for the whole screen with one modifier, or one argument on Android.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 20px
+        }
+
+        gallery = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 16px}},
+          padding: [3px, 0px, 24px],
+          children: [switch, grid, caption],
+
+          switch = frame {
+            layout: {stack: {item-gap: 3px}},
+            fill: S.site.surface-soft,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 8px,
+            padding: 3px,
+            children: [ios, android],
+
+            ios = frame {
+              layout: {stack: {}},
+              fill: S.site.surface,
+              corner-radius: 6px,
+              padding: [6px, 14px],
+              children: [label],
+
+              label = text {
+                fill: S.site.ink,
+                contents: "iOS",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "SemiBold"
+              }
+            }
+
+            android = frame {
+              layout: {stack: {}},
+              fill: #00000000,
+              corner-radius: 6px,
+              padding: [6px, 14px],
+              children: [label],
+
+              label = text {
+                fill: S.site.text-soft,
+                contents: "Android",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "SemiBold"
+              }
+            }
+          }
+
+          grid = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 14px}},
+            children: [g0, g1, g2, g3, g4],
+
+            g0 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : IOS.spotlight1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.37, 0, 0, 0, 0.37, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Spotlight card",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A dim with a ring around the control and a card beside it. Best for a first-run tour of a screen.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g1 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : IOS.popover1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.37, 0, 0, 0, 0.37, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Popover",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "APP STAYS USABLE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A small bubble pointing at the control, with no dim. A light hint people can ignore.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g2 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : IOS.sheet1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.37, 0, 0, 0, 0.37, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Sheet",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A ring on the control and the text in a sheet at the bottom, or the top when the control is low.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g3 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : IOS.cutout1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.37, 0, 0, 0, 0.37, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Cutout",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A deep dim with a soft-edged hole and large type on the dark. For a region, card or row.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g4 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : IOS.inlineTip {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.37, 0, 0, 0, 0.37, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Inline tip",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "APP STAYS USABLE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A card in your layout and a pulsing beacon on the control. For something new on a familiar screen.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+          }
+
+          caption = text {
+            width: 100%,
+            fill: S.site.text-subtle,
+            contents: "Captured from the demo apps on iPhone 17 (iOS) and Pixel 10 Pro (Android).",
+            font-size: 10,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.6
+          }
+        }
+
+        code = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          fill: S.site.pre-bg,
+          corner-radius: 9px,
+          padding: [20px, 22px],
+          shadow: {drop-shadow: {color: #21211e0b, offset: point(0px, 3px), blur-radius: 10px}},
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.pre-text,
+            contents: ".coachMarkTour(tour)\n.coachMarkStyle(.spotlightCard)   // the default\n.coachMarkStyle(.popover)\n.coachMarkStyle(.sheet)\n.coachMarkStyle(.cutout)          // or CutoutCoachMarkStyle(feather: 16)",
+            font-size: 11,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            line-height: 1.85,
+            subrange: [{range: [55, 69], fill: S.site.syntax-comment}, {range: [154, 193], fill: S.site.syntax-comment}]
+          }
+        }
+
+        gap2 = frame {
+          height: 18px
+        }
+
+        h3 = text {
+          fill: S.site.ink,
+          contents: "Taps outside the coach mark",
+          font-size: 15,
+          font-family: "DM Sans",
+          font-style: "SemiBold"
+        }
+
+        checks = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [16px, 0px],
+          children: [i0, i1, i2],
+
+          i0 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "In the blocking styles, a tap on the dim skips a tour, or closes a single coach mark.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+
+          i1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "The escape gesture on iOS and Back on Android skip the tour too.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+
+          i2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "With the popover, the rest of the app keeps working while the bubble shows.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The cutout’s feather sets how soft the hole’s edge is: 10 points by default.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [13, 20], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "OnboardKit · Coach marks and feature tours",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+export stylesAndroid = frame {
+  doc: "Styles page with the Android tab: the gallery shows the Android demo screens.",
+  meta: {code: "docs/src/i18n/content/en.ts"},
+  left: 5510px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar04 {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [styles, footer],
+
+      styles = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, gallery, code, gap2, h3, checks, p2, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "04",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "CHOOSE A LOOK",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "Styles",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Every step is drawn by a style. The spotlight card is the default. Choose another for the whole screen with one modifier, or one argument on Android.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 20px
+        }
+
+        gallery = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 16px}},
+          padding: [3px, 0px, 24px],
+          children: [switch, grid, caption],
+
+          switch = frame {
+            layout: {stack: {item-gap: 3px}},
+            fill: S.site.surface-soft,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 8px,
+            padding: 3px,
+            children: [ios, android],
+
+            ios = frame {
+              layout: {stack: {}},
+              fill: #00000000,
+              corner-radius: 6px,
+              padding: [6px, 14px],
+              children: [label],
+
+              label = text {
+                fill: S.site.text-soft,
+                contents: "iOS",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "SemiBold"
+              }
+            }
+
+            android = frame {
+              layout: {stack: {}},
+              fill: S.site.surface,
+              corner-radius: 6px,
+              padding: [6px, 14px],
+              children: [label],
+
+              label = text {
+                fill: S.site.ink,
+                contents: "Android",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "SemiBold"
+              }
+            }
+          }
+
+          grid = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 14px}},
+            children: [g0, g1, g2, g3, g4],
+
+            g0 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : AND.spotlight1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.3612, 0, 0, 0, 0.3612, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Spotlight card",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A dim with a ring around the control and a card beside it. Best for a first-run tour of a screen.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g1 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : AND.popover1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.3612, 0, 0, 0, 0.3612, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Popover",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "APP STAYS USABLE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A small bubble pointing at the control, with no dim. A light hint people can ignore.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g2 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : AND.sheet1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.3612, 0, 0, 0, 0.3612, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Sheet",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A ring on the control and the text in a sheet at the bottom, or the top when the control is low.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g3 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : AND.cutout1 {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.3612, 0, 0, 0, 0.3612, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Cutout",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "BLOCKS THE APP",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A deep dim with a soft-edged hole and large type on the dark. For a region, card or row.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+
+            g4 = frame {
+              width: 148.7px,
+              layout: {stack: {direction: .column}},
+              children: [phone, gap, name, gap2, pill, gap3, blurb],
+
+              phone = frame {
+                width: 148.7px,
+                height: 323.3px,
+                fill: S.site.surface-soft,
+                border: {color: S.site.line, width: 1px},
+                corner-radius: 18px,
+                overflow: .clip,
+                children: [shot],
+
+                shot = frame : AND.inlineTip {
+                  ignore-stack: .true,
+                  left: 0px,
+                  top: 0px,
+                  corner-radius: 0px,
+                  transform: [0.3612, 0, 0, 0, 0.3612, 0]
+                }
+              }
+
+              gap = frame {
+                height: 11px
+              }
+
+              name = text {
+                fill: S.site.ink,
+                contents: "Inline tip",
+                font-size: 13,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 6px
+              }
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-violet-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-violet-text,
+                  contents: "APP STAYS USABLE",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap3 = frame {
+                height: 7px
+              }
+
+              blurb = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "A card in your layout and a pulsing beacon on the control. For something new on a familiar screen.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.55
+              }
+            }
+          }
+
+          caption = text {
+            width: 100%,
+            fill: S.site.text-subtle,
+            contents: "Captured from the demo apps on iPhone 17 (iOS) and Pixel 10 Pro (Android).",
+            font-size: 10,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.6
+          }
+        }
+
+        code = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          fill: S.site.pre-bg,
+          corner-radius: 9px,
+          padding: [20px, 22px],
+          shadow: {drop-shadow: {color: #21211e0b, offset: point(0px, 3px), blur-radius: 10px}},
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.pre-text,
+            contents: ".coachMarkTour(tour)\n.coachMarkStyle(.spotlightCard)   // the default\n.coachMarkStyle(.popover)\n.coachMarkStyle(.sheet)\n.coachMarkStyle(.cutout)          // or CutoutCoachMarkStyle(feather: 16)",
+            font-size: 11,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            line-height: 1.85,
+            subrange: [{range: [55, 69], fill: S.site.syntax-comment}, {range: [154, 193], fill: S.site.syntax-comment}]
+          }
+        }
+
+        gap2 = frame {
+          height: 18px
+        }
+
+        h3 = text {
+          fill: S.site.ink,
+          contents: "Taps outside the coach mark",
+          font-size: 15,
+          font-family: "DM Sans",
+          font-style: "SemiBold"
+        }
+
+        checks = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [16px, 0px],
+          children: [i0, i1, i2],
+
+          i0 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "In the blocking styles, a tap on the dim skips a tour, or closes a single coach mark.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+
+          i1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "The escape gesture on iOS and Back on Android skip the tour too.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+
+          i2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "With the popover, the rest of the app keeps working while the bubble shows.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "The cutout’s feather sets how soft the hole’s edge is: 10 points by default.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [13, 20], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "OnboardKit · Coach marks and feature tours",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

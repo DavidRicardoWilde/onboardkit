@@ -1,0 +1,525 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/book.svg" as bookIcon
+import "design/assets/shapes/ring-60.svg" as ring60Shape
+
+// The parts the built-in styles and onboarding components share.
+
+@variants(stepDots2, stepDots3)
+export stepDots = frame {
+  doc: "CoachMarkStepDots: one capsule per step, 6 pt tall; the current step is an 18 pt pill in the accent, the rest Color.primary at 20%. Spotlight card, step 1 of 3.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 360px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: 5px}},
+  children: [d0, d1, d2],
+
+  d0 = frame {
+    width: 18px,
+    height: 6px,
+    fill: C.ok.accent,
+    corner-radius: 100px
+  }
+
+  d1 = frame {
+    width: 6px,
+    height: 6px,
+    fill: C.ok.primary-20,
+    corner-radius: 100px
+  }
+
+  d2 = frame {
+    width: 6px,
+    height: 6px,
+    fill: C.ok.primary-20,
+    corner-radius: 100px
+  }
+}
+export stepDots2 = frame : stepDots {
+  doc: "Step 2 of 3.",
+  left: 360px,
+  top: 106px,
+  d0 {
+    width: 6px,
+    fill: C.ok.primary-20
+  }
+
+  d1 {
+    width: 18px,
+    fill: C.ok.accent
+  }
+
+  d2 {
+    width: 6px,
+    fill: C.ok.primary-20
+  }
+}
+export stepDots3 = frame : stepDots {
+  doc: "Step 3 of 3.",
+  left: 360px,
+  top: 212px,
+  d0 {
+    width: 6px,
+    fill: C.ok.primary-20
+  }
+
+  d1 {
+    width: 6px,
+    fill: C.ok.primary-20
+  }
+
+  d2 {
+    width: 18px,
+    fill: C.ok.accent
+  }
+}
+@variants(segments2, segments3)
+export segments = frame {
+  doc: "CoachMarkSegments: the sheet's progress, one 4 pt bar per step filled up to the current one; the rest Color.primary at 14%. Step 1 of 3.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 360px,
+  top: 318px,
+  width: 354px,
+  layout: {stack: {item-gap: 5px}},
+  children: [s0, s1, s2],
+
+  s0 = frame {
+    width: 100%,
+    height: 4px,
+    fill: C.ok.accent,
+    corner-radius: 100px
+  }
+
+  s1 = frame {
+    width: 100%,
+    height: 4px,
+    fill: C.ok.primary-14,
+    corner-radius: 100px
+  }
+
+  s2 = frame {
+    width: 100%,
+    height: 4px,
+    fill: C.ok.primary-14,
+    corner-radius: 100px
+  }
+}
+export segments2 = frame : segments {
+  doc: "Step 2 of 3.",
+  left: 360px,
+  top: 422px,
+  s0 {
+    fill: C.ok.accent
+  }
+
+  s1 {
+    fill: C.ok.accent
+  }
+
+  s2 {
+    fill: C.ok.primary-14
+  }
+}
+export segments3 = frame : segments {
+  doc: "Step 3 of 3.",
+  left: 360px,
+  top: 526px,
+  s0 {
+    fill: C.ok.accent
+  }
+
+  s1 {
+    fill: C.ok.accent
+  }
+
+  s2 {
+    fill: C.ok.accent
+  }
+}
+@variants(primaryButtonDone, primaryButtonGotIt, primaryButtonWaiting, primaryButtonSecondary, primaryButtonCutout, primaryButtonCutoutBeside, actionButton)
+export primaryButton = frame {
+  doc: "CoachMarkPrimaryButton: moves the tour on. Body semibold, 50 pt capsule in theme.primaryFill (plum; lilac in dark mode) with primaryLabel. Expands to the card's width. Its title is Next, then Done on the last step, or Got it for a single coach mark.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 360px,
+  top: 630px,
+  width: 320px,
+  height: M.mx.button,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: C.ok.primary-fill,
+  corner-radius: 100px,
+  padding: [0px, 20px],
+  overflow: .clip,
+  children: [label],
+
+  label = text {
+    fill: C.ok.primary-label,
+    contents: "Next",
+    font-size: T.typo.button,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+}
+export primaryButtonDone = frame : primaryButton {
+  doc: "Last step of a tour: Done.",
+  left: 360px,
+  top: 780px,
+  label {
+    contents: "Done"
+  }
+}
+export primaryButtonGotIt = frame : primaryButton {
+  doc: "A single coach mark (not a tour): Got it.",
+  left: 360px,
+  top: 930px,
+  label {
+    contents: "Got it"
+  }
+}
+export primaryButtonWaiting = frame : primaryButton {
+  doc: "While CoachMarkTiming.minimumDwell runs: disabled, says Next in 3 with monospaced digits, and a pale track (the waiting label at 8%) fills from the leading edge in primaryFill at 28%. A light impact plays when it becomes enabled.",
+  left: 360px,
+  top: 1080px,
+  fill[0].color: C.ok.primary-8,
+  overrides: [insert(progress, after = .nil)],
+
+  progress = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 40%,
+    height: 100%,
+    fill: opacity(C.ok.primary-fill, 28%)
+  }
+
+  label {
+    fill[0].color: C.ok.label,
+    contents: "Next in 3",
+    font-features: ["tnum"]
+  }
+}
+export primaryButtonSecondary = frame : primaryButton {
+  doc: "Beside a step's own action: the primary button no longer expands and turns into a quiet capsule, Color.primary at 8% with primary text.",
+  left: 360px,
+  top: 1230px,
+  width: 96px,
+  fill[0].color: C.ok.primary-8,
+
+  label {
+    fill[0].color: C.ok.label,
+    contents: "Done"
+  }
+}
+export primaryButtonCutout = frame : primaryButton {
+  doc: "Cutout: a white 46 pt capsule with near-black text (white 0.1), sized to its label.",
+  left: 360px,
+  top: 1380px,
+  width: 86px,
+  height: M.mx.cutout-button,
+  fill[0].color: C.ok.white,
+
+  label {
+    fill[0].color: C.ok.cutout-button-label
+  }
+}
+export primaryButtonCutoutBeside = frame : primaryButton {
+  doc: "Cutout with an action beside it: white at 20% with white text.",
+  left: 360px,
+  top: 1526px,
+  width: 86px,
+  height: M.mx.cutout-button,
+  fill[0].color: #ffffff33,
+
+  label {
+    fill[0].color: C.ok.white,
+    contents: "Done"
+  }
+}
+export actionButton = frame : primaryButton {
+  doc: "CoachMarkActionButton: a step's own action, a 50 pt capsule in primaryFill that takes the room left by the primary button. In the cutout style it is white.",
+  left: 360px,
+  top: 1672px,
+  width: 200px,
+
+  label {
+    contents: "Add one now"
+  }
+}
+@variants(textButtonSkip, textButtonSkipTour, textButtonNotNow, textButtonAccent)
+export textButton = frame {
+  doc: "CoachMarkTextButton: Back, Skip, Skip tour, Not now. Subheadline semibold in .secondary, 8 pt side padding, 44 pt tall (48 dp on Android).",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 1074px,
+  top: 0px,
+  height: M.mx.text-button,
+  layout: {stack: {align-items: .center}},
+  padding: [0px, 8px],
+  children: [label],
+
+  label = text {
+    fill: C.ok.secondary-label,
+    contents: "Back",
+    font-size: T.typo.text-button,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+}
+export textButtonSkip = frame : textButton {
+  doc: "Skip (cutout).",
+  left: 1074px,
+  top: 144px,
+  label {
+    contents: "Skip"
+  }
+}
+export textButtonSkipTour = frame : textButton {
+  doc: "Skip tour (sheet).",
+  left: 1074px,
+  top: 288px,
+  label {
+    contents: "Skip tour"
+  }
+}
+export textButtonNotNow = frame : textButton {
+  doc: "Not now (inline tip, nudge).",
+  left: 1074px,
+  top: 432px,
+  label {
+    contents: "Not now"
+  }
+}
+export textButtonAccent = frame : textButton {
+  doc: "An action in the accent: the inline tip's action, See all 4, a secondary action.",
+  left: 1074px,
+  top: 576px,
+  label {
+    fill[0].color: C.ok.accent,
+    contents: "Show me"
+  }
+}
+export autoDismissBar = frame {
+  doc: "CoachMarkAutoDismissBar: the time left before auto-dismiss, a 3 pt bar along the card's bottom edge that drains from the trailing edge. Shown at 60% left.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 1074px,
+  top: 720px,
+  width: 360px,
+  height: 3px,
+  children: [remaining],
+
+  remaining = frame {
+    width: 60%,
+    height: 100%,
+    fill: C.ok.accent
+  }
+}
+@variants(closeButtonRing)
+export closeButton = frame {
+  doc: "The popover's close button: an xmark, caption bold at 75%, in a 32 pt target (36 dp on Android). In a tour it skips; alone it dismisses.",
+  meta: {code: "Sources/OnboardKit/Styles/PopoverCoachMarkStyle.swift"},
+  left: 1074px,
+  top: 823px,
+  width: M.mx.close,
+  height: M.mx.close,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  children: [glyph],
+
+  glyph = asset {
+    width: 14px,
+    height: 14px,
+    fill: opacity(C.ok.primary-label, 75%),
+    contents: closeIcon
+  }
+}
+export closeButtonRing = frame : closeButton {
+  doc: "With autoDismissIndicator .ring: a 24 pt, 2 pt round-capped ring in the accent drains around the xmark from 12 o'clock (60% left).",
+  left: 1074px,
+  top: 955px,
+  overrides: [insert(ring, after = .nil)],
+
+  ring = asset {
+    width: 24px,
+    height: 24px,
+    fill: C.ok.accent,
+    contents: ring60Shape,
+    ignore-stack: .true,
+    left: 4px,
+    top: 4px
+  }
+}
+export skipPill = frame {
+  doc: "The spotlight card's Skip tour pill: nearly opaque plum-grey (52, 44, 68 at 96%) with a white 35% hairline, 36 pt tall, in a top corner the spotlight and card leave free.",
+  meta: {code: "Sources/OnboardKit/Styles/SpotlightCardCoachMarkStyle.swift"},
+  left: 1074px,
+  top: 1087px,
+  height: 36px,
+  layout: {stack: {align-items: .center}},
+  fill: C.ok.skip-pill,
+  border: {color: C.ok.skip-pill-border, width: 1px},
+  corner-radius: 100px,
+  padding: [0px, 14px],
+  children: [label],
+
+  label = text {
+    fill: C.ok.white,
+    contents: "Skip tour",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold
+  }
+}
+export ring = frame {
+  doc: "CoachMarkRing: white at 95%, 3 pt (theme.ringWidth), drawn just outside the spotlight, following its shape: circle, capsule or rounded rect.",
+  meta: {code: "Sources/OnboardKit/Styles/CoachMarkComponents.swift"},
+  left: 1074px,
+  top: 1223px,
+  width: 60px,
+  height: 60px,
+  border: {color: C.ok.ring, width: M.mx.ring-width},
+  corner-radius: 100px
+}
+export beacon = frame {
+  doc: "coachMarkBeacon: a 10 pt accent dot at the control's top-trailing corner, offset 3 pt out. A 2 pt ring pulses out to 3× and fades every 1.8 s (shown mid-pulse); with Reduce Motion only the dot shows.",
+  meta: {code: "Sources/OnboardKit/CoachMarkInlineTip.swift"},
+  left: 1074px,
+  top: 1383px,
+  width: 30px,
+  height: 30px,
+  children: [pulse, dot],
+
+  pulse = frame {
+    ignore-stack: .true,
+    left: 3px,
+    top: 3px,
+    width: 24px,
+    height: 24px,
+    border: {color: C.ok.accent, width: 2px},
+    corner-radius: 100px,
+    opacity: 0.35
+  }
+
+  dot = frame {
+    ignore-stack: .true,
+    left: 10px,
+    top: 10px,
+    width: 10px,
+    height: 10px,
+    fill: C.ok.accent,
+    corner-radius: 100px
+  }
+}
+@variants(iconTile36, iconTile44, iconTile64)
+export iconTile = frame {
+  doc: "OnboardingIconTile: an SF Symbol at 45% of the tile, semibold, in the accent on the accent at 14%, corner radius 30% of the side. 40 pt in the setup card and nudge.",
+  meta: {code: "Sources/OnboardKit/Onboarding/OnboardingParts.swift"},
+  left: 1074px,
+  top: 1513px,
+  width: 40px,
+  height: 40px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: C.ok.accent-14,
+  corner-radius: 12px,
+  children: [glyph],
+
+  glyph = asset {
+    width: 20.0px,
+    height: 20.0px,
+    fill: C.ok.accent,
+    contents: personAddIcon
+  }
+}
+export iconTile36 = frame : iconTile {
+  doc: "36 pt: skip confirmation rows.",
+  left: 1074px,
+  top: 1653px,
+  width: 36px,
+  height: 36px,
+  corner-radius: 10.8px,
+
+  glyph {
+    width: 18px,
+    height: 18px,
+    contents: personQuestionIcon
+  }
+}
+export iconTile44 = frame : iconTile {
+  doc: "44 pt: choice list rows.",
+  left: 1794px,
+  top: 0px,
+  width: 44px,
+  height: 44px,
+  corner-radius: 13.2px,
+
+  glyph {
+    width: 22px,
+    height: 22px,
+    contents: heartIcon
+  }
+}
+export iconTile64 = frame : iconTile {
+  doc: "64 pt: teaching empty state.",
+  left: 1794px,
+  top: 144px,
+  width: 64px,
+  height: 64px,
+  corner-radius: 19.2px,
+
+  glyph {
+    width: 32px,
+    height: 32px,
+    contents: bookIcon
+  }
+}
+@variants(onboardingButtonDisabled)
+export onboardingButton = frame {
+  doc: "OnboardingPrimaryButton: the onboarding components' main action. Body semibold, up to two centred lines, 50 pt minimum capsule in primaryFill.",
+  meta: {code: "Sources/OnboardKit/Onboarding/OnboardingParts.swift"},
+  left: 1794px,
+  top: 308px,
+  width: 354px,
+  height: M.mx.button,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: C.ok.primary-fill,
+  corner-radius: 100px,
+  padding: [8px, 20px],
+  children: [label],
+
+  label = text {
+    fill: C.ok.primary-label,
+    contents: "Back up now",
+    font-size: T.typo.button,
+    font-family: T.typo.family,
+    font-style: T.typo.semibold,
+    align: .center
+  }
+}
+export onboardingButtonDisabled = frame : onboardingButton {
+  doc: "Disabled (OnboardingPage before a choice): Color.primary at 8% with secondary text.",
+  left: 1794px,
+  top: 458px,
+  fill[0].color: C.ok.primary-8,
+
+  label {
+    fill[0].color: C.ok.secondary-label,
+    contents: "Set up · about 2 min"
+  }
+}
+export onboardingCard = frame {
+  doc: "onboardingCard: the surface behind the setup card, nudge and checklist list. theme.surface, a Color.primary 8% hairline, radius 22 (18 for the list), shadow black 6% r12 y4.",
+  meta: {code: "Sources/OnboardKit/Onboarding/OnboardingParts.swift"},
+  left: 1794px,
+  top: 608px,
+  width: 370px,
+  height: 120px,
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 22px,
+  shadow: {drop-shadow: {color: C.ok.onboarding-shadow, offset: point(0px, 4px), blur-radius: 12px}}
+}

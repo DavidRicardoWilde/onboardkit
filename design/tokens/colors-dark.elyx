@@ -1,0 +1,22 @@
+import "./colors.elyx" as base
+
+@context(appearance="dark")
+file {}
+
+export okDark = tokens : base.ok {
+  surface: #000000,
+  primary-fill: #ece6f6,
+  primary-label: #221b30,
+  label: #ffffff,
+  secondary-label: #ebebf599,
+  tertiary-label: #ebebf54d,
+  primary-6: #ffffff0f,
+  primary-8: #ffffff14,
+  primary-10: #ffffff1a,
+  primary-12: #ffffff1f,
+  primary-14: #ffffff24,
+  primary-18: #ffffff2e,
+  primary-20: #ffffff33,
+  primary-25: #ffffff40,
+  divider: #54545899
+}

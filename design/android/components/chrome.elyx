@@ -1,0 +1,619 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/android/tokens/colors.elyx" as D
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/list.svg" as listIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/cart-filled.svg" as cartFilledIcon
+
+// The Android demo app's chrome (android/demo, Material 3, 412 × 915 dp). The demo
+// draws its own rows and cards instead of a Scaffold and TopAppBar.
+
+@with-context(platform="android")
+file {}
+
+export statusBar = frame {
+  doc: "Edge-to-edge status bar, 48 dp (Pixel, 412 × 915 dp).",
+  left: 360px,
+  top: 0px,
+  width: 412px,
+  height: 48px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  padding: [8px, 24px, 0px],
+  children: [time, indicators],
+
+  time = text {
+    fill: D.md.status,
+    contents: "9:41",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+
+  indicators = frame {
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [wifi, battery],
+
+    wifi = frame {
+      width: 14px,
+      height: 12px,
+      fill: D.md.status,
+      corner-radius: [7px, 7px, 1px, 1px]
+    }
+
+    battery = frame {
+      width: 12px,
+      height: 18px,
+      fill: D.md.status,
+      corner-radius: 2px
+    }
+  }
+}
+export gestureBar = frame {
+  doc: "Gesture navigation handle, 24 dp.",
+  left: 360px,
+  top: 148px,
+  width: 412px,
+  height: 24px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  children: [handle],
+
+  handle = frame {
+    width: 108px,
+    height: 4px,
+    fill: D.md.gesture,
+    corner-radius: 100px
+  }
+}
+export roundIcon = frame {
+  doc: "RoundIcon: a 44 dp IconButton clipped to a circle on colorScheme.surface with a Rose icon (Close, or List for the switcher).",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 360px,
+  top: 272px,
+  width: 44px,
+  height: 44px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: D.md.surface,
+  corner-radius: 100px,
+  children: [glyph],
+
+  glyph = asset {
+    width: 24px,
+    height: 24px,
+    fill: D.md.primary,
+    contents: closeIcon
+  }
+}
+export topRow = frame {
+  doc: "Sample list's top row: Close, Weekly plan (titleMedium semibold) and the switcher (the tour's first target).",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 360px,
+  top: 416px,
+  width: 380px,
+  layout: {stack: {align-items: .center}},
+  padding: [8px, 0px],
+  children: [close, titleBox, switcher],
+
+  close = frame {
+    width: 44px,
+    height: 44px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: D.md.surface,
+    corner-radius: 100px,
+    children: [glyph],
+
+    glyph = asset {
+      width: 24px,
+      height: 24px,
+      fill: D.md.primary,
+      contents: closeIcon
+    }
+  }
+
+  titleBox = frame {
+    width: 100%,
+    layout: {stack: {}},
+    padding: [0px, 12px],
+    children: [title],
+
+    title = text {
+      fill: D.md.on-surface,
+      contents: "Weekly plan",
+      font-size: T.typo.headline,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+
+  switcher = frame {
+    width: 44px,
+    height: 44px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: D.md.surface,
+    corner-radius: 100px,
+    children: [glyph],
+
+    glyph = asset {
+      width: 24px,
+      height: 24px,
+      fill: D.md.primary,
+      contents: listIcon
+    }
+  }
+}
+export headline = frame {
+  doc: "headlineLarge, bold.",
+  left: 360px,
+  top: 576px,
+  width: 380px,
+  layout: {stack: {}},
+  children: [title],
+
+  title = text {
+    fill: D.md.on-surface,
+    contents: "OnboardKit",
+    font-size: T.typo.large-title,
+    font-family: T.typo.family,
+    font-style: T.typo.bold
+  }
+}
+export sectionTitle = frame {
+  doc: "SectionTitle: titleSmall in onSurfaceVariant, 16 dp start padding. The home screen's Section titles use 16 dp horizontal and no top padding.",
+  left: 360px,
+  top: 714px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [8px, 0px, 0px, 16px],
+  children: [label],
+
+  label = text {
+    fill: D.md.on-surface-variant,
+    contents: "On your Today screen",
+    font-size: T.typo.subheadline,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+}
+export footnote = frame {
+  doc: "bodySmall note under a card.",
+  left: 360px,
+  top: 838px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [0px, 16px],
+  children: [label],
+
+  label = text {
+    width: 100%,
+    fill: D.md.on-surface-variant,
+    contents: "Auto-dismiss pauses while you touch the coach mark and is off while TalkBack runs.",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+}
+export card = frame {
+  doc: "Card(shape = extraLarge): surfaceContainerHighest, radius 28, 4 dp vertical padding. Rows are inserted.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/MainActivity.kt"},
+  left: 360px,
+  top: 966px,
+  width: 380px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.surface-container-highest,
+  corner-radius: 28px,
+  padding: [4px, 0px],
+  overflow: .clip
+}
+export divider = frame {
+  doc: "HorizontalDivider, 1 dp outlineVariant.",
+  left: 360px,
+  top: 1074px,
+  width: 100%,
+  height: 1px,
+  fill: D.md.outline-variant
+}
+@variants(radioRowOff)
+export radioRow = frame {
+  doc: "Style option: selectable Row, label and a RadioButton (selected: primary ring and dot).",
+  left: 360px,
+  top: 1175px,
+  width: 100%,
+  layout: {stack: {align-items: .center}},
+  padding: [4px, 16px],
+  children: [label, radio],
+
+  label = text {
+    width: 100%,
+    fill: D.md.on-surface,
+    contents: "Spotlight card",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  radio = frame {
+    width: 48px,
+    height: 48px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    children: [ring],
+
+    ring = frame {
+      width: 20px,
+      height: 20px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      border: {color: D.md.primary, width: 2px},
+      corner-radius: 100px,
+      children: [dot],
+
+      dot = frame {
+        width: 10px,
+        height: 10px,
+        fill: D.md.primary,
+        corner-radius: 100px
+      }
+    }
+  }
+}
+export radioRowOff = frame : radioRow {
+  doc: "Not selected.",
+  left: 360px,
+  top: 1331px,
+  label {
+    contents: "Popover"
+  }
+
+  radio {
+    ring {
+      border: {color: D.md.on-surface-variant, width: 2px},
+
+      dot {
+        display: .none
+      }
+    }
+  }
+}
+export stepperRow = frame {
+  doc: "Stepper: label and two OutlinedButtons (− disabled at the lower bound).",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/MainActivity.kt"},
+  left: 360px,
+  top: 1487px,
+  width: 100%,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  padding: [6px, 16px],
+  children: [label, minus, plus],
+
+  label = text {
+    width: 100%,
+    fill: D.md.on-surface,
+    contents: "Auto-dismiss: off",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  minus = frame {
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    border: D.md.disabled-container,
+    corner-radius: 100px,
+    padding: [0px, 24px],
+    children: [label],
+
+    label = text {
+      fill: D.md.disabled-content,
+      contents: "−",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.medium
+    }
+  }
+
+  plus = frame {
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    border: D.md.outline,
+    corner-radius: 100px,
+    padding: [0px, 24px],
+    children: [label],
+
+    label = text {
+      fill: D.md.primary,
+      contents: "+",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.medium
+    }
+  }
+}
+export indicatorRow = frame {
+  doc: "Indicator: three TextButtons; the chosen one bold in Rose, the others onSurfaceVariant. Always enabled on Android.",
+  left: 360px,
+  top: 1639px,
+  width: 100%,
+  layout: {stack: {align-items: .center}},
+  padding: [4px, 16px],
+  children: [label, bar, ring, hidden],
+
+  label = text {
+    width: 100%,
+    fill: D.md.on-surface,
+    contents: "Indicator",
+    font-size: T.typo.body,
+    font-family: T.typo.family,
+    font-style: T.typo.regular
+  }
+
+  bar = frame {
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    padding: [0px, 12px],
+    children: [label],
+
+    label = text {
+      fill: D.md.primary,
+      contents: "Bar",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.bold
+    }
+  }
+
+  ring = frame {
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    padding: [0px, 12px],
+    children: [label],
+
+    label = text {
+      fill: D.md.on-surface-variant,
+      contents: "Ring",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.medium
+    }
+  }
+
+  hidden = frame {
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    padding: [0px, 12px],
+    children: [label],
+
+    label = text {
+      fill: D.md.on-surface-variant,
+      contents: "Hidden",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.medium
+    }
+  }
+}
+@variants(textRowDanger, textRowEvent)
+export textRow = frame {
+  doc: "Full-width TextButton in a card: labelLarge in primary.",
+  left: 1143px,
+  top: 0px,
+  width: 100%,
+  height: 40px,
+  layout: {stack: {align-items: .center}},
+  padding: [0px, 12px],
+  children: [label],
+
+  label = text {
+    width: 100%,
+    fill: D.md.primary,
+    contents: "Open the sample list",
+    font-size: T.typo.text-button,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+}
+export textRowDanger = frame : textRow {
+  doc: "Forget seen tours, in the demo's red #E5484D.",
+  left: 1143px,
+  top: 140px,
+  label {
+    contents: "Forget seen tours",
+    fill: D.md.danger
+  }
+}
+export textRowEvent = frame : textRow {
+  doc: "Events row: bodySmall.",
+  left: 1143px,
+  top: 280px,
+  height: 32px,
+  padding: [6px, 16px],
+
+  label {
+    contents: "Shown step 1 (switcher)",
+    font-size: T.typo.caption,
+    font-style: T.typo.regular,
+    fill: D.md.on-surface
+  }
+}
+export listRow = frame {
+  doc: "ListRow: 16 dp padding, a 40 dp icon box (Rose 12%, radius 10), title SemiBold, bodyMedium subtitle and a LinearProgressIndicator in Rose with the gap before its track and no stop indicator.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/SampleList.kt"},
+  left: 1143px,
+  top: 412px,
+  width: 100%,
+  layout: {stack: {align-items: .center}},
+  padding: 16px,
+  children: [tile, words],
+
+  tile = frame {
+    width: 40px,
+    height: 40px,
+    layout: {stack: {align-items: .center, justify-content: .center}},
+    fill: D.md.primary-12,
+    corner-radius: 10px,
+    children: [glyph],
+
+    glyph = asset {
+      width: 24px,
+      height: 24px,
+      fill: D.md.primary,
+      contents: cartFilledIcon
+    }
+  }
+
+  words = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [title, subtitle, progress],
+
+    title = text {
+      fill: D.md.on-surface,
+      contents: "Groceries",
+      font-size: T.typo.body,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+
+    subtitle = text {
+      fill: D.md.on-surface-variant,
+      contents: "Milk, eggs, coffee",
+      font-size: T.typo.subheadline,
+      font-family: T.typo.family,
+      font-style: T.typo.regular
+    }
+
+    progress = frame {
+      width: 100%,
+      height: 4px,
+      layout: {stack: {item-gap: 4px}},
+      children: [value, track],
+
+      value = frame {
+        width: 30%,
+        height: 100%,
+        fill: D.md.primary,
+        corner-radius: 100px
+      }
+
+      track = frame {
+        width: 100%,
+        height: 100%,
+        fill: D.md.track,
+        corner-radius: 100px
+      }
+    }
+  }
+}
+export fab = frame {
+  doc: "ExtendedFloatingActionButton, CircleShape, Rose: the tour's third target, 16 dp above the navigation bar.",
+  left: 1143px,
+  top: 591px,
+  height: 56px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: D.md.primary,
+  corner-radius: 100px,
+  padding: [0px, 20px, 0px, 16px],
+  shadow: {drop-shadow: {color: #0000004d, offset: point(0px, 3px), blur-radius: 6px}},
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 24px,
+    height: 24px,
+    fill: D.md.on-primary,
+    contents: addIcon
+  }
+
+  label = text {
+    fill: D.md.on-primary,
+    contents: "New list",
+    font-size: T.typo.text-button,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+}
+@variants(outlinedButton, outlinedDisabled, textButton, textButtonDanger)
+export filledButton = frame {
+  doc: "Button: primary fill, labelLarge.",
+  left: 1143px,
+  top: 747px,
+  height: 40px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: D.md.primary,
+  corner-radius: 100px,
+  padding: [0px, 24px],
+  children: [label],
+
+  label = text {
+    fill: D.md.on-primary,
+    contents: "Tap (0)",
+    font-size: T.typo.text-button,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+}
+export outlinedButton = frame : filledButton {
+  doc: "OutlinedButton.",
+  left: 1143px,
+  top: 887px,
+  fill: #00000000,
+  border: D.md.outline,
+
+  label {
+    contents: "Log a record (3)",
+    fill: D.md.primary
+  }
+}
+export outlinedDisabled = frame : filledButton {
+  doc: "OutlinedButton, disabled.",
+  left: 1143px,
+  top: 1027px,
+  fill: #00000000,
+  border: D.md.disabled-container,
+
+  label {
+    contents: "Finish",
+    fill: D.md.disabled-content
+  }
+}
+export textButton = frame : filledButton {
+  doc: "TextButton.",
+  left: 1143px,
+  top: 1167px,
+  fill: #00000000,
+  padding: [0px, 12px],
+
+  label {
+    contents: "Reset",
+    fill: D.md.primary
+  }
+}
+export textButtonDanger = frame : filledButton {
+  doc: "TextButton in the demo's red.",
+  left: 1143px,
+  top: 1307px,
+  fill: #00000000,
+  padding: [0px, 12px],
+
+  label {
+    contents: "Reset everything",
+    fill: D.md.danger
+  }
+}
+export header = frame {
+  doc: "Onboarding demo Header: uppercase labelMedium in onSurfaceVariant.",
+  left: 1143px,
+  top: 1447px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [8px, 0px, 0px],
+  children: [label],
+
+  label = text {
+    fill: D.md.on-surface-variant,
+    contents: "LEARN BY DOING",
+    font-size: T.typo.caption,
+    font-family: T.typo.family,
+    font-style: T.typo.medium
+  }
+}

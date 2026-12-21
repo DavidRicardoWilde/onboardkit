@@ -1,0 +1,652 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/components/parts.elyx" as P
+import "design/components/styles.elyx" as S
+import "design/components/onboarding.elyx" as O
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/stack.svg" as stackIcon
+import "design/assets/icons/list.svg" as listIcon
+import "design/assets/icons/chevron-back.svg" as chevronBackIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/cart.svg" as cartIcon
+import "design/assets/icons/cart-filled.svg" as cartFilledIcon
+import "design/assets/icons/run.svg" as runIcon
+import "design/assets/icons/book.svg" as bookIcon
+import "design/assets/icons/creditcard.svg" as creditcardIcon
+import "design/assets/icons/airplane.svg" as airplaneIcon
+import "design/assets/icons/leaf.svg" as leafIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/star.svg" as starIcon
+import "design/assets/icons/date-range.svg" as dateRangeIcon
+import "design/assets/icons/place.svg" as placeIcon
+import "design/assets/icons/favorite.svg" as favoriteIcon
+import "design/assets/icons/face.svg" as faceIcon
+import "design/assets/icons/person.svg" as personIcon
+import "design/assets/icons/email.svg" as emailIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/create.svg" as createIcon
+import "design/assets/icons/home.svg" as homeIcon
+import "design/assets/icons/account-circle.svg" as accountCircleIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/group.svg" as groupIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/cloud.svg" as cloudIcon
+import "design/assets/icons/drop.svg" as dropIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/group-off.svg" as groupOffIcon
+import "design/assets/icons/cloud-off.svg" as cloudOffIcon
+import "design/assets/icons/key.svg" as keyIcon
+import "design/assets/icons/family.svg" as familyIcon
+import "design/android/tokens/colors.elyx" as D
+import "design/android/components/chrome.elyx" as UI
+
+@with-context(platform="android")
+file {}
+
+export home = frame {
+  doc: "DemoApp, first launch: headlineLarge title, Style radio card (extraLarge shape), Timing card with outlined steppers and the Indicator text buttons (always enabled on Android), notes in bodySmall, Onboarding patterns, Open the sample list and Forget seen tours in red.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/MainActivity.kt"},
+  left: 120px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, title, style, timing, timingNote, patterns, patternsNote, actions, gestureBar],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  title = frame : UI.headline {
+    width: 100%
+  }
+
+  style = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, options],
+
+    label = frame : UI.sectionTitle {
+      width: 100%,
+      padding: [0px, 16px, 0px],
+
+      label {
+        contents: "Style"
+      }
+    }
+
+    options = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(d1, after = r0), insert(r1, after = d1), insert(d2, after = r1), insert(r2, after = d2), insert(d3, after = r2), insert(r3, after = d3), insert(d4, after = r3), insert(r4, after = d4)],
+
+      r0 = frame : UI.radioRow {
+        width: 100%,
+
+        label {
+          contents: "Spotlight card"
+        }
+      }
+
+      d1 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r1 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Popover"
+        }
+      }
+
+      d2 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r2 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Cutout"
+        }
+      }
+
+      d3 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r3 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Sheet"
+        }
+      }
+
+      d4 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r4 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Inline tip"
+        }
+      }
+    }
+  }
+
+  timing = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, rows],
+
+    label = frame : UI.sectionTitle {
+      width: 100%,
+      padding: [0px, 16px, 0px],
+
+      label {
+        contents: "Timing"
+      }
+    }
+
+    rows = frame : UI.card {
+      width: 100%,
+      overrides: [insert(auto, after = .nil), insert(d1, after = auto), insert(indicator, after = d1), insert(d2, after = indicator), insert(dwell, after = d2)],
+
+      auto = frame : UI.stepperRow {
+        width: 100%,
+
+        label {
+          contents: "Auto-dismiss: off"
+        }
+      }
+
+      d1 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      indicator = frame : UI.indicatorRow {
+        width: 100%,
+
+        bar {
+          label {
+            font-style: T.typo.bold,
+            fill: D.md.primary
+          }
+        }
+
+        ring {
+          label {
+            font-style: T.typo.medium,
+            fill: D.md.on-surface-variant
+          }
+        }
+
+        hidden {
+          label {
+            font-style: T.typo.medium,
+            fill: D.md.on-surface-variant
+          }
+        }
+      }
+
+      d2 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      dwell = frame : UI.stepperRow {
+        width: 100%,
+
+        label {
+          contents: "Minimum time before Next: off"
+        }
+      }
+    }
+  }
+
+  timingNote = frame : UI.footnote {
+    width: 100%,
+
+    label {
+      contents: "Auto-dismiss pauses while you touch the coach mark and is off while TalkBack runs."
+    }
+  }
+
+  patterns = frame : UI.card {
+    width: 100%,
+    overrides: [insert(link, after = .nil)],
+
+    link = frame : UI.textRow {
+      width: 100%,
+
+      label {
+        contents: "Onboarding patterns"
+      }
+    }
+  }
+
+  patternsNote = frame : UI.footnote {
+    width: 100%,
+
+    label {
+      contents: "Setup checklist, nudge, first-use guide, empty state, choices, skip check and first win."
+    }
+  }
+
+  actions = frame : UI.card {
+    width: 100%,
+    overrides: [insert(open, after = .nil), insert(d1, after = open), insert(forget, after = d1)],
+
+    open = frame : UI.textRow {
+      width: 100%,
+
+      label {
+        contents: "Open the sample list"
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 0px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    forget = frame : UI.textRowDanger {
+      width: 100%,
+
+      label {
+        contents: "Forget seen tours"
+      }
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export homeTimed = frame {
+  doc: "The whole screen after a tour: Cutout, Auto-dismiss 5s with Ring, Minimum time 2s, and Events (newest first, up to 12).",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/MainActivity.kt"},
+  left: 652px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 36px],
+  children: [statusBar, title, style, timing, timingNote, patterns, patternsNote, actions, events, gestureBar],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  title = frame : UI.headline {
+    width: 100%
+  }
+
+  style = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, options],
+
+    label = frame : UI.sectionTitle {
+      width: 100%,
+      padding: [0px, 16px, 0px],
+
+      label {
+        contents: "Style"
+      }
+    }
+
+    options = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(d1, after = r0), insert(r1, after = d1), insert(d2, after = r1), insert(r2, after = d2), insert(d3, after = r2), insert(r3, after = d3), insert(d4, after = r3), insert(r4, after = d4)],
+
+      r0 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Spotlight card"
+        }
+      }
+
+      d1 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r1 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Popover"
+        }
+      }
+
+      d2 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r2 = frame : UI.radioRow {
+        width: 100%,
+
+        label {
+          contents: "Cutout"
+        }
+      }
+
+      d3 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r3 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Sheet"
+        }
+      }
+
+      d4 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      r4 = frame : UI.radioRowOff {
+        width: 100%,
+
+        label {
+          contents: "Inline tip"
+        }
+      }
+    }
+  }
+
+  timing = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, rows],
+
+    label = frame : UI.sectionTitle {
+      width: 100%,
+      padding: [0px, 16px, 0px],
+
+      label {
+        contents: "Timing"
+      }
+    }
+
+    rows = frame : UI.card {
+      width: 100%,
+      overrides: [insert(auto, after = .nil), insert(d1, after = auto), insert(indicator, after = d1), insert(d2, after = indicator), insert(dwell, after = d2)],
+
+      auto = frame : UI.stepperRow {
+        width: 100%,
+
+        label {
+          contents: "Auto-dismiss: 5s"
+        }
+
+        minus {
+          border: D.md.outline,
+
+          label {
+            fill: D.md.primary
+          }
+        }
+      }
+
+      d1 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      indicator = frame : UI.indicatorRow {
+        width: 100%,
+
+        bar {
+          label {
+            font-style: T.typo.medium,
+            fill: D.md.on-surface-variant
+          }
+        }
+
+        ring {
+          label {
+            font-style: T.typo.bold,
+            fill: D.md.primary
+          }
+        }
+
+        hidden {
+          label {
+            font-style: T.typo.medium,
+            fill: D.md.on-surface-variant
+          }
+        }
+      }
+
+      d2 = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 0px],
+        children: [line],
+
+        line = frame : UI.divider {}
+      }
+
+      dwell = frame : UI.stepperRow {
+        width: 100%,
+
+        label {
+          contents: "Minimum time before Next: 2s"
+        }
+
+        minus {
+          border: D.md.outline,
+
+          label {
+            fill: D.md.primary
+          }
+        }
+      }
+    }
+  }
+
+  timingNote = frame : UI.footnote {
+    width: 100%,
+
+    label {
+      contents: "Auto-dismiss pauses while you touch the coach mark and is off while TalkBack runs."
+    }
+  }
+
+  patterns = frame : UI.card {
+    width: 100%,
+    overrides: [insert(link, after = .nil)],
+
+    link = frame : UI.textRow {
+      width: 100%,
+
+      label {
+        contents: "Onboarding patterns"
+      }
+    }
+  }
+
+  patternsNote = frame : UI.footnote {
+    width: 100%,
+
+    label {
+      contents: "Setup checklist, nudge, first-use guide, empty state, choices, skip check and first win."
+    }
+  }
+
+  actions = frame : UI.card {
+    width: 100%,
+    overrides: [insert(open, after = .nil), insert(d1, after = open), insert(forget, after = d1)],
+
+    open = frame : UI.textRow {
+      width: 100%,
+
+      label {
+        contents: "Open the sample list"
+      }
+    }
+
+    d1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [0px, 0px, 0px, 0px],
+      children: [line],
+
+      line = frame : UI.divider {}
+    }
+
+    forget = frame : UI.textRowDanger {
+      width: 100%,
+
+      label {
+        contents: "Forget seen tours"
+      }
+    }
+  }
+
+  events = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, rows],
+
+    label = frame : UI.sectionTitle {
+      width: 100%,
+      padding: [0px, 16px, 0px],
+
+      label {
+        contents: "Events"
+      }
+    }
+
+    rows = frame : UI.card {
+      width: 100%,
+      overrides: [insert(e0, after = .nil), insert(e1, after = e0), insert(e2, after = e1), insert(e3, after = e2), insert(e4, after = e3)],
+
+      e0 = frame : UI.textRowEvent {
+        width: 100%,
+
+        label {
+          contents: "Ended: Completed on step 3 after 8.4s"
+        }
+      }
+
+      e1 = frame : UI.textRowEvent {
+        width: 100%,
+
+        label {
+          contents: "Shown step 3 (add)"
+        }
+      }
+
+      e2 = frame : UI.textRowEvent {
+        width: 100%,
+
+        label {
+          contents: "Shown step 2 (workouts)"
+        }
+      }
+
+      e3 = frame : UI.textRowEvent {
+        width: 100%,
+
+        label {
+          contents: "Shown step 1 (switcher)"
+        }
+      }
+
+      e4 = frame : UI.textRowEvent {
+        width: 100%,
+
+        label {
+          contents: "Forgot seen tours"
+        }
+      }
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}

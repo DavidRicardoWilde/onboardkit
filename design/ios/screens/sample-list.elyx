@@ -1,0 +1,4227 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/components/parts.elyx" as P
+import "design/components/styles.elyx" as S
+import "design/components/onboarding.elyx" as O
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/stack.svg" as stackIcon
+import "design/assets/icons/list.svg" as listIcon
+import "design/assets/icons/chevron-back.svg" as chevronBackIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/cart.svg" as cartIcon
+import "design/assets/icons/cart-filled.svg" as cartFilledIcon
+import "design/assets/icons/run.svg" as runIcon
+import "design/assets/icons/book.svg" as bookIcon
+import "design/assets/icons/creditcard.svg" as creditcardIcon
+import "design/assets/icons/airplane.svg" as airplaneIcon
+import "design/assets/icons/leaf.svg" as leafIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/star.svg" as starIcon
+import "design/assets/icons/date-range.svg" as dateRangeIcon
+import "design/assets/icons/place.svg" as placeIcon
+import "design/assets/icons/favorite.svg" as favoriteIcon
+import "design/assets/icons/face.svg" as faceIcon
+import "design/assets/icons/person.svg" as personIcon
+import "design/assets/icons/email.svg" as emailIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/create.svg" as createIcon
+import "design/assets/icons/home.svg" as homeIcon
+import "design/assets/icons/account-circle.svg" as accountCircleIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/group.svg" as groupIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/cloud.svg" as cloudIcon
+import "design/assets/icons/drop.svg" as dropIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/group-off.svg" as groupOffIcon
+import "design/assets/icons/cloud-off.svg" as cloudOffIcon
+import "design/assets/icons/key.svg" as keyIcon
+import "design/assets/icons/family.svg" as familyIcon
+import "design/ios/tokens/colors.elyx" as I
+import "design/ios/components/chrome.elyx" as UI
+
+export sampleList = frame {
+  doc: "SampleListView in a sheet: Weekly plan with Close and Switch lists in glass circles, two inset-grouped sections of list rows and the New list capsule in the bottom inset. The tour's targets: the switcher, the Workouts row and New list.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 120px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export spotlight1 = frame {
+  doc: "Spotlight card, step 1 of 3: the dim with a hole over the target, the white ring, the card below it with its arrow, and Skip tour in a free top corner (or beside the card). Positions follow CoachMarkLayout (gutter 20, gap 14, arrow 16 × 8, spot padding 8).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 642px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, arrow, card, skip],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 338px,
+          top: 11px,
+          width: 52px,
+          height: 52px,
+          corner-radius: 26px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 336.5px,
+        top: 9.5px,
+        width: 55px,
+        height: 55px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 27.5px
+      }
+
+      arrow = asset : S.popoverArrowUp {
+        ignore-stack: .true,
+        left: 346px,
+        top: 77px,
+        width: 16px,
+        height: 8px,
+        fill: C.ok.surface
+      }
+
+      card = frame : S.spotlightCard {
+        ignore-stack: .true,
+        left: 22px,
+        top: 85px
+      }
+
+      skip = frame : P.skipPill {
+        ignore-stack: .true,
+        left: 20px,
+        top: 4px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export spotlight2 = frame {
+  doc: "Spotlight card, step 2 of 3: the dim with a hole over the target, the white ring, the card below it with its arrow, and Skip tour in a free top corner (or beside the card). Positions follow CoachMarkLayout (gutter 20, gap 14, arrow 16 × 8, spot padding 8).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 1164px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, arrow, card, skip],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 28px,
+          top: 186px,
+          width: 346px,
+          height: 67px,
+          corner-radius: 18px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 26.5px,
+        top: 184.5px,
+        width: 349px,
+        height: 70px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 19.5px
+      }
+
+      arrow = asset : S.popoverArrowUp {
+        ignore-stack: .true,
+        left: 193px,
+        top: 267px,
+        width: 16px,
+        height: 8px,
+        fill: C.ok.surface
+      }
+
+      card = frame : S.spotlightCardStep2 {
+        ignore-stack: .true,
+        left: 21px,
+        top: 275px
+      }
+
+      skip = frame : P.skipPill {
+        ignore-stack: .true,
+        left: 20px,
+        top: 4px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export spotlight3 = frame {
+  doc: "Spotlight card, step 3 of 3: the dim with a hole over the target, the white ring, the card above it with its arrow, and Skip tour in a free top corner (or beside the card). Positions follow CoachMarkLayout (gutter 20, gap 14, arrow 16 × 8, spot padding 8).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 1686px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, arrow, card, skip],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 129px,
+          top: 716px,
+          width: 144px,
+          height: 58px,
+          corner-radius: 29px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 127.5px,
+        top: 714.5px,
+        width: 147px,
+        height: 61px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 30.5px
+      }
+
+      arrow = asset : S.popoverArrowDown {
+        ignore-stack: .true,
+        left: 193px,
+        top: 694px,
+        width: 16px,
+        height: 8px,
+        fill: C.ok.surface
+      }
+
+      card = frame : S.spotlightCardStep3 {
+        ignore-stack: .true,
+        left: 21px,
+        top: 503px
+      }
+
+      skip = frame : P.skipPill {
+        ignore-stack: .true,
+        left: 20px,
+        top: 4px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export popover1 = frame {
+  doc: "Popover, step 1 of 3: no dim; a dark bubble (primaryFill) below the target with an 18 × 9 arrow, gutter 16, gap 6.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 2208px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [arrow, card],
+
+      arrow = asset : S.popoverArrowUp {
+        ignore-stack: .true,
+        left: 355px,
+        top: 65px,
+        width: 18px,
+        height: 9px
+      }
+
+      card = frame : S.popover {
+        ignore-stack: .true,
+        left: 86px,
+        top: 74px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export popover2 = frame {
+  doc: "Popover, step 2 of 3: no dim; a dark bubble (primaryFill) below the target with an 18 × 9 arrow, gutter 16, gap 6.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 2730px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [arrow, card],
+
+      arrow = asset : S.popoverArrowUp {
+        ignore-stack: .true,
+        left: 192px,
+        top: 255px,
+        width: 18px,
+        height: 9px
+      }
+
+      card = frame : S.popoverStep2 {
+        ignore-stack: .true,
+        left: 51px,
+        top: 264px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export cutout1 = frame {
+  doc: "Cutout, step 1 of 3: the deep dim with a hole feathered 10 pt, a hairline leader from the hole to the words below it, and the words straight on the dim (gutter 24, gap 28, spot padding 12).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 3252px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, leader, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.deep-dim,
+        filter: {type: .gaussian-blur, radius: 10px},
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: -30px,
+          top: -30px,
+          width: 462px,
+          height: 872px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 336px,
+          top: 9px,
+          width: 56px,
+          height: 56px,
+          corner-radius: 28px,
+          fill: #000000
+        }
+      }
+
+      leader = frame {
+        ignore-stack: .true,
+        left: 360px,
+        top: 69px,
+        width: 1px,
+        height: 20px,
+        fill: C.ok.cutout-leader
+      }
+
+      card = frame : S.cutout {
+        ignore-stack: .true,
+        left: 24px,
+        top: 93px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export cutout2 = frame {
+  doc: "Cutout, step 2 of 3: the deep dim with a hole feathered 10 pt, a hairline leader from the hole to the words below it, and the words straight on the dim (gutter 24, gap 28, spot padding 12).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 3774px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, leader, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.deep-dim,
+        filter: {type: .gaussian-blur, radius: 10px},
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: -30px,
+          top: -30px,
+          width: 462px,
+          height: 872px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 26px,
+          top: 184px,
+          width: 350px,
+          height: 71px,
+          corner-radius: 20px,
+          fill: #000000
+        }
+      }
+
+      leader = frame {
+        ignore-stack: .true,
+        left: 50px,
+        top: 259px,
+        width: 1px,
+        height: 20px,
+        fill: C.ok.cutout-leader
+      }
+
+      card = frame : S.cutoutStep2 {
+        ignore-stack: .true,
+        left: 24px,
+        top: 283px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export cutout3 = frame {
+  doc: "Cutout, step 3 of 3: the deep dim with a hole feathered 10 pt, a hairline leader from the hole to the words above it, and the words straight on the dim (gutter 24, gap 28, spot padding 12).",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 4296px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, leader, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.deep-dim,
+        filter: {type: .gaussian-blur, radius: 10px},
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: -30px,
+          top: -30px,
+          width: 462px,
+          height: 872px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 127px,
+          top: 714px,
+          width: 148px,
+          height: 62px,
+          corner-radius: 31px,
+          fill: #000000
+        }
+      }
+
+      leader = frame {
+        ignore-stack: .true,
+        left: 151px,
+        top: 690px,
+        width: 1px,
+        height: 20px,
+        fill: C.ok.cutout-leader
+      }
+
+      card = frame : S.cutoutStep3 {
+        ignore-stack: .true,
+        left: 24px,
+        top: 513px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export sheet1 = frame {
+  doc: "Sheet, step 1 of 3: the dim at 75% with the ring on the target, and the explanation in a sheet at the bottom.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 4818px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        opacity: 0.75,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 338px,
+          top: 11px,
+          width: 52px,
+          height: 52px,
+          corner-radius: 26px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 336.5px,
+        top: 9.5px,
+        width: 55px,
+        height: 55px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 27.5px
+      }
+
+      card = frame : S.sheet {
+        ignore-stack: .true,
+        left: 0px,
+        top: 480px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export sheet2 = frame {
+  doc: "Sheet, step 2 of 3: the dim at 75% with the ring on the target, and the explanation in a sheet at the bottom.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 5340px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        opacity: 0.75,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 28px,
+          top: 186px,
+          width: 346px,
+          height: 67px,
+          corner-radius: 18px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 26.5px,
+        top: 184.5px,
+        width: 349px,
+        height: 70px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 19.5px
+      }
+
+      card = frame : S.sheetStep2 {
+        ignore-stack: .true,
+        left: 0px,
+        top: 501px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export sheet3 = frame {
+  doc: "Sheet, step 3 of 3: the dim at 75% with the ring on the target, and the explanation in a sheet from the top, because a bottom sheet would cover New list.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 5862px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, today, more, bottom, tour],
+
+    navigation = frame : UI.navInline {}
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    tour = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 402px,
+      height: 812px,
+      children: [dim, ring, card],
+
+      dim = boolean {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px,
+        width: 402px,
+        height: 812px,
+        operation: .subtract,
+        fill: C.ok.dim,
+        opacity: 0.75,
+        children: [screen, hole],
+
+        screen = shape {
+          type: .rect,
+          left: 0px,
+          top: 0px,
+          width: 402px,
+          height: 812px,
+          fill: #000000
+        }
+
+        hole = shape {
+          type: .rect,
+          left: 129px,
+          top: 716px,
+          width: 144px,
+          height: 58px,
+          corner-radius: 29px,
+          fill: #000000
+        }
+      }
+
+      ring = frame {
+        ignore-stack: .true,
+        left: 127.5px,
+        top: 714.5px,
+        width: 147px,
+        height: 61px,
+        border: {color: C.ok.ring, width: M.mx.ring-width},
+        corner-radius: 30.5px
+      }
+
+      card = frame : S.sheetTop {
+        ignore-stack: .true,
+        left: 0px,
+        top: 0px
+      }
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export inlineTip = frame {
+  doc: "Inline tip: CoachMarkInlineTip at the top of the list (no row insets, clear background) and coachMarkBeacon on the switcher until the tip is acted on. Show me starts the tour.",
+  meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/SampleListView.swift"},
+  left: 6384px,
+  top: 0px,
+  width: 402px,
+  height: 874px,
+  layout: {stack: {direction: .column}},
+  fill: I.ios.grouped-background,
+  corner-radius: 56px,
+  overflow: .clip,
+  children: [statusBar, backdrop, sheet, homeIndicator],
+
+  statusBar = frame : UI.statusBar {}
+
+  backdrop = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 0px,
+    width: 402px,
+    height: 874px,
+    fill: I.ios.sheet-backdrop
+  }
+
+  sheet = frame {
+    ignore-stack: .true,
+    left: 0px,
+    top: 62px,
+    width: 402px,
+    height: 812px,
+    layout: {stack: {direction: .column}},
+    fill: I.ios.grouped-background,
+    corner-radius: [38px, 38px, 0px, 0px],
+    overflow: .clip,
+    padding: [7px, 0px, 0px],
+    children: [navigation, tipRow, today, more, bottom, beacon],
+
+    navigation = frame : UI.navInline {}
+
+    tipRow = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [4px, 16px, 16px],
+      children: [tip],
+
+      tip = frame : S.inlineTip {
+        width: 100%
+      }
+    }
+
+    today = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [4px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "On your Today screen"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(groceries, after = .nil), insert(workouts, after = groceries), insert(reading, after = workouts)],
+
+        groceries = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: cartIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Groceries"
+              }
+
+              subtitle {
+                contents: "Milk, eggs, coffee"
+              }
+
+              progress {
+                value {
+                  width: 30%
+                }
+              }
+            }
+          }
+        }
+
+        workouts = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: runIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Workouts"
+              }
+
+              subtitle {
+                contents: "3 of 4 this week"
+              }
+
+              progress {
+                value {
+                  width: 75%
+                }
+              }
+            }
+          }
+        }
+
+        reading = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: bookIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Reading"
+              }
+
+              subtitle {
+                contents: "Chapter 12 of 30"
+              }
+
+              progress {
+                value {
+                  width: 40%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    more = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 16px, 18px],
+      children: [header, cells],
+
+      header = frame : UI.sectionHeader {
+        width: 100%,
+
+        label {
+          contents: "More lists"
+        }
+      }
+
+      cells = frame : UI.cellGroup {
+        width: 100%,
+        overrides: [insert(budget, after = .nil), insert(travel, after = budget), insert(habits, after = travel)],
+
+        budget = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: creditcardIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Budget"
+              }
+
+              subtitle {
+                contents: "Monthly spending"
+              }
+
+              progress {
+                value {
+                  width: 60%
+                }
+              }
+            }
+          }
+        }
+
+        travel = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: airplaneIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Travel"
+              }
+
+              subtitle {
+                contents: "Lisbon in March"
+              }
+
+              progress {
+                value {
+                  width: 10%
+                }
+              }
+            }
+          }
+        }
+
+        habits = frame : UI.listRow {
+          width: 100%,
+
+          content {
+            tile {
+              glyph {
+                contents: leafIcon
+              }
+            }
+
+            words {
+              title {
+                contents: "Habits"
+              }
+
+              subtitle {
+                contents: "Water, stretch, sleep"
+              }
+
+              progress {
+                value {
+                  width: 90%
+                }
+              }
+            }
+          }
+
+          separator {
+            display: .none
+          }
+        }
+      }
+    }
+
+    bottom = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 720px,
+      width: 402px,
+      height: 50px,
+      layout: {stack: {justify-content: .center}},
+      children: [add],
+
+      add = frame : UI.newListButton {}
+    }
+
+    beacon = frame : P.beacon {
+      ignore-stack: .true,
+      left: 369px,
+      top: 2px
+    }
+  }
+
+  homeIndicator = frame : UI.homeIndicator {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}

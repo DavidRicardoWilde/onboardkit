@@ -1,0 +1,25 @@
+import "./fonts-android.elyx" as android
+
+// Type roles the kit uses. iOS text styles at the default (Large) Dynamic Type size;
+// Android's MaterialTheme.typography equivalents are in fonts-android.elyx.
+
+@variants(android.typoAndroid)
+export typo = tokens {
+  family: "SF Pro",
+  regular: "Regular",
+  medium: "Medium",
+  semibold: "Semibold",
+  bold: "Bold",
+  large-title: 34,
+  title2: 22,
+  title3: 20,
+  headline: 17,
+  body: 17,
+  subheadline: 15,
+  footnote: 13,
+  caption: 12,
+  caption2: 11,
+  // Button labels: .body.weight(.semibold); text buttons: .subheadline.weight(.semibold)
+  button: 17,
+  text-button: 15
+}

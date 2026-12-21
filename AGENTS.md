@@ -9,6 +9,7 @@ OnboardKit ships two libraries from one repository:
 
 - **Docs website**, an Astro site in `docs/`, deployed to GitHub Pages by `.github/workflows/docs.yml`. Page text for every language is data in `docs/src/i18n/content/<locale>.ts`; code samples are shared in `docs/src/code.ts`. Screenshots in `docs/public/images/shots/` come from the demo apps, which open straight into a style with `-demoStyle cutout` (iOS launch argument) or `--es demoStyle Cutout` (Android intent extra).
 - **Agent skill**, in `skills/onboardkit/`: `SKILL.md` and `references/api.md` teach coding agents in *other* projects to use the library. `.claude-plugin/marketplace.json` publishes the same folder as a Claude Code plugin. The docs site builds `llms.txt` and `llms-full.txt` from the skill and the README (`docs/src/llms.ts`).
+- **Design files**, in `design/`: an Elyx project (`elyx.json` at the root) that redraws the parts, styles and onboarding components, both demo apps and the docs site, with one canvas per platform. See `design/README.md`. When a default, colour, metric or demo screen changes, update the matching design file in the same pull request and run `npx @elyx-design/cli diagnostics`.
 
 The two libraries mirror each other file for file: `CoachMarkTour`, `CoachMarkStep`, `CoachMarkTiming`, `CoachMarkStore`, `CoachMarkTarget`, `CoachMarkLayout`, `CoachMarkStyle`, `CoachMarkTheme`, `CoachMarkInlineTip`, and the four styles. Keep names, defaults and behavior the same on both.
 

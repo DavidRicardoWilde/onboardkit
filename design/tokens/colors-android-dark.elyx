@@ -1,0 +1,24 @@
+import "./colors.elyx" as base
+
+// darkColorScheme(primary = Rose): Material 3 baseline dark surfaces.
+
+@context(platform="android", appearance="dark")
+file {}
+
+export okAndroidDark = tokens : base.ok {
+  surface: #1c1b1f,
+  primary-fill: #ece6f6,
+  primary-label: #221b30,
+  label: #e6e1e5,
+  secondary-label: #cac4d0,
+  tertiary-label: #938f99,
+  primary-6: #ffffff0f,
+  primary-8: #ffffff14,
+  primary-10: #ffffff1a,
+  primary-12: #ffffff1f,
+  primary-14: #ffffff24,
+  primary-18: #ffffff2e,
+  primary-20: #ffffff33,
+  primary-25: #ffffff40,
+  divider: #49454f
+}

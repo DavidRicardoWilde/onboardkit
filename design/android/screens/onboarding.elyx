@@ -1,0 +1,433 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+import "design/tokens/colors.elyx" as C
+import "design/tokens/fonts.elyx" as T
+import "design/tokens/metrics.elyx" as M
+import "design/components/parts.elyx" as P
+import "design/components/styles.elyx" as S
+import "design/components/onboarding.elyx" as O
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/stack.svg" as stackIcon
+import "design/assets/icons/list.svg" as listIcon
+import "design/assets/icons/chevron-back.svg" as chevronBackIcon
+import "design/assets/icons/add.svg" as addIcon
+import "design/assets/icons/cart.svg" as cartIcon
+import "design/assets/icons/cart-filled.svg" as cartFilledIcon
+import "design/assets/icons/run.svg" as runIcon
+import "design/assets/icons/book.svg" as bookIcon
+import "design/assets/icons/creditcard.svg" as creditcardIcon
+import "design/assets/icons/airplane.svg" as airplaneIcon
+import "design/assets/icons/leaf.svg" as leafIcon
+import "design/assets/icons/heart.svg" as heartIcon
+import "design/assets/icons/star.svg" as starIcon
+import "design/assets/icons/date-range.svg" as dateRangeIcon
+import "design/assets/icons/place.svg" as placeIcon
+import "design/assets/icons/favorite.svg" as favoriteIcon
+import "design/assets/icons/face.svg" as faceIcon
+import "design/assets/icons/person.svg" as personIcon
+import "design/assets/icons/email.svg" as emailIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/create.svg" as createIcon
+import "design/assets/icons/home.svg" as homeIcon
+import "design/assets/icons/account-circle.svg" as accountCircleIcon
+import "design/assets/icons/person-add.svg" as personAddIcon
+import "design/assets/icons/group.svg" as groupIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/cloud.svg" as cloudIcon
+import "design/assets/icons/drop.svg" as dropIcon
+import "design/assets/icons/person-question.svg" as personQuestionIcon
+import "design/assets/icons/group-off.svg" as groupOffIcon
+import "design/assets/icons/cloud-off.svg" as cloudOffIcon
+import "design/assets/icons/key.svg" as keyIcon
+import "design/assets/icons/family.svg" as familyIcon
+import "design/android/tokens/colors.elyx" as D
+import "design/android/components/chrome.elyx" as UI
+
+@with-context(platform="android")
+file {}
+
+export patterns = frame {
+  doc: "OnboardingDemo home, the whole scroll after three logged records. Android icons: Face, Person, Email and Warning for the setup items, Warning for the nudge, Create for the empty state.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 120px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 16px, 40px],
+  children: [statusBar, title, setup, nudge, log, learn, guide, guideButtons, emptyHeader, empty, fullHeader, page, skip, first, resetAll, gestureBar],
+
+  statusBar = frame : UI.statusBar {
+    width: 412px,
+    margin: [0px, -16px]
+  }
+
+  title = frame : UI.headline {
+    width: 100%,
+
+    title {
+      contents: "Onboarding"
+    }
+  }
+
+  setup = frame : O.setupCard {
+    width: 100%,
+
+    next {
+      tile {
+        glyph {
+          contents: faceIcon
+        }
+      }
+    }
+  }
+
+  nudge = frame : O.nudgeCard {
+    width: 100%,
+
+    top {
+      tile {
+        glyph {
+          contents: warningIcon
+        }
+      }
+    }
+  }
+
+  log = frame : UI.outlinedButton {
+    label {
+      contents: "Log a record (3)"
+    }
+  }
+
+  learn = frame : UI.header {
+    width: 100%,
+
+    label {
+      contents: "LEARN BY DOING"
+    }
+  }
+
+  guide = frame : O.firstUseGuide {
+    width: 100%
+  }
+
+  guideButtons = frame {
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [tap, finish, reset],
+
+    tap = frame : UI.filledButton {
+      label {
+        contents: "Tap (0)"
+      }
+    }
+
+    finish = frame : UI.outlinedDisabled {
+      label {
+        contents: "Finish"
+      }
+    }
+
+    reset = frame : UI.textButton {
+      label {
+        contents: "Reset"
+      }
+    }
+  }
+
+  emptyHeader = frame : UI.header {
+    width: 100%,
+
+    label {
+      contents: "EMPTY STATE THAT TEACHES"
+    }
+  }
+
+  empty = frame : O.teachingEmptyState {
+    width: 100%,
+
+    tile {
+      glyph {
+        contents: createIcon
+      }
+    }
+  }
+
+  fullHeader = frame : UI.header {
+    width: 100%,
+
+    label {
+      contents: "FULL SCREEN"
+    }
+  }
+
+  page = frame : UI.textButton {
+    label {
+      contents: "Two paths with a choice"
+    }
+  }
+
+  skip = frame : UI.textButton {
+    label {
+      contents: "Before you skip"
+    }
+  }
+
+  first = frame : UI.textButton {
+    label {
+      contents: "First win"
+    }
+  }
+
+  resetAll = frame : UI.textButtonDanger {
+    label {
+      contents: "Reset everything"
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export checklist = frame {
+  doc: "Screen.Checklist: Set up (headlineSmall bold) and SetupChecklistList. Android shows it as a screen, not a sheet; back returns home.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 652px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 0px, 24px],
+  children: [statusBar, bar, list, gestureBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  bar = frame {
+    width: 100%,
+    layout: {stack: {}},
+    padding: [16px, 20px, 0px],
+    children: [title],
+
+    title = text {
+      fill: D.md.on-surface,
+      contents: "Set up",
+      font-size: T.typo.title2,
+      font-family: T.typo.family,
+      font-style: T.typo.bold
+    }
+  }
+
+  list = frame : O.checklistList {
+    width: 100%
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export page = frame {
+  doc: "Screen.Page: OnboardingPage full screen, nothing chosen. Icons Favorite, Home, AccountCircle.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 1184px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 0px, 24px],
+  children: [statusBar, page, gestureBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  page = frame : O.onboardingPage {
+    width: 100%,
+    height: 100%,
+
+    content {
+      choices {
+        c0 {
+          tile {
+            glyph {
+              contents: favoriteIcon
+            }
+          }
+        }
+
+        c1 {
+          tile {
+            glyph {
+              contents: homeIcon
+            }
+          }
+        }
+
+        c2 {
+          tile {
+            glyph {
+              contents: accountCircleIcon
+            }
+          }
+        }
+      }
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export pageChosen = frame {
+  doc: "Baby is here chosen.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 1716px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 0px, 24px],
+  children: [statusBar, page, gestureBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  page = frame : O.onboardingPageChosen {
+    width: 100%,
+    height: 100%,
+
+    content {
+      choices {
+        c0 {
+          tile {
+            glyph {
+              contents: favoriteIcon
+            }
+          }
+        }
+
+        c1 {
+          tile {
+            glyph {
+              contents: homeIcon
+            }
+          }
+        }
+
+        c2 {
+          tile {
+            glyph {
+              contents: accountCircleIcon
+            }
+          }
+        }
+      }
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export skip = frame {
+  doc: "Screen.Skip: SkipConfirmation full screen.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 2248px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 0px, 24px],
+  children: [statusBar, skip, gestureBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  skip = frame : O.skipConfirmation {
+    width: 100%,
+    height: 100%,
+
+    items {
+      i0 {
+        tile {
+          glyph {
+            contents: faceIcon
+          }
+        }
+      }
+
+      i1 {
+        tile {
+          glyph {
+            contents: personIcon
+          }
+        }
+      }
+
+      i2 {
+        tile {
+          glyph {
+            contents: warningIcon
+          }
+        }
+      }
+    }
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}
+
+export milestone = frame {
+  doc: "Screen.Milestone: Milestone full screen with the summary text on onSurface at 6%.",
+  meta: {code: "android/demo/src/main/kotlin/dev/onboardkit/demo/OnboardingDemo.kt"},
+  left: 2780px,
+  top: 0px,
+  width: 412px,
+  height: 915px,
+  layout: {stack: {direction: .column}},
+  fill: D.md.background,
+  corner-radius: 36px,
+  overflow: .clip,
+  padding: [0px, 0px, 24px],
+  children: [statusBar, milestone, gestureBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  milestone = frame : O.milestone {
+    width: 100%,
+    height: 100%
+  }
+
+  gestureBar = frame : UI.gestureBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px
+  }
+}

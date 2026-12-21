@@ -1,0 +1,24 @@
+import "./metrics-android.elyx" as android
+
+// Sizes from Sources/OnboardKit (CoachMarkLayout.Metrics, the styles and parts).
+// Where Compose differs (48 dp touch targets), metrics-android.elyx overrides.
+
+@variants(android.mxAndroid)
+export mx = tokens {
+  // CoachMarkTheme.cornerRadius, ringWidth
+  card-radius: 26px,
+  ring-width: 3px,
+  // Touch targets: text buttons (Back, Skip, Not now) and the popover's close button
+  text-button: 44px,
+  close: 32px,
+  // Primary button heights: cards and sheets 50, cutout 46
+  button: 50px,
+  cutout-button: 46px,
+  // Card widths on a 402 pt screen: spotlight min(360, 402 − 2 × 20), popover 300,
+  // cutout min(420, 402 − 2 × 24)
+  spotlight-width: 360px,
+  popover-width: 300px,
+  cutout-width: 354px,
+  screen-width: 402px,
+  screen-height: 874px
+}
