@@ -59,7 +59,7 @@ export patterns = frame {
   corner-radius: 36px,
   overflow: .clip,
   padding: [0px, 16px, 40px],
-  children: [statusBar, title, setup, nudge, log, learn, guide, guideButtons, emptyHeader, empty, fullHeader, page, skip, first, resetAll, gestureBar],
+  children: [statusBar, title, styleChips, setup, nudge, log, learn, guide, guideButtons, emptyHeader, empty, fullHeader, page, skip, first, resetAll, gestureBar],
 
   statusBar = frame : UI.statusBar {
     width: 412px,
@@ -71,6 +71,45 @@ export patterns = frame {
 
     title {
       contents: "Onboarding"
+    }
+  }
+
+  styleChips = frame {
+    layout: {stack: {item-gap: 8px}},
+    children: [nextTask, allTasks],
+
+    nextTask = frame {
+      height: 32px,
+      layout: {stack: {align-items: .center}},
+      fill: C.ok.accent-14,
+      corner-radius: 8px,
+      padding: [0px, 16px],
+      children: [label],
+
+      label = text {
+        fill: C.ok.label,
+        contents: "Next task",
+        font-size: T.typo.text-button,
+        font-family: T.typo.family,
+        font-style: T.typo.medium
+      }
+    }
+
+    allTasks = frame {
+      height: 32px,
+      layout: {stack: {align-items: .center}},
+      border: {color: C.ok.primary-25, width: 1px},
+      corner-radius: 8px,
+      padding: [0px, 16px],
+      children: [label],
+
+      label = text {
+        fill: C.ok.secondary-label,
+        contents: "All tasks",
+        font-size: T.typo.text-button,
+        font-family: T.typo.family,
+        font-style: T.typo.medium
+      }
     }
   }
 

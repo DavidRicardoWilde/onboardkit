@@ -87,18 +87,28 @@ internal fun OnboardingIconTile(icon: ImageVector, accent: Color, size: Dp = 40.
 }
 
 /** The background of a card in the app's layout: the surface with a hairline edge. */
-internal fun Modifier.onboardingCard(theme: ResolvedCoachMarkTheme, cornerRadius: Dp = 22.dp): Modifier {
+internal fun Modifier.onboardingCard(theme: ResolvedCoachMarkTheme, cornerRadius: Dp = 22.dp, elevation: Dp = 4.dp): Modifier {
     val shape = RoundedCornerShape(cornerRadius)
     return this
-        .shadow(4.dp, shape, ambientColor = Color.Black.copy(alpha = 0.06f), spotColor = Color.Black.copy(alpha = 0.06f))
+        .shadow(elevation, shape, ambientColor = Color.Black.copy(alpha = 0.06f), spotColor = Color.Black.copy(alpha = 0.06f))
         .background(theme.surface, shape)
-        .border(BorderStroke(1.dp, theme.onSurface.copy(alpha = 0.08f)), shape)
+        .border(BorderStroke(1.dp, theme.cardBorder), shape)
 }
 
 /** A tick, drawn in [color], filling the canvas. */
 @Composable
 internal fun OnboardingCheckGlyph(color: Color, size: Dp, modifier: Modifier = Modifier) {
     Canvas(modifier.size(size)) { drawCheck(color) }
+}
+
+/** A dash, for a task that was passed over. */
+@Composable
+internal fun OnboardingDashGlyph(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(size)) {
+        val y = this.size.height / 2f
+        val w = this.size.width
+        drawLine(color, Offset(w * 0.25f, y), Offset(w * 0.75f, y), strokeWidth = w * 0.13f, cap = StrokeCap.Round)
+    }
 }
 
 internal fun DrawScope.drawCheck(color: Color) {

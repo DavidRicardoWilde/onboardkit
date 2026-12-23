@@ -46,7 +46,7 @@ import "design/ios/tokens/colors.elyx" as I
 import "design/ios/components/chrome.elyx" as UI
 
 export patterns = frame {
-  doc: "OnboardingPatternsView, the whole scroll after three logged records: the setup card (0 of 4), the backup nudge (shown once records ≥ 3), Log a record, the first-use guide at step 2 with Tap/Finish/Reset, the teaching empty state on a card (radius 22) and the full-screen buttons.",
+  doc: "OnboardingPatternsView, the whole scroll after three logged records: the setup card style picker, the setup card (0 of 4), the backup nudge (shown once records ≥ 3), Log a record, the first-use guide at step 2 with Tap/Finish/Reset, the teaching empty state on a card (radius 22) and the full-screen buttons.",
   meta: {code: "Examples/OnboardKitDemo/OnboardKitDemo/OnboardingPatternsView.swift"},
   left: 120px,
   top: 0px,
@@ -65,7 +65,49 @@ export patterns = frame {
     width: 100%,
     layout: {stack: {direction: .column, item-gap: 20px}},
     padding: [8px, 16px, 40px],
-    children: [setup, nudge, log, learn, guide, guideButtons, emptyHeader, empty, fullHeader, page, skip, first, resetAll],
+    children: [stylePicker, setup, nudge, log, learn, guide, guideButtons, emptyHeader, empty, fullHeader, page, skip, first, resetAll],
+
+    stylePicker = frame {
+      width: 100%,
+      height: 32px,
+      layout: {stack: {}},
+      fill: C.ok.primary-8,
+      corner-radius: 100px,
+      padding: 2px,
+      children: [nextTask, allTasks],
+
+      nextTask = frame {
+        width: 100%,
+        height: 28px,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        fill: C.ok.surface,
+        corner-radius: 100px,
+        children: [label],
+
+        label = text {
+          fill: C.ok.label,
+          contents: "Next task",
+          font-size: T.typo.footnote,
+          font-family: T.typo.family,
+          font-style: T.typo.semibold
+        }
+      }
+
+      allTasks = frame {
+        width: 100%,
+        height: 28px,
+        layout: {stack: {align-items: .center, justify-content: .center}},
+        children: [label],
+
+        label = text {
+          fill: C.ok.label,
+          contents: "All tasks",
+          font-size: T.typo.footnote,
+          font-family: T.typo.family,
+          font-style: T.typo.medium
+        }
+      }
+    }
 
     setup = frame : O.setupCard {
       width: 100%

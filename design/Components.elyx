@@ -2302,3 +2302,26 @@ androidChromeHeaderAndroidDark = frame : AndroidChrome.header {
   left: 3066px,
   top: 16548px
 }
+
+onboardingSetupCardAllTasks = frame : Onboarding.setupCardAllTasks {
+  left: 1884px,
+  top: 9950px
+}
+
+@with-context(appearance="dark")
+onboardingSetupCardAllTasksDark = frame : Onboarding.setupCardAllTasks {
+  left: 5332px,
+  top: 9950px
+}
+
+@with-context(platform="android")
+onboardingSetupCardAllTasksAndroid = frame : Onboarding.setupCardAllTasks {
+  left: 1884px,
+  top: 12143px
+}
+
+@with-context(platform="android", appearance="dark")
+onboardingSetupCardAllTasksAndroidDark = frame : Onboarding.setupCardAllTasks {
+  left: 5342px,
+  top: 12143px
+}

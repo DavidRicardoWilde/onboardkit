@@ -2,7 +2,14 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/onboardkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/onboardkit/releases) for the canonical release history.
 
-## Unreleased (0.4.0)
+## Unreleased (0.5.0)
+
+- `SetupChecklistCard(style:)`: `.allTasks` (`SetupChecklistCardStyle.AllTasks` on Android) lists every task on the card, with a Start or Continue button on the next one, a count and an `eyebrow`. The default, `.nextTask`, is today's card, unchanged.
+- `SetupChecklistItem.isSkipped`: a task passed over rather than done. It counts as done and gets a grey dash instead of a tick. `setDone` clears it.
+- `CoachMarkTheme.cardBorder` and `CoachMarkTheme.done`: the hairline of the onboarding cards, and the tick on the `.allTasks` card. The defaults keep today's look.
+- New labels for the `.allTasks` card in all six languages.
+
+## 0.4.0
 
 - `CoachMarkTour.outsideTap`: `.ignore` (`CoachMarkOutsideTap.Ignore` on Android) keeps a tour open when the dim is tapped, so a tap meant for the page underneath doesn't end it. The default, `.dismiss`, keeps today's behaviour.
 - `CoachMarkTour.allowsBack`: `false` hides Back on every step and makes `back()` do nothing. On by default.

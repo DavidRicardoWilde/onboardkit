@@ -18,6 +18,12 @@
 "onboarding.checklist.seeAll %lld" = "%lld 件すべて表示";
 "onboarding.checklist.hide" = "セットアップカードを隠す";
 "onboarding.checklist.allSet" = "準備完了です";
+"onboarding.checklist.getStarted" = "はじめに";
+"onboarding.checklist.count %lld %lld" = "%1$lld / %2$lld";
+"onboarding.checklist.start" = "始める";
+"onboarding.checklist.continueButton" = "続ける";
+"onboarding.checklist.inProgress" = "進行中";
+"onboarding.checklist.skipped" = "スキップ済み";
 "onboarding.locked" = "まだ利用できません";
 "onboarding.guide.footnote" = "一度やり終えると、このヒントは消えます。";
 "onboarding.skipForNow" = "今はスキップ";

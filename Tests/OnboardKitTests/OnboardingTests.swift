@@ -80,6 +80,18 @@ final class SetupChecklistTests: XCTestCase {
         XCTAssertTrue(checklist.sections[1].items[0].isDone)
     }
 
+    func testSkippedItemCountsAsDoneUntilItIsSetAgain() {
+        let checklist = SetupChecklist(id: "setup", items: [
+            SetupChecklistItem(id: "a", title: "A", isDone: true, isSkipped: true),
+            SetupChecklistItem(id: "b", title: "B"),
+        ], store: InMemoryCoachMarkStore())
+        XCTAssertEqual(checklist.doneCount, 1)
+        XCTAssertEqual(checklist.nextItem?.id, "b")
+        checklist.setDone("a")
+        XCTAssertTrue(checklist.items[0].isDone)
+        XCTAssertFalse(checklist.items[0].isSkipped)
+    }
+
     func testDisabledToursHideTheCard() {
         CoachMarkTour.isEnabled = false
         XCTAssertEqual(makeChecklist().cardState, .hidden)

@@ -18,6 +18,12 @@
 "onboarding.checklist.seeAll %lld" = "查看全部 %lld 项";
 "onboarding.checklist.hide" = "隐藏设置卡片";
 "onboarding.checklist.allSet" = "全部设置好了";
+"onboarding.checklist.getStarted" = "开始使用";
+"onboarding.checklist.count %lld %lld" = "%1$lld / %2$lld";
+"onboarding.checklist.start" = "开始";
+"onboarding.checklist.continueButton" = "继续";
+"onboarding.checklist.inProgress" = "进行中";
+"onboarding.checklist.skipped" = "已跳过";
 "onboarding.locked" = "暂不可用";
 "onboarding.guide.footnote" = "完成一次后，这些提示就会消失。";
 "onboarding.skipForNow" = "暂时跳过";

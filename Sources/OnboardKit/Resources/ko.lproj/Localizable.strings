@@ -18,6 +18,12 @@
 "onboarding.checklist.seeAll %lld" = "%lld개 모두 보기";
 "onboarding.checklist.hide" = "설정 카드 숨기기";
 "onboarding.checklist.allSet" = "모두 준비됐어요";
+"onboarding.checklist.getStarted" = "시작하기";
+"onboarding.checklist.count %lld %lld" = "%1$lld / %2$lld";
+"onboarding.checklist.start" = "시작";
+"onboarding.checklist.continueButton" = "계속";
+"onboarding.checklist.inProgress" = "진행 중";
+"onboarding.checklist.skipped" = "건너뜀";
 "onboarding.locked" = "아직 사용할 수 없음";
 "onboarding.guide.footnote" = "한 번 해 보면 이 도움말은 사라져요.";
 "onboarding.skipForNow" = "지금은 건너뛰기";

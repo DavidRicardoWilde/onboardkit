@@ -14,7 +14,7 @@ export const samples = {
   install: {
     swiftFile: 'Package.swift',
     swift: `dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.4.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.5.0"))
 ],
 targets: [
     .target(
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.4.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.5.0")
 }`,
   },
   quickStart: {

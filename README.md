@@ -77,7 +77,7 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.4.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.5.0"))
 ],
 targets: [
     .target(
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.4.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.5.0")
 }
 ```
 
@@ -558,6 +558,22 @@ up where the person left off rather than start it. Pass `allowsHiding: false` wh
 must be finished, or when your app decides itself when the card shows; the card then has
 no close button.
 
+The card has two styles. `.nextTask`, the default, is compact: progress and the next task.
+`.allTasks` lists every task in order, with a Start (or Continue) button on the next one, a
+count such as "1 of 4" and an `eyebrow` over the heading ("Get started" if you pass none).
+Leave out `onShowAll` there if the list says enough.
+
+```swift
+SetupChecklistCard(setup, style: .allTasks) { item in open(item.id) }
+```
+
+```kotlin
+SetupChecklistCard(setup, onSelect = { open(it.id) }, style = SetupChecklistCardStyle.AllTasks)
+```
+
+Give a task `isSkipped` along with `isDone` when the person passed it over: it counts as
+done, but gets a grey dash instead of a tick.
+
 ### Learn by doing
 
 ```swift
@@ -715,6 +731,8 @@ CoachMarkHost(tour, theme = CoachMarkTheme(accent = Orange))
 | `surface` | system background | Cards and sheets. |
 | `accent` | the app's accent | Eyebrows, step dots and progress. |
 | `primaryFill`, `primaryLabel` | deep plum on white (pale lilac on dark plum in dark mode) | The primary button and the popover's bubble. |
+| `cardBorder` | the label colour at 8% | The hairline around the onboarding cards. |
+| `done` | the accent | A finished task's tick on the `.allTasks` setup card. |
 | `cornerRadius` | 26 | Cards and sheets. |
 
 On Android, a token left `Color.Unspecified` is taken from the Material theme.

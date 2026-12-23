@@ -45,6 +45,23 @@ class SetupChecklistTest {
     }
 
     @Test
+    fun skippedItemCountsAsDoneUntilItIsSetAgain() {
+        val checklist = SetupChecklist.of(
+            id = "setup",
+            items = listOf(
+                SetupChecklistItem("a", "A", isDone = true, isSkipped = true),
+                SetupChecklistItem("b", "B"),
+            ),
+            store = InMemoryCoachMarkStore(),
+        )
+        assertEquals(1, checklist.doneCount)
+        assertEquals("b", checklist.nextItem?.id)
+        checklist.setDone("a")
+        assertTrue(checklist.items[0].isDone)
+        assertFalse(checklist.items[0].isSkipped)
+    }
+
+    @Test
     fun completionShowsOnceThenHides() {
         val store = InMemoryCoachMarkStore()
         val checklist = makeChecklist(store)

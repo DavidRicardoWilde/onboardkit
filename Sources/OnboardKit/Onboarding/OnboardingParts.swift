@@ -51,15 +51,15 @@ struct OnboardingIconTile: View {
 extension View {
     /// The background of a card that sits in the app's layout: the theme's
     /// surface with a hairline edge, so it reads on a plain or grouped page.
-    func onboardingCard(_ theme: CoachMarkTheme, cornerRadius: CGFloat = 22) -> some View {
+    func onboardingCard(_ theme: CoachMarkTheme, cornerRadius: CGFloat = 22, castsShadow: Bool = true) -> some View {
         background {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(theme.surface)
                 .overlay {
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.08))
+                        .strokeBorder(theme.cardBorder)
                 }
-                .shadow(color: .black.opacity(0.06), radius: 12, y: 4)
+                .shadow(color: .black.opacity(castsShadow ? 0.06 : 0), radius: 12, y: 4)
         }
     }
 }

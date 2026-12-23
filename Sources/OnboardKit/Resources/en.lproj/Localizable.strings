@@ -18,6 +18,12 @@
 "onboarding.checklist.seeAll %lld" = "See all %lld";
 "onboarding.checklist.hide" = "Hide the setup card";
 "onboarding.checklist.allSet" = "You’re all set";
+"onboarding.checklist.getStarted" = "Get started";
+"onboarding.checklist.count %lld %lld" = "%1$lld of %2$lld";
+"onboarding.checklist.start" = "Start";
+"onboarding.checklist.continueButton" = "Continue";
+"onboarding.checklist.inProgress" = "In progress";
+"onboarding.checklist.skipped" = "Skipped";
 "onboarding.locked" = "Not available yet";
 "onboarding.guide.footnote" = "These tips go away once you’ve done it.";
 "onboarding.skipForNow" = "Skip for now";

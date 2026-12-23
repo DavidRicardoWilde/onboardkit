@@ -119,7 +119,7 @@ private fun SetupChecklistRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SetupChecklistMark(item.isDone, locked, theme)
+        SetupChecklistMark(item, locked, theme)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 item.title,
@@ -133,7 +133,7 @@ private fun SetupChecklistRow(
         when {
             item.isDone -> Text(
                 doneLabel,
-                color = theme.accent,
+                color = if (item.isSkipped) theme.onSurfaceVariant else theme.accent,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
             )
@@ -142,12 +142,18 @@ private fun SetupChecklistRow(
     }
 }
 
-/** The status circle at the start of a row: ticked, locked or open. */
+/** The status circle at the start of a row: ticked, passed over, locked or open. */
 @Composable
-private fun SetupChecklistMark(isDone: Boolean, isLocked: Boolean, theme: ResolvedCoachMarkTheme) {
+private fun SetupChecklistMark(item: SetupChecklistItem, isLocked: Boolean, theme: ResolvedCoachMarkTheme) {
     val base = Modifier.padding(horizontal = 7.dp).size(26.dp)
     when {
-        isDone -> Box(base.background(theme.accent, CircleShape), contentAlignment = Alignment.Center) {
+        item.isDone && item.isSkipped -> Box(
+            base.background(theme.onSurfaceVariant.copy(alpha = 0.35f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            OnboardingDashGlyph(Color.White, 18.dp)
+        }
+        item.isDone -> Box(base.background(theme.accent, CircleShape), contentAlignment = Alignment.Center) {
             OnboardingCheckGlyph(Color.White, 18.dp)
         }
         isLocked -> Box(base.background(theme.onSurface.copy(alpha = 0.06f), CircleShape), contentAlignment = Alignment.Center) {

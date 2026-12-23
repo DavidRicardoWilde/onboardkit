@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
  * @param accent Eyebrows, step dots and progress; the Material primary if unspecified.
  * @param primaryFill The primary button and the popover's bubble; deep plum (pale lilac in dark mode) if unspecified.
  * @param primaryLabel Text on [primaryFill].
+ * @param cardBorder The hairline around the onboarding cards in the app's layout; onSurface at 8% if unspecified.
+ * @param done The tick of a finished task on the `AllTasks` setup card; the accent if unspecified.
  */
 @Immutable
 public data class CoachMarkTheme(
@@ -37,6 +39,8 @@ public data class CoachMarkTheme(
     val primaryFill: Color = Color.Unspecified,
     val primaryLabel: Color = Color.Unspecified,
     val cornerRadius: Dp = 26.dp,
+    val cardBorder: Color = Color.Unspecified,
+    val done: Color = Color.Unspecified,
 ) {
     public companion object {
         public val Plum: Color = Color(0xFF2E2640)
@@ -63,6 +67,8 @@ internal data class ResolvedCoachMarkTheme(
     val primaryFill: Color,
     val primaryLabel: Color,
     val cornerRadius: Dp,
+    val cardBorder: Color,
+    val done: Color,
 )
 
 @Composable
@@ -82,5 +88,7 @@ internal fun CoachMarkTheme.resolve(): ResolvedCoachMarkTheme {
         primaryFill = primaryFill.takeOrElse { if (dark) CoachMarkTheme.PlumDark else CoachMarkTheme.Plum },
         primaryLabel = primaryLabel.takeOrElse { if (dark) CoachMarkTheme.PlumLabelDark else Color.White },
         cornerRadius = cornerRadius,
+        cardBorder = cardBorder.takeOrElse { colors.onSurface.copy(alpha = 0.08f) },
+        done = done.takeOrElse { accent.takeOrElse { colors.primary } },
     )
 }

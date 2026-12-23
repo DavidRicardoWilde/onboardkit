@@ -66,7 +66,7 @@ public struct SetupChecklistList: View {
         let locked = checklist.isLocked(item)
         Button { onSelect(item) } label: {
             HStack(spacing: 12) {
-                SetupChecklistMark(isDone: item.isDone, isLocked: locked, accent: accent)
+                SetupChecklistMark(isDone: item.isDone, isSkipped: item.isSkipped, isLocked: locked, accent: accent)
                 VStack(alignment: .leading, spacing: 2) {
                     item.title
                         .font(.body.weight(.semibold))
@@ -81,9 +81,9 @@ public struct SetupChecklistList: View {
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)
                 if item.isDone {
-                    Text("coachMark.done", bundle: .module)
+                    doneLabel(item)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(accent)
+                        .foregroundStyle(item.isSkipped ? Color.secondary : accent)
                 } else if !locked {
                     Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.bold))
@@ -99,22 +99,27 @@ public struct SetupChecklistList: View {
         .buttonStyle(.plain)
         .disabled(item.isDone || locked)
         .accessibilityIdentifier("setupChecklist.item.\(item.id)")
-        .accessibilityValue(item.isDone ? Text("coachMark.done", bundle: .module)
+        .accessibilityValue(item.isDone ? doneLabel(item)
                                         : locked ? Text("onboarding.locked", bundle: .module) : Text(verbatim: ""))
+    }
+
+    private func doneLabel(_ item: SetupChecklistItem) -> Text {
+        item.isSkipped ? Text("onboarding.checklist.skipped", bundle: .module) : Text("coachMark.done", bundle: .module)
     }
 }
 
-/// The status circle at the start of a row: ticked, locked or open.
+/// The status circle at the start of a row: ticked, passed over, locked or open.
 struct SetupChecklistMark: View {
     let isDone: Bool
+    let isSkipped: Bool
     let isLocked: Bool
     let accent: Color
 
     var body: some View {
         ZStack {
             if isDone {
-                Circle().fill(accent)
-                Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(.white)
+                Circle().fill(isSkipped ? Color.secondary.opacity(0.35) : accent)
+                Image(systemName: isSkipped ? "minus" : "checkmark").font(.footnote.weight(.bold)).foregroundStyle(.white)
             } else if isLocked {
                 Circle().fill(Color.primary.opacity(0.06))
                 Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)

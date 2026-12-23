@@ -20,6 +20,12 @@
     <string name="onboarding_checklist_seeAll">%1$d개 모두 보기</string>
     <string name="onboarding_checklist_hide">설정 카드 숨기기</string>
     <string name="onboarding_checklist_allSet">모두 준비됐어요</string>
+    <string name="onboarding_checklist_getStarted">시작하기</string>
+    <string name="onboarding_checklist_count">%1$d / %2$d</string>
+    <string name="onboarding_checklist_start">시작</string>
+    <string name="onboarding_checklist_continueButton">계속</string>
+    <string name="onboarding_checklist_inProgress">진행 중</string>
+    <string name="onboarding_checklist_skipped">건너뜀</string>
     <string name="onboarding_locked">아직 사용할 수 없음</string>
     <string name="onboarding_guide_footnote">한 번 해 보면 이 도움말은 사라져요.</string>
     <string name="onboarding_skipForNow">지금은 건너뛰기</string>
