@@ -20,6 +20,12 @@
     <string name="onboarding_checklist_seeAll">%1$d 件すべて表示</string>
     <string name="onboarding_checklist_hide">セットアップカードを隠す</string>
     <string name="onboarding_checklist_allSet">準備完了です</string>
+    <string name="onboarding_checklist_getStarted">はじめに</string>
+    <string name="onboarding_checklist_count">%1$d / %2$d</string>
+    <string name="onboarding_checklist_start">始める</string>
+    <string name="onboarding_checklist_continueButton">続ける</string>
+    <string name="onboarding_checklist_inProgress">進行中</string>
+    <string name="onboarding_checklist_skipped">スキップ済み</string>
     <string name="onboarding_locked">まだ利用できません</string>
     <string name="onboarding_guide_footnote">一度やり終えると、このヒントは消えます。</string>
     <string name="onboarding_skipForNow">今はスキップ</string>

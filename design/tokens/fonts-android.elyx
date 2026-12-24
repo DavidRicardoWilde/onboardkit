@@ -18,6 +18,7 @@ export typoAndroid = tokens : base.typo {
   title3: 22,
   headline: 16,
   body: 16,
+  callout: 16,
   subheadline: 14,
   footnote: 12,
   caption: 12,

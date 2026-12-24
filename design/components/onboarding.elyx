@@ -676,6 +676,274 @@ export setupCardComplete = frame {
     }
   }
 }
+export setupCardAllTasks = frame {
+  doc: "SetupChecklistCard(style: .allTasks), 1 of 4 done: an eyebrow (caption bold, uppercase, accent) over the heading (title2 bold), a count pill, one 6 pt bar, then every item with a status mark (tick, dashed ring in the accent for the next one, lock), title (callout semibold) and detail (footnote). The next item has a Start button. Radius 28, padding 20, no shadow.",
+  meta: {code: "Sources/OnboardKit/Onboarding/SetupChecklistFullCard.swift"},
+  left: 360px,
+  top: 3400px,
+  width: 370px,
+  layout: {stack: {direction: .column, item-gap: 18px}},
+  fill: C.ok.surface,
+  border: {color: C.ok.primary-8, width: 1px},
+  corner-radius: 28px,
+  padding: 20px,
+  children: [header, bar, profile, family, invite, backup, seeAll],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {align-items: .start, item-gap: 12px}},
+    children: [titles, count],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [eyebrow, title],
+
+      eyebrow = text {
+        fill: C.ok.accent,
+        contents: "GET STARTED",
+        font-size: T.typo.caption,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+
+      title = text {
+        fill: C.ok.label,
+        contents: "Finish setting up",
+        font-size: T.typo.title2,
+        font-family: T.typo.family,
+        font-style: T.typo.bold
+      }
+    }
+
+    count = frame {
+      layout: {stack: {}},
+      fill: C.ok.primary-10,
+      corner-radius: 100px,
+      padding: [6px, 12px],
+      children: [label],
+
+      label = text {
+        fill: C.ok.secondary-label,
+        contents: "1 of 4",
+        font-size: T.typo.footnote,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+    }
+  }
+
+  bar = frame {
+    width: 100%,
+    height: 6px,
+    layout: {stack: {}},
+    fill: C.ok.primary-10,
+    corner-radius: 100px,
+    children: [done],
+
+    done = frame {
+      width: 25%,
+      height: 6px,
+      fill: C.ok.accent,
+      corner-radius: 100px
+    }
+  }
+
+  profile = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [mark, words],
+
+    mark = frame {
+      width: 26px,
+      height: 26px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.accent,
+      corner-radius: 100px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 16px,
+        height: 16px,
+        fill: C.ok.white,
+        contents: checkIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [title, detail],
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Add a profile",
+        font-size: T.typo.callout,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Name and birthday",
+        font-size: T.typo.footnote,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  family = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [mark, words, start],
+
+    mark = frame {
+      width: 26px,
+      height: 26px,
+      border: {color: C.ok.accent, width: 2px, dash: [4px, 3px]},
+      corner-radius: 100px
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [title, detail],
+
+      title = text {
+        width: 100%,
+        fill: C.ok.label,
+        contents: "Create your family",
+        font-size: T.typo.callout,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Under a minute",
+        font-size: T.typo.footnote,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+
+    start = frame {
+      layout: {stack: {}},
+      fill: C.ok.primary-fill,
+      corner-radius: 100px,
+      padding: [9px, 18px],
+      children: [label],
+
+      label = text {
+        fill: C.ok.primary-label,
+        contents: "Start",
+        font-size: T.typo.subheadline,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+    }
+  }
+
+  invite = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [mark, words],
+
+    mark = frame {
+      width: 26px,
+      height: 26px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: C.ok.primary-10,
+      corner-radius: 100px,
+      children: [glyph],
+
+      glyph = asset {
+        width: 13px,
+        height: 13px,
+        fill: C.ok.secondary-label,
+        contents: lockIcon
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [title, detail],
+
+      title = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Invite a caregiver",
+        font-size: T.typo.callout,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Needs a family first",
+        font-size: T.typo.footnote,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  backup = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [mark, words],
+
+    mark = frame {
+      width: 26px,
+      height: 26px,
+      border: {color: C.ok.tertiary-label, width: 2px, dash: [4px, 3px]},
+      corner-radius: 100px
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [title, detail],
+
+      title = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Turn on backup",
+        font-size: T.typo.callout,
+        font-family: T.typo.family,
+        font-style: T.typo.semibold
+      }
+
+      detail = text {
+        width: 100%,
+        fill: C.ok.secondary-label,
+        contents: "Keeps records if you change phones",
+        font-size: T.typo.footnote,
+        font-family: T.typo.family,
+        font-style: T.typo.regular
+      }
+    }
+  }
+
+  seeAll = frame {
+    layout: {stack: {}},
+    children: [label],
+
+    label = text {
+      fill: C.ok.accent,
+      contents: "See all 4",
+      font-size: T.typo.text-button,
+      font-family: T.typo.family,
+      font-style: T.typo.semibold
+    }
+  }
+}
 export checklistList = frame {
   doc: "SetupChecklistList, in the demo's Set up sheet: rows on an onboarding card (radius 18) divided from 62 pt. A done row is ticked, struck through, secondary, with Done in the accent; a locked row shows a lock and its locked note; an open row has a dashed accent ring and a chevron. Hide the setup card below.",
   meta: {code: "Sources/OnboardKit/Onboarding/SetupChecklistList.swift"},

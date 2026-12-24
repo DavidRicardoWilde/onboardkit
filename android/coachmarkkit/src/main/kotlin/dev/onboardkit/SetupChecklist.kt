@@ -89,9 +89,9 @@ public class SetupChecklist(
 
     /** Marks a task done or not done. Call it whenever your data changes. */
     public fun setDone(itemId: String, isDone: Boolean = true) {
-        if (items.none { it.id == itemId && it.isDone != isDone }) return
+        if (items.none { it.id == itemId && (it.isDone != isDone || it.isSkipped) }) return
         sections = sections.map { section ->
-            section.copy(items = section.items.map { if (it.id == itemId) it.copy(isDone = isDone) else it })
+            section.copy(items = section.items.map { if (it.id == itemId) it.copy(isDone = isDone, isSkipped = false) else it })
         }
     }
 
@@ -139,6 +139,8 @@ public class SetupChecklist(
  * @param requires The id of a task that must be done first. Until then this one is locked.
  * @param lockedNote Shown in place of [detail] while locked, such as "Needs a family first".
  * @param isStarted Begun but not finished, so the card offers to continue it rather than start it.
+ * @param isSkipped Passed over rather than done. Set it along with [isDone]: the task counts as done,
+ * but is marked with a grey dash in place of the tick.
  */
 @Immutable
 public data class SetupChecklistItem(
@@ -150,6 +152,7 @@ public data class SetupChecklistItem(
     val requires: String? = null,
     val lockedNote: String? = null,
     val isStarted: Boolean = false,
+    val isSkipped: Boolean = false,
 )
 
 /**

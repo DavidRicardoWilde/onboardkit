@@ -15,6 +15,7 @@ export typo = tokens {
   title3: 20,
   headline: 17,
   body: 17,
+  callout: 16,
   subheadline: 15,
   footnote: 13,
   caption: 12,

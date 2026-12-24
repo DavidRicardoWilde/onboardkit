@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -48,6 +49,7 @@ import dev.onboardkit.OnboardingChoice
 import dev.onboardkit.OnboardingChoiceList
 import dev.onboardkit.OnboardingPage
 import dev.onboardkit.SetupChecklistCard
+import dev.onboardkit.SetupChecklistCardStyle
 import dev.onboardkit.SetupChecklistItem
 import dev.onboardkit.SetupChecklistList
 import dev.onboardkit.SkipConfirmation
@@ -86,6 +88,7 @@ fun OnboardingDemo(onClose: () -> Unit) {
         ),
         store = setupStore,
     )
+    var cardStyle by remember { mutableStateOf(SetupChecklistCardStyle.NextTask) }
     val guide = rememberFirstUseGuide(
         id = "demo.guide",
         steps = listOf("Find somewhere quiet", "Tap the circle each time you feel a move", "Tap Finish when you're done"),
@@ -104,11 +107,16 @@ fun OnboardingDemo(onClose: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Text("Onboarding", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(cardStyle == SetupChecklistCardStyle.NextTask, { cardStyle = SetupChecklistCardStyle.NextTask }, { Text("Next task") })
+                        FilterChip(cardStyle == SetupChecklistCardStyle.AllTasks, { cardStyle = SetupChecklistCardStyle.AllTasks }, { Text("All tasks") })
+                    }
                     SetupChecklistCard(
                         checklist = setup,
                         onSelect = { done = done + it.id },
                         completionMessage = "Everyone now sees the same record.",
                         onShowAll = { screen = Screen.Checklist },
+                        style = cardStyle,
                     )
                     NudgeCard(
                         nudge = nudge,

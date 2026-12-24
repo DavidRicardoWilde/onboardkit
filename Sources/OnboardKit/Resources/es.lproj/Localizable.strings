@@ -18,6 +18,12 @@
 "onboarding.checklist.seeAll %lld" = "Ver los %lld";
 "onboarding.checklist.hide" = "Ocultar la tarjeta de configuración";
 "onboarding.checklist.allSet" = "Todo listo";
+"onboarding.checklist.getStarted" = "Primeros pasos";
+"onboarding.checklist.count %lld %lld" = "%1$lld de %2$lld";
+"onboarding.checklist.start" = "Empezar";
+"onboarding.checklist.continueButton" = "Continuar";
+"onboarding.checklist.inProgress" = "En curso";
+"onboarding.checklist.skipped" = "Omitido";
 "onboarding.locked" = "Aún no disponible";
 "onboarding.guide.footnote" = "Estos consejos desaparecen cuando lo hayas hecho.";
 "onboarding.skipForNow" = "Omitir por ahora";

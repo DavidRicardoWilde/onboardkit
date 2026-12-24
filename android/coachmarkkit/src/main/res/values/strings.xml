@@ -20,6 +20,12 @@
     <string name="onboarding_checklist_seeAll">See all %1$d</string>
     <string name="onboarding_checklist_hide">Hide the setup card</string>
     <string name="onboarding_checklist_allSet">You’re all set</string>
+    <string name="onboarding_checklist_getStarted">Get started</string>
+    <string name="onboarding_checklist_count">%1$d of %2$d</string>
+    <string name="onboarding_checklist_start">Start</string>
+    <string name="onboarding_checklist_continueButton">Continue</string>
+    <string name="onboarding_checklist_inProgress">In progress</string>
+    <string name="onboarding_checklist_skipped">Skipped</string>
     <string name="onboarding_locked">Not available yet</string>
     <string name="onboarding_guide_footnote">These tips go away once you’ve done it.</string>
     <string name="onboarding_skipForNow">Skip for now</string>

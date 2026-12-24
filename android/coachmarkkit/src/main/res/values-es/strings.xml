@@ -20,6 +20,12 @@
     <string name="onboarding_checklist_seeAll">Ver los %1$d</string>
     <string name="onboarding_checklist_hide">Ocultar la tarjeta de configuración</string>
     <string name="onboarding_checklist_allSet">Todo listo</string>
+    <string name="onboarding_checklist_getStarted">Primeros pasos</string>
+    <string name="onboarding_checklist_count">%1$d de %2$d</string>
+    <string name="onboarding_checklist_start">Empezar</string>
+    <string name="onboarding_checklist_continueButton">Continuar</string>
+    <string name="onboarding_checklist_inProgress">En curso</string>
+    <string name="onboarding_checklist_skipped">Omitido</string>
     <string name="onboarding_locked">Aún no disponible</string>
     <string name="onboarding_guide_footnote">Estos consejos desaparecen cuando lo hayas hecho.</string>
     <string name="onboarding_skipForNow">Omitir por ahora</string>

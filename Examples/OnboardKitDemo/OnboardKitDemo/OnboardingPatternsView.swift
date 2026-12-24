@@ -20,6 +20,7 @@ struct OnboardingPatternsView: View {
         SetupChecklistItem(id: "backup", title: "Turn on backup", detail: "Keeps records if you change phones",
                            systemImage: "icloud"),
     ], store: InMemoryCoachMarkStore())
+    @State private var cardStyle = SetupChecklistCardStyle.nextTask
     @State private var guide = FirstUseGuide(id: "demo.guide", steps: [
         "Find somewhere quiet",
         "Tap the circle each time you feel a move",
@@ -35,7 +36,13 @@ struct OnboardingPatternsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                SetupChecklistCard(setup, completionMessage: "Everyone now sees the same record.") { item in
+                Picker("Setup card style", selection: $cardStyle) {
+                    Text("Next task").tag(SetupChecklistCardStyle.nextTask)
+                    Text("All tasks").tag(SetupChecklistCardStyle.allTasks)
+                }
+                .pickerStyle(.segmented)
+                SetupChecklistCard(setup, completionMessage: "Everyone now sees the same record.",
+                                   style: cardStyle) { item in
                     setup.setDone(item.id)
                 } onShowAll: {
                     showsChecklist = true

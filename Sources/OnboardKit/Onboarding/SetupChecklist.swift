@@ -98,12 +98,13 @@ public final class SetupChecklist {
 
     // MARK: Changing it
 
-    /// Marks a task done or not done. Call it whenever your data changes.
+    /// Marks a task done or not done, and no longer skipped. Call it whenever your data changes.
     public func setDone(_ itemID: String, _ isDone: Bool = true) {
         for section in sections.indices {
             if let row = sections[section].items.firstIndex(where: { $0.id == itemID }),
-               sections[section].items[row].isDone != isDone {
+               sections[section].items[row].isDone != isDone || sections[section].items[row].isSkipped {
                 sections[section].items[row].isDone = isDone
+                sections[section].items[row].isSkipped = false
             }
         }
     }
@@ -148,6 +149,9 @@ public struct SetupChecklistItem: Identifiable {
     public var isDone: Bool
     /// Begun but not finished, so the card offers to continue it rather than start it.
     public var isStarted: Bool
+    /// Passed over rather than done. Set it along with `isDone`: the task counts
+    /// as done, but is marked with a grey dash in place of the tick.
+    public var isSkipped: Bool
     /// The id of a task that must be done first. Until then this one is locked.
     public var requires: String?
     /// Shown in place of `detail` while locked, such as "Needs a family first".
@@ -161,10 +165,12 @@ public struct SetupChecklistItem: Identifiable {
         isDone: Bool = false,
         isStarted: Bool = false,
         requires: String? = nil,
-        lockedNote: LocalizedStringKey? = nil
+        lockedNote: LocalizedStringKey? = nil,
+        isSkipped: Bool = false
     ) {
         self.init(id: id, title: Text(title), detail: detail.map { Text($0) }, systemImage: systemImage,
-                  isDone: isDone, isStarted: isStarted, requires: requires, lockedNote: lockedNote.map { Text($0) })
+                  isDone: isDone, isStarted: isStarted, requires: requires, lockedNote: lockedNote.map { Text($0) },
+                  isSkipped: isSkipped)
     }
 
     /// Builds a task from `Text` values, for text that is already localized or styled.
@@ -176,7 +182,8 @@ public struct SetupChecklistItem: Identifiable {
         isDone: Bool = false,
         isStarted: Bool = false,
         requires: String? = nil,
-        lockedNote: Text? = nil
+        lockedNote: Text? = nil,
+        isSkipped: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -186,6 +193,7 @@ public struct SetupChecklistItem: Identifiable {
         self.isStarted = isStarted
         self.requires = requires
         self.lockedNote = lockedNote
+        self.isSkipped = isSkipped
     }
 }
 

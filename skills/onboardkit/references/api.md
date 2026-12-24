@@ -1,4 +1,4 @@
-# OnboardKit API reference (0.4.0)
+# OnboardKit API reference (0.5.0)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 
@@ -189,16 +189,17 @@ and Reduce Motion. Icons are SF Symbol names on iOS and `ImageVector`s on Androi
 | --- | --- | --- |
 | `SetupChecklist(id:version:items:store:)` | `rememberSetupChecklist(id, items, version, store)` | One untitled section. |
 | `SetupChecklist(id:version:sections:store:)` | `rememberSetupChecklist(id, sections, version, store)` | Grouped, e.g. by stage. Non-composable: `SetupChecklist(id, sections, store, version)`, `SetupChecklist.of(id, items, store, version)`. |
-| `SetupChecklistItem(id:title:detail:systemImage:isDone:isStarted:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote, isStarted)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. `isStarted` makes the card say "Pick up where you left off". |
+| `SetupChecklistItem(id:title:detail:systemImage:isDone:isStarted:requires:lockedNote:isSkipped:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote, isStarted, isSkipped)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. `isStarted` makes the card say "Pick up where you left off". `isSkipped` (with `isDone`) counts as done but shows a dash. |
 | `SetupChecklistSection(id:title:note:items:)` | `SetupChecklistSection(id, title, note, items)` | |
 | `setDone(_:_:)` | `setDone(id, isDone)` | Android: or pass items with current `isDone` each composition. |
 | `items`, `count`, `doneCount`, `progress`, `isComplete`, `nextItem`, `isLocked(_:)` | same | Derived. |
 | `cardState`: `.active` / `.complete` / `.hidden` | `CardState.Active` / `Complete` / `Hidden` | Complete = all done, thank-you not yet acknowledged. |
 | `hide()`, `show()`, `acknowledgeCompletion()`, `reset()` | same | Remembered in the `CoachMarkStore` under `<id>.v<version>.hidden` / `.complete`. |
 
-Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:allowsHiding:onSelect:onShowAll:)`
-(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme, allowsHiding)`;
-`allowsHiding = false` drops the close button)
+Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:allowsHiding:style:eyebrow:onSelect:onShowAll:)`
+(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme, allowsHiding, style, eyebrow)`;
+`allowsHiding = false` drops the close button; `style` is `.nextTask` (default, compact) or `.allTasks`,
+Kotlin `SetupChecklistCardStyle.NextTask` / `AllTasks`, which lists every task with Start on the next one)
 and `SetupChecklistList(_:showsHideButton:onSelect:)` (Kotlin: `SetupChecklistList(checklist, onSelect, modifier, showHideButton, theme)`).
 The card draws nothing when hidden; the list is not scrollable on its own, so wrap it.
 
@@ -276,7 +277,8 @@ CoachMarkHost(tour, theme = CoachMarkTheme(accent = Orange, primaryFill = Orange
 ```
 
 Tokens: `dim`, `deepDim`, `ring`, `ringWidth`, `surface`, `accent`, `primaryFill`,
-`primaryLabel`, `cornerRadius`. On Android a token left `Color.Unspecified` comes from the
+`primaryLabel`, `cornerRadius`, `cardBorder` (onboarding cards' hairline), `done` (tick on the
+`.allTasks` setup card; the accent if unset), `secondaryText` (setup checklist card and list). On Android a token left `Color.Unspecified` comes from the
 Material theme.
 
 ## Custom styles

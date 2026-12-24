@@ -1,5 +1,13 @@
 import SwiftUI
 
+/// How `SetupChecklistCard` lays out a checklist in progress.
+public enum SetupChecklistCardStyle: Sendable {
+    /// Compact: progress and the next task only. The default.
+    case nextTask
+    /// Every task in order, with a Start button on the next one.
+    case allTasks
+}
+
 /// The setup checklist as a card on a home screen: progress, the next task,
 /// and a way to see them all. When every task is done it thanks the person
 /// once, then disappears.
@@ -12,6 +20,9 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// Pass `style: .allTasks` to list every task on the card instead of only
+/// the next one.
+///
 /// The card draws nothing when the checklist is hidden or finished, so it can
 /// sit in a `VStack` or a `List` section unconditionally.
 public struct SetupChecklistCard: View {
@@ -22,6 +33,8 @@ public struct SetupChecklistCard: View {
     private let onSelect: (SetupChecklistItem) -> Void
     private let onShowAll: (() -> Void)?
     private let allowsHiding: Bool
+    private let style: SetupChecklistCardStyle
+    private let eyebrow: Text?
     @Environment(\.coachMarkTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -35,16 +48,23 @@ public struct SetupChecklistCard: View {
     ///   - allowsHiding: Whether the card has a close button that hides it for
     ///     good. Turn it off when setup must be finished, or when the app decides
     ///     itself when the card shows.
+    ///   - style: The next task only, or every task.
+    ///   - eyebrow: The small line over the heading in `.allTasks`; "Get started" if nil.
+    ///     `.nextTask` shows the done count there.
     public init(
         _ checklist: SetupChecklist,
         title: LocalizedStringKey? = nil,
         completionTitle: LocalizedStringKey? = nil,
         completionMessage: LocalizedStringKey? = nil,
         allowsHiding: Bool = true,
+        style: SetupChecklistCardStyle = .nextTask,
+        eyebrow: LocalizedStringKey? = nil,
         onSelect: @escaping (SetupChecklistItem) -> Void,
         onShowAll: (() -> Void)? = nil
     ) {
         self.allowsHiding = allowsHiding
+        self.style = style
+        self.eyebrow = eyebrow.map { Text($0) }
         self.checklist = checklist
         self.title = title.map { Text($0) }
         self.completionTitle = completionTitle.map { Text($0) }
@@ -56,7 +76,14 @@ public struct SetupChecklistCard: View {
     public var body: some View {
         Group {
             switch checklist.cardState {
-            case .active: progressCard
+            case .active:
+                switch style {
+                case .nextTask: progressCard
+                case .allTasks:
+                    SetupChecklistFullCard(checklist: checklist, title: title, eyebrow: eyebrow, onSelect: onSelect,
+                                           onShowAll: onShowAll, hideButton: allowsHiding ? hideButton : nil)
+                        .transition(.opacity)
+                }
             case .complete: completeCard
             case .hidden: EmptyView()
             }
@@ -90,12 +117,12 @@ public struct SetupChecklistCard: View {
                                                 : LocalizedStringKey("onboarding.checklist.nextUp"),
                                  bundle: .module)
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(theme.secondaryStyle)
                             next.title
                                 .font(.body.weight(.semibold))
                                 .foregroundStyle(.primary)
                             if let detail = next.detail {
-                                detail.font(.subheadline).foregroundStyle(.secondary)
+                                detail.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                             }
                         }
                         .multilineTextAlignment(.leading)
@@ -129,7 +156,7 @@ public struct SetupChecklistCard: View {
         Button(action: checklist.hide) {
             Image(systemName: "xmark")
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryStyle)
                 .frame(width: 30, height: 30)
                 .background(Color.primary.opacity(0.06), in: Circle())
                 .frame(width: 44, height: 44)
@@ -155,7 +182,7 @@ public struct SetupChecklistCard: View {
                         .font(.title3.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                     if let completionMessage {
-                        completionMessage.font(.subheadline).foregroundStyle(.secondary)
+                        completionMessage.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                     }
                 }
             }

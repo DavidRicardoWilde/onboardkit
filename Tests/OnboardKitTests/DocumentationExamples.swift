@@ -149,6 +149,7 @@ private struct SetupChecklistExample: View {
         ScrollView {
             SetupChecklistCard(setup) { item in open(item.id) } onShowAll: { showsSetup = true }
             SetupChecklistCard(setup, allowsHiding: false) { item in open(item.id) }
+            SetupChecklistCard(setup, style: .allTasks) { item in open(item.id) }
             Text("Feed")
         }
         .sheet(isPresented: $showsSetup) {

@@ -43,6 +43,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
+/** How [SetupChecklistCard] lays out a checklist in progress. */
+public enum class SetupChecklistCardStyle {
+    /** Compact: progress and the next task only. The default. */
+    NextTask,
+
+    /** Every task in order, with a Start button on the next one. */
+    AllTasks,
+}
+
 /**
  * The setup checklist as a card on a home screen: progress, the next task,
  * and a way to see them all. When every task is done it thanks the person
@@ -52,6 +61,9 @@ import androidx.compose.ui.unit.dp
  * SetupChecklistCard(setup, onSelect = { open(it.id) }, onShowAll = { showSetupSheet = true })
  * ```
  *
+ * Pass `style = SetupChecklistCardStyle.AllTasks` to list every task on the
+ * card instead of only the next one.
+ *
  * The card draws nothing when the checklist is hidden or finished, so it can
  * sit in a `Column` or a `LazyColumn` item unconditionally.
  *
@@ -60,6 +72,9 @@ import androidx.compose.ui.unit.dp
  * @param completionMessage A line under the thank-you heading. Optional.
  * @param onSelect Opens the screen that does a task.
  * @param onShowAll Opens the full list, usually [SetupChecklistList] in a sheet. Without it the card has no "See all" button.
+ * @param allowsHiding Whether the card has a close button that hides it for good.
+ * @param style The next task only, or every task.
+ * @param eyebrow The small line over the heading in [SetupChecklistCardStyle.AllTasks]; "Get started" if null.
  */
 @Composable
 @Suppress("LongParameterList")
@@ -73,8 +88,10 @@ public fun SetupChecklistCard(
     onShowAll: (() -> Unit)? = null,
     theme: CoachMarkTheme = LocalCoachMarkTheme.current,
     allowsHiding: Boolean = true,
+    style: SetupChecklistCardStyle = SetupChecklistCardStyle.NextTask,
+    eyebrow: String? = null,
 ) {
-    val resolved = theme.resolve()
+    val resolved = theme.resolveForChecklist()
     AnimatedContent(
         targetState = checklist.cardState,
         transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -82,7 +99,16 @@ public fun SetupChecklistCard(
         label = "setupChecklist",
     ) { state ->
         when (state) {
-            SetupChecklist.CardState.Active -> ProgressCard(checklist, resolved, title, onSelect, onShowAll, allowsHiding)
+            SetupChecklist.CardState.Active -> when (style) {
+                SetupChecklistCardStyle.NextTask ->
+                    ProgressCard(checklist, resolved, title, onSelect, onShowAll, allowsHiding)
+                SetupChecklistCardStyle.AllTasks -> {
+                    val hideLabel = stringResource(R.string.onboarding_checklist_hide)
+                    val hideButton: (@Composable () -> Unit)? =
+                        if (allowsHiding) ({ HideButton(checklist, resolved, hideLabel) }) else null
+                    SetupChecklistFullCard(checklist, resolved, title, eyebrow, onSelect, onShowAll, hideButton)
+                }
+            }
             SetupChecklist.CardState.Complete -> CompleteCard(checklist, resolved, completionTitle, completionMessage)
             SetupChecklist.CardState.Hidden -> Spacer(Modifier)
         }
