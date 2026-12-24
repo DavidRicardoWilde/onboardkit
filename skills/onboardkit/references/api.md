@@ -278,7 +278,7 @@ CoachMarkHost(tour, theme = CoachMarkTheme(accent = Orange, primaryFill = Orange
 
 Tokens: `dim`, `deepDim`, `ring`, `ringWidth`, `surface`, `accent`, `primaryFill`,
 `primaryLabel`, `cornerRadius`, `cardBorder` (onboarding cards' hairline), `done` (tick on the
-`.allTasks` setup card; the accent if unset). On Android a token left `Color.Unspecified` comes from the
+`.allTasks` setup card; the accent if unset), `secondaryText` (setup checklist card and list). On Android a token left `Color.Unspecified` comes from the
 Material theme.
 
 ## Custom styles

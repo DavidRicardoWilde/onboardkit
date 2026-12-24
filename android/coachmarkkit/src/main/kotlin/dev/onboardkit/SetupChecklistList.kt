@@ -52,7 +52,7 @@ public fun SetupChecklistList(
     showHideButton: Boolean = true,
     theme: CoachMarkTheme = LocalCoachMarkTheme.current,
 ) {
-    val resolved = theme.resolve()
+    val resolved = theme.resolveForChecklist()
     Column(modifier = modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
         checklist.sections.forEach { section ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

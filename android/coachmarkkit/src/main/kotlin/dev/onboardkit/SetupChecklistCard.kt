@@ -91,7 +91,7 @@ public fun SetupChecklistCard(
     style: SetupChecklistCardStyle = SetupChecklistCardStyle.NextTask,
     eyebrow: String? = null,
 ) {
-    val resolved = theme.resolve()
+    val resolved = theme.resolveForChecklist()
     AnimatedContent(
         targetState = checklist.cardState,
         transitionSpec = { fadeIn() togetherWith fadeOut() },

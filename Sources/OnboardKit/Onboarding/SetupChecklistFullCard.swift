@@ -50,7 +50,7 @@ struct SetupChecklistFullCard<HideButton: View>: View {
             Text("onboarding.checklist.count \(checklist.doneCount) \(checklist.count)", bundle: .module)
                 .font(.footnote.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryStyle)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(Capsule().fill(Color(uiColor: .systemGray5)))
@@ -67,7 +67,7 @@ struct SetupChecklistFullCard<HideButton: View>: View {
     private var progressBar: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
-                Capsule().fill(.secondary.opacity(0.16))
+                Capsule().fill(theme.secondaryStyle.opacity(0.16))
                 Capsule().fill(accent).frame(width: proxy.size.width * checklist.progress)
             }
         }
@@ -88,9 +88,9 @@ struct SetupChecklistFullCard<HideButton: View>: View {
                 VStack(alignment: .leading, spacing: 2) {
                     item.title
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(isQuiet ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+                        .foregroundStyle(isQuiet ? theme.secondaryStyle : AnyShapeStyle(.primary))
                     if let line = isLocked ? item.lockedNote ?? item.detail : item.detail {
-                        line.font(.footnote).foregroundStyle(.secondary)
+                        line.font(.footnote).foregroundStyle(theme.secondaryStyle)
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -144,15 +144,15 @@ private struct SetupChecklistStatusMark: View {
         let lineWidth = max(1.5, diameter / 13)
         ZStack {
             if item.isDone {
-                Circle().fill(item.isSkipped ? AnyShapeStyle(.secondary.opacity(0.35)) : AnyShapeStyle(theme.done ?? accent))
+                Circle().fill(item.isSkipped ? AnyShapeStyle(theme.secondaryStyle.opacity(0.35)) : AnyShapeStyle(theme.done ?? accent))
                 glyph(item.isSkipped ? "minus" : "checkmark").foregroundStyle(.white)
             } else if isLocked {
-                Circle().fill(.secondary.opacity(0.16))
-                glyph("lock.fill").foregroundStyle(.secondary)
+                Circle().fill(theme.secondaryStyle.opacity(0.16))
+                glyph("lock.fill").foregroundStyle(theme.secondaryStyle)
             } else if item.isStarted {
                 Circle().strokeBorder(accent, lineWidth: lineWidth)
             } else {
-                Circle().strokeBorder(isNext ? AnyShapeStyle(accent) : AnyShapeStyle(.secondary.opacity(0.55)),
+                Circle().strokeBorder(isNext ? AnyShapeStyle(accent) : AnyShapeStyle(theme.secondaryStyle.opacity(0.55)),
                                       style: StrokeStyle(lineWidth: lineWidth, dash: [diameter / 7, diameter / 9]))
             }
         }

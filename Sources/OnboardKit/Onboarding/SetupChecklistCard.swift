@@ -117,12 +117,12 @@ public struct SetupChecklistCard: View {
                                                 : LocalizedStringKey("onboarding.checklist.nextUp"),
                                  bundle: .module)
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(theme.secondaryStyle)
                             next.title
                                 .font(.body.weight(.semibold))
                                 .foregroundStyle(.primary)
                             if let detail = next.detail {
-                                detail.font(.subheadline).foregroundStyle(.secondary)
+                                detail.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                             }
                         }
                         .multilineTextAlignment(.leading)
@@ -156,7 +156,7 @@ public struct SetupChecklistCard: View {
         Button(action: checklist.hide) {
             Image(systemName: "xmark")
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryStyle)
                 .frame(width: 30, height: 30)
                 .background(Color.primary.opacity(0.06), in: Circle())
                 .frame(width: 44, height: 44)
@@ -182,7 +182,7 @@ public struct SetupChecklistCard: View {
                         .font(.title3.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                     if let completionMessage {
-                        completionMessage.font(.subheadline).foregroundStyle(.secondary)
+                        completionMessage.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                     }
                 }
             }

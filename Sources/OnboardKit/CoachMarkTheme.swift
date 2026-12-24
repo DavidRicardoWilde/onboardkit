@@ -29,6 +29,8 @@ public struct CoachMarkTheme: Sendable {
     public var cardBorder: Color
     /// The tick of a finished task on the `.allTasks` setup card. The accent if nil.
     public var done: Color?
+    /// Secondary text on the setup checklist's card and list. The system's if nil.
+    public var secondaryText: Color?
 
     public init(
         dim: Color = Color(red: 28 / 255, green: 22 / 255, blue: 40 / 255).opacity(0.66),
@@ -41,7 +43,8 @@ public struct CoachMarkTheme: Sendable {
         primaryLabel: Color = CoachMarkTheme.plumLabel,
         cornerRadius: CGFloat = 26,
         cardBorder: Color = .primary.opacity(0.08),
-        done: Color? = nil
+        done: Color? = nil,
+        secondaryText: Color? = nil
     ) {
         self.dim = dim
         self.deepDim = deepDim
@@ -54,6 +57,7 @@ public struct CoachMarkTheme: Sendable {
         self.cornerRadius = cornerRadius
         self.cardBorder = cardBorder
         self.done = done
+        self.secondaryText = secondaryText
     }
 
     /// Deep plum in light mode, pale lilac in dark mode.

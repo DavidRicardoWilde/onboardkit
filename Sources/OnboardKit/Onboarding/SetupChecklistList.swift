@@ -38,7 +38,7 @@ public struct SetupChecklistList: View {
                         VStack(alignment: .leading, spacing: 2) {
                             title.font(.headline).accessibilityAddTraits(.isHeader)
                             if let note = section.note {
-                                note.font(.subheadline).foregroundStyle(.secondary)
+                                note.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                             }
                         }
                         .padding(.horizontal, 4)
@@ -70,12 +70,12 @@ public struct SetupChecklistList: View {
                 VStack(alignment: .leading, spacing: 2) {
                     item.title
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(item.isDone || locked ? .secondary : .primary)
-                        .strikethrough(item.isDone, color: .secondary)
+                        .foregroundStyle(item.isDone || locked ? theme.secondaryStyle : AnyShapeStyle(.primary))
+                        .strikethrough(item.isDone, color: theme.secondaryText ?? .secondary)
                     if locked, let note = item.lockedNote {
-                        note.font(.subheadline).foregroundStyle(.secondary)
+                        note.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                     } else if let detail = item.detail {
-                        detail.font(.subheadline).foregroundStyle(.secondary)
+                        detail.font(.subheadline).foregroundStyle(theme.secondaryStyle)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -83,7 +83,7 @@ public struct SetupChecklistList: View {
                 if item.isDone {
                     doneLabel(item)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(item.isSkipped ? Color.secondary : accent)
+                        .foregroundStyle(item.isSkipped ? theme.secondaryText ?? .secondary : accent)
                 } else if !locked {
                     Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.bold))

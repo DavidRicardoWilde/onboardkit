@@ -67,4 +67,6 @@ extension View {
 extension CoachMarkTheme {
     /// The accent, or the app's accent colour when the theme has none.
     var resolvedAccent: Color { accent ?? .accentColor }
+    /// The theme's secondary text colour, or the system's hierarchical style.
+    var secondaryStyle: AnyShapeStyle { secondaryText.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.secondary) }
 }

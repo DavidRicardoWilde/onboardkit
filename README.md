@@ -733,6 +733,7 @@ CoachMarkHost(tour, theme = CoachMarkTheme(accent = Orange))
 | `primaryFill`, `primaryLabel` | deep plum on white (pale lilac on dark plum in dark mode) | The primary button and the popover's bubble. |
 | `cardBorder` | the label colour at 8% | The hairline around the onboarding cards. |
 | `done` | the accent | A finished task's tick on the `.allTasks` setup card. |
+| `secondaryText` | the system's secondary colour | Secondary text on the setup checklist's card and list. |
 | `cornerRadius` | 26 | Cards and sheets. |
 
 On Android, a token left `Color.Unspecified` is taken from the Material theme.

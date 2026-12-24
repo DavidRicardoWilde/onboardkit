@@ -6,7 +6,7 @@ This changelog follows the version tags in Git. See [all tags](https://github.co
 
 - `SetupChecklistCard(style:)`: `.allTasks` (`SetupChecklistCardStyle.AllTasks` on Android) lists every task on the card, with a Start or Continue button on the next one, a count and an `eyebrow`. The default, `.nextTask`, is today's card, unchanged.
 - `SetupChecklistItem.isSkipped`: a task passed over rather than done. It counts as done and gets a grey dash instead of a tick. `setDone` clears it.
-- `CoachMarkTheme.cardBorder` and `CoachMarkTheme.done`: the hairline of the onboarding cards, and the tick on the `.allTasks` card. The defaults keep today's look.
+- `CoachMarkTheme.cardBorder`, `done` and `secondaryText`: the hairline of the onboarding cards, the tick on the `.allTasks` card, and secondary text on the setup checklist's card and list. The defaults keep today's look.
 - New labels for the `.allTasks` card in all six languages.
 
 ## 0.4.0

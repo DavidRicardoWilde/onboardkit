@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
  * @param primaryLabel Text on [primaryFill].
  * @param cardBorder The hairline around the onboarding cards in the app's layout; onSurface at 8% if unspecified.
  * @param done The tick of a finished task on the `AllTasks` setup card; the accent if unspecified.
+ * @param secondaryText Secondary text on the setup checklist's card and list; onSurfaceVariant if unspecified.
  */
 @Immutable
 public data class CoachMarkTheme(
@@ -41,6 +42,7 @@ public data class CoachMarkTheme(
     val cornerRadius: Dp = 26.dp,
     val cardBorder: Color = Color.Unspecified,
     val done: Color = Color.Unspecified,
+    val secondaryText: Color = Color.Unspecified,
 ) {
     public companion object {
         public val Plum: Color = Color(0xFF2E2640)
@@ -91,4 +93,11 @@ internal fun CoachMarkTheme.resolve(): ResolvedCoachMarkTheme {
         cardBorder = cardBorder.takeOrElse { colors.onSurface.copy(alpha = 0.08f) },
         done = done.takeOrElse { accent.takeOrElse { colors.primary } },
     )
+}
+
+/** [resolve] with the setup checklist's own secondary text colour. */
+@Composable
+internal fun CoachMarkTheme.resolveForChecklist(): ResolvedCoachMarkTheme {
+    val resolved = resolve()
+    return resolved.copy(onSurfaceVariant = secondaryText.takeOrElse { resolved.onSurfaceVariant })
 }
