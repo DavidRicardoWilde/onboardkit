@@ -1,4 +1,4 @@
-# OnboardKit API reference (0.5.0)
+# OnboardKit API reference (0.5.1)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 

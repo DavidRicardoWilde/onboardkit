@@ -77,7 +77,7 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.5.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.5.1"))
 ],
 targets: [
     .target(
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:onboardkit:0.5.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.5.1")
 }
 ```
 

@@ -48,7 +48,7 @@ private struct CoachMarkTourModifier: ViewModifier {
 }
 
 /// The overlay's content: whatever the style draws for the current step.
-private struct CoachMarkOverlay: View {
+struct CoachMarkOverlay: View {
     let tour: CoachMarkTour
     let style: AnyCoachMarkStyle
     let contentLayoutDirection: LayoutDirection
@@ -74,6 +74,9 @@ private struct CoachMarkOverlay: View {
         // Frames are physical screen points, so lay out left to right; styles
         // turn text back to the reader's direction.
         .environment(\.layoutDirection, .leftToRight)
+        // Pinned to the window's corner: a fixed frame alone is centred in the
+        // room it is given, off by half the difference when insets are uneven.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .ignoresSafeArea()
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(style.blocksInteraction ? .isModal : [])
@@ -83,7 +86,7 @@ private struct CoachMarkOverlay: View {
 }
 
 /// Opens and closes the overlay's window as the tour starts and ends.
-private struct CoachMarkPresenter: UIViewRepresentable {
+struct CoachMarkPresenter: UIViewRepresentable {
     let tour: CoachMarkTour
     let isPresented: Bool
     let blocksInteraction: Bool
@@ -169,8 +172,7 @@ private struct CoachMarkPresenter: UIViewRepresentable {
             window.overrideUserInterfaceStyle = host.overrideUserInterfaceStyle
             window.tintColor = host.tintColor
             window.backgroundColor = .clear
-            let controller = UIHostingController(rootView: makeOverlay())
-            controller.view.backgroundColor = .clear
+            let controller = Self.makeController(rootView: makeOverlay())
             window.rootViewController = controller
             // Invisible, and letting touches through, until a step shows.
             window.alpha = 0
@@ -181,6 +183,15 @@ private struct CoachMarkPresenter: UIViewRepresentable {
             let link = CADisplayLink(target: self, selector: #selector(tick))
             link.add(to: .main, forMode: .common)
             displayLink = link
+        }
+
+        /// Hosts the overlay in window coordinates: styles get the safe area as
+        /// a value, so SwiftUI must not inset the overlay by it as well.
+        static func makeController<Root: View>(rootView: Root) -> UIHostingController<Root> {
+            let controller = UIHostingController(rootView: rootView)
+            controller.safeAreaRegions = []
+            controller.view.backgroundColor = .clear
+            return controller
         }
 
         func close() {
