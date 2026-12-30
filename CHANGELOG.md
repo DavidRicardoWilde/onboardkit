@@ -2,7 +2,11 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/onboardkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/onboardkit/releases) for the canonical release history.
 
-## Unreleased (0.5.0)
+## Unreleased (0.5.1)
+
+- iOS: the overlay stays in place where the safe area is uneven, such as beside the bars of a foldable iPhone. It was drawn up and to the side, off its control and with a strip of the page undimmed.
+
+## 0.5.0
 
 - `SetupChecklistCard(style:)`: `.allTasks` (`SetupChecklistCardStyle.AllTasks` on Android) lists every task on the card, with a Start or Continue button on the next one, a count and an `eyebrow`. The default, `.nextTask`, is today's card, unchanged.
 - `SetupChecklistItem.isSkipped`: a task passed over rather than done. It counts as done and gets a grey dash instead of a tick. `setDone` clears it.
